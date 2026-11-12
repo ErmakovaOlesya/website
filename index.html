@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Марина — Ошо-ребалансинг</title>
+<meta name="description" content="Марина — сертифицированный специалист Ошо-ребалансинга. Телесная терапия: прикосновение, дыхание, присутствие.">
+<meta property="og:title" content="Марина — Ошо-ребалансинг">
+<meta property="og:description" content="Здесь можно просто быть и чувствовать.">
+<meta property="og:image" content="assets/marina.jpg">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --paper: #faf8f4;
+    --ink: #3d3a34;
+    --muted: #7d776b;
+    --line: #dcd6ca;
+    --accent: #6f6a57;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 300 16px/1.7 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 48px 20px 64px; }
+
+  .eyebrow {
+    font: 400 11px/1 var(--sans);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Шапка */
+  header { text-align: center; }
+  .tag {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    margin-bottom: 32px;
+  }
+  .portrait {
+    width: 168px;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 24px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  h1 {
+    font: 400 44px/1.1 var(--serif);
+    letter-spacing: .01em;
+    margin-bottom: 8px;
+  }
+  .role { color: var(--muted); font-size: 15px; }
+  .motto {
+    font: italic 400 24px/1.35 var(--serif);
+    color: var(--accent);
+    margin: 28px auto 0;
+    max-width: 300px;
+  }
+
+  /* Кнопки */
+  .links { display: grid; gap: 12px; margin: 40px 0 8px; }
+  .btn {
+    display: block;
+    padding: 16px 20px;
+    text-align: center;
+    text-decoration: none;
+    font: 400 15px/1.2 var(--sans);
+    letter-spacing: .04em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: border-color .2s, background .2s;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.primary:hover { background: #2e2c27; }
+
+  /* Секции */
+  section { margin-top: 64px; }
+  section > .eyebrow { display: block; margin-bottom: 14px; }
+  h2 {
+    font: 400 32px/1.15 var(--serif);
+    margin-bottom: 20px;
+  }
+  p + p { margin-top: 14px; }
+  .rule { width: 40px; height: 1px; background: var(--line); margin: 0 0 20px; border: 0; }
+  .sign { font: italic 400 22px/1 var(--serif); color: var(--muted); margin-top: 20px; }
+
+  .principles { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); }
+  .principles li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .principles b { display: block; font: 500 20px/1.3 var(--serif); margin-bottom: 4px; }
+  .principles span { color: var(--muted); font-size: 15px; }
+
+  .program { list-style: none; margin-top: 24px; }
+  .program li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 4px 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .program li:last-child { border-bottom: 1px solid var(--line); }
+  .num { font: 400 22px/1.2 var(--serif); color: var(--muted); }
+  .program b { font: 500 19px/1.3 var(--serif); display: block; }
+  .program i { font-style: normal; color: var(--muted); font-size: 14px; }
+
+  .closing { text-align: center; }
+  .closing .links { margin-top: 28px; }
+
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (min-width: 560px) {
+    main { padding-top: 72px; }
+    h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <span class="eyebrow tag">Ошо-ребалансинг · телесная терапия</span>
+    <div class="portrait"><img src="assets/marina.jpg" alt="Марина"></div>
+    <h1>Марина</h1>
+    <p class="role">Сертифицированный специалист Ошо-ребалансинга</p>
+    <p class="motto">Здесь можно просто быть и&nbsp;чувствовать</p>
+
+    <!-- ССЫЛКИ: заменить # на настоящие адреса -->
+    <nav class="links" aria-label="Связаться">
+      <a class="btn primary" href="#">Записаться на сессию</a>
+      <a class="btn" href="#">Написать в Telegram</a>
+      <a class="btn" href="#">Написать в WhatsApp</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <span class="eyebrow">О специалисте</span>
+    <hr class="rule">
+    <p>Мой путь в ребалансинг начался с личной необходимости — исцелить своё тело, снизить напряжение и вернуть чувствительность к жизни.</p>
+    <p>Пройдя личную терапию и обучение, я поняла, что ребалансинг — это мягкая встреча с реальностью и с собой. Для меня это не просто массаж, а искусство чуткого прикосновения и внимательного присутствия.</p>
+    <p>В своей работе я создаю безопасное пространство, где человек может встретиться с собой без защиты и масок.</p>
+    <p class="sign">Марина</p>
+  </section>
+
+  <section id="method">
+    <span class="eyebrow">Метод</span>
+    <h2>Что такое Ошо-ребалансинг</h2>
+    <p>Это практика восстановления внутреннего баланса через работу с телом. Эмоции, которые не были прожиты, часто остаются в теле в виде напряжения и зажимов.</p>
+    <p>Через прикосновение, дыхание и внимание ребалансинг помогает мягко освободить тело, вернуть чувствительность и внутреннюю целостность.</p>
+    <ul class="principles">
+      <li><b>Прикосновение</b><span>Мягкая работа с тканями тела снимает хроническое напряжение и возвращает контакт с собой.</span></li>
+      <li><b>Дыхание</b><span>Осознанное дыхание открывает доступ к глубинным слоям тела и помогает отпустить накопленное.</span></li>
+      <li><b>Присутствие</b><span>Полное внимание к каждому моменту создаёт пространство для подлинной встречи с собой.</span></li>
+      <li><b>Целостность</b><span>Постепенно тело и душа возвращаются к единству, восстанавливается внутренний баланс.</span></li>
+    </ul>
+  </section>
+
+  <section id="program">
+    <span class="eyebrow">Программа</span>
+    <h2>Десять сессий</h2>
+    <p>Каждая сессия — шаг к более глубокому знакомству с собой. Программа построена как последовательное путешествие к целостности.</p>
+    <ol class="program">
+      <li><span class="num">01</span><div><b>Открытие дыхания</b><i>«Ключ к жизни»</i></div></li>
+      <li><span class="num">02</span><div><b>Заземление</b><i>«Стоять на собственных ногах»</i></div></li>
+      <li><span class="num">03</span><div><b>Отношения</b><i>«Я и мир»</i></div></li>
+      <li><span class="num">04</span><div><b>Контроль и сдача</b><i>«Открытие сексуальности»</i></div></li>
+      <li><span class="num">05</span><div><b>Живот</b><i>«Достигаем сердцевины»</i></div></li>
+      <li><span class="num">06</span><div><b>Выражение и сдерживание</b><i>Спина и диафрагма</i></div></li>
+      <li><span class="num">07</span><div><b>Осознавание сердцевины</b><i>«Нечего терять, кроме своей головы»</i></div></li>
+      <li><span class="num">08–10</span><div><b>Интеграция и обретение целостности</b><i>Соединение всех слоёв, возвращение к себе</i></div></li>
+    </ol>
+  </section>
+
+  <section class="closing">
+    <h2>Прийти на сессию</h2>
+    <p>Напишите мне — расскажу, как проходит первая встреча, и подберём удобное время.</p>
+    <nav class="links" aria-label="Записаться">
+      <a class="btn primary" href="#">Записаться на сессию</a>
+    </nav>
+  </section>
+
+  <footer>© Марина · Ошо-ребалансинг</footer>
+
+</main>
+</body>
+</html>
