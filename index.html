@@ -60,6 +60,7 @@
   /* ——— Hero ——— */
   .hero { position: relative; text-align: center; padding-block: 56px 72px; overflow: hidden; }
   .hero .label { position: relative; }
+  .hero-grid { display: grid; }
   .stage { position: relative; width: 250px; max-width: 100%; margin: 34px auto 30px; }
   .sun {
     position: absolute;
@@ -239,13 +240,77 @@
   }
 
   @media (min-width: 760px) {
-    .hero { padding-top: 80px; }
     .rail {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      max-width: 1000px; margin-left: auto; margin-right: auto; overflow: visible;
+      max-width: 1076px; margin-left: auto; margin-right: auto; overflow: visible;
     }
     .step { max-width: none; }
     .swipe { display: none; }
+  }
+
+  /* ——— Desktop: two-column compositions ——— */
+  @media (min-width: 960px) {
+    body { font-size: 17px; }
+    .wrap { max-width: 1120px; }
+    h2 { font-size: 54px; }
+
+    .hero { text-align: left; padding-block: 64px 40px; }
+    .hero-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-areas: "stage label" "stage text";
+      grid-template-rows: auto 1fr;
+      column-gap: 96px;
+      align-items: start;
+    }
+    .hero-label { grid-area: label; align-self: end; margin-top: 70px; }
+    .stage { grid-area: stage; width: 100%; max-width: 420px; margin: 20px 0 0 auto; }
+    .sun { width: 560px; height: 560px; margin-left: -280px; top: -70px; }
+    .hero-text { grid-area: text; padding-top: 28px; }
+    h1 { font-size: 128px; }
+    .role { font-size: 16px; }
+    .lead { font-size: 34px; max-width: 420px; margin: 40px 0 0; }
+    .hero .cta-row { max-width: 420px; margin-top: 44px; }
+    .scroll-hint { display: none; }
+
+    .pause { padding-block: 104px; text-align: left; }
+    .pause-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+    .pause p.small { margin-left: 0; font-size: 16px; }
+    .breath { width: 300px; height: 300px; margin: 0 auto; }
+
+    .about { padding-block: 128px 40px; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 96px; align-items: end; }
+    .quote { font-size: 50px; margin-bottom: 0; }
+    .about-text { max-width: 460px; }
+
+    .supports { padding-block: 112px 40px; }
+    .supports-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 96px; align-items: start; }
+    .supports-head { position: sticky; top: 48px; }
+    .words { margin-top: 8px; grid-template-columns: 1fr 1fr; gap: 56px 48px; }
+    .words li, .words li:nth-child(even) { justify-self: start; text-align: left; max-width: none; }
+    .words li:nth-child(even) b { flex-direction: row; }
+    .words b { font-size: 44px; }
+
+    .program { padding-block: 112px 120px; }
+    .program-head { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: end; }
+    .program .intro { max-width: 440px; }
+    .rail {
+      margin-top: 48px; gap: 18px;
+      padding-left: max(22px, env(safe-area-inset-left, 0px));
+      padding-right: max(22px, env(safe-area-inset-right, 0px));
+      box-sizing: content-box;
+    }
+    .step { min-height: 260px; transition: transform .35s ease, box-shadow .35s ease; }
+    .step:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(80,45,25,.35); }
+
+    .card {
+      display: grid; grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 64px; align-items: center;
+      padding: 72px 72px; text-align: left;
+    }
+    .card::before { left: auto; right: 120px; top: -170px; width: 380px; height: 380px; margin-left: 0; }
+    .card p.text { margin-left: 0; }
+    .card .cta-row { margin-top: 0; }
+    .closing { padding-block: 0 96px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sun { animation: none; }
@@ -260,11 +325,13 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="label">Ошо-ребалансинг · телесная терапия</p>
+    <div class="hero-grid">
+    <p class="label hero-label">Ошо-ребалансинг · телесная терапия</p>
     <div class="stage">
       <div class="sun" aria-hidden="true"></div>
       <figure class="arch"><img src="assets/marina.jpg" alt="Марина, специалист Ошо-ребалансинга"></figure>
     </div>
+    <div class="hero-text">
     <h1>Марина</h1>
     <p class="role">Сертифицированный специалист Ошо-ребалансинга</p>
     <p class="lead">Здесь можно просто быть и&nbsp;чувствовать</p>
@@ -282,51 +349,71 @@
         </a>
       </div>
     </div>
+    </div>
+    </div>
     <span class="scroll-hint" aria-hidden="true"></span>
   </div>
 </header>
 
 <section class="pause">
   <div class="wrap">
+    <div class="pause-grid">
+    <div class="pause-text">
     <p class="label">Пауза</p>
     <h2 style="margin-top:18px">Сделайте вдох</h2>
     <p class="small">Нажмите на круг и подышите вместе с ним. Три медленных вдоха.</p>
+    </div>
     <button class="breath" id="breath" type="button" aria-live="polite">
       <span class="orb" aria-hidden="true"></span>
       <span id="breath-word">начать</span>
     </button>
+    </div>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
+    <div class="about-grid">
+    <div>
     <p class="label">Обо мне</p>
     <p class="quote">Ребалансинг для меня — это <em>мягкая встреча</em> с&nbsp;реальностью и&nbsp;с&nbsp;собой</p>
+    </div>
+    <div class="about-text">
     <p>Мой путь начался с личной необходимости: исцелить своё тело, снизить напряжение и вернуть чувствительность к жизни. После личной терапии и обучения я стала сертифицированным специалистом.</p>
     <p>Это не просто массаж. Это чуткое прикосновение и внимательное присутствие. Я создаю безопасное пространство, где можно встретиться с собой без защиты и масок.</p>
     <p class="sign">Марина</p>
+    </div>
+    </div>
   </div>
 </section>
 
 <section class="supports" id="method">
   <div class="wrap">
+    <div class="supports-grid">
+    <div class="supports-head">
     <p class="label">Метод</p>
     <h2>На чём держится сессия</h2>
     <p class="intro">Непрожитые эмоции остаются в теле напряжением и зажимами. Ребалансинг мягко их отпускает.</p>
+    </div>
     <ul class="words">
       <li><b>Прикосновение</b><span>Мягкая работа с тканями тела снимает хроническое напряжение.</span></li>
       <li><b>Дыхание</b><span>Осознанное дыхание открывает глубинные слои и помогает отпустить накопленное.</span></li>
       <li><b>Присутствие</b><span>Полное внимание к каждому моменту — пространство для встречи с собой.</span></li>
       <li><b>Целостность</b><span>Тело и душа постепенно возвращаются к единству.</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
 <section class="program" id="program">
   <div class="wrap">
+    <div class="program-head">
+    <div>
     <p class="label">Программа</p>
     <h2>Путь в десять сессий</h2>
-    <p class="intro">Каждая встреча — шаг к более глубокому знакомству с собой.</p>
+    </div>
+    <p class="intro">Каждая встреча — шаг к более глубокому знакомству с собой. Программа построена как последовательное путешествие к целостности.</p>
+    </div>
   </div>
   <div class="rail" tabindex="0" aria-label="Сессии программы">
     <article class="step"><span class="n">01</span><b>Открытие дыхания</b><i>«Ключ к жизни»</i></article>
@@ -344,9 +431,11 @@
 <section class="closing" id="contact">
   <div class="wrap">
     <div class="card">
+      <div class="card-text">
       <p class="label">Первая встреча</p>
       <h2 style="margin-top:16px">Приходите знакомиться</h2>
       <p class="text">Напишите мне, расскажу, как проходит сессия, и подберём удобное время.</p>
+      </div>
       <div class="cta-row">
         <a class="btn btn-main" href="#">Записаться на сессию</a>
         <div class="pair">
