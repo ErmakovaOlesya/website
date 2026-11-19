@@ -11,190 +11,211 @@
 <meta property="og:image" content="assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Layout: a classic specialist site — full-width photo, then alternating text/photo blocks.
-     Colors: warm butter cream and tender young-leaf green. */
+  /* Layout: modern bento — large rounded tiles of photo and colour, big type, lots of air.
+     Colour: butter cream + fresh pale leaf, deep forest green for text and actions. */
   :root {
-    --bg: #fffcf3;
-    --card: #fffefa;
-    --soft: #faf2dc;
-    --powder: #f5eacb;
-    --sage: #a3b67f;
-    --sage-dark: #6b7f47;
-    --text: #3e3a2c;
-    --muted: #756e58;
-    --line: #ece2c6;
-    --serif: "Lora", Georgia, "Times New Roman", serif;
-    --sans: "Open Sans", Arial, Helvetica, sans-serif;
+    --bg: #fbfaf5;
+    --tile: #ffffff;
+    --butter: #f4ecd2;
+    --leaf: #dbe7c6;
+    --leaf-2: #c3d6a3;
+    --forest: #253c21;
+    --ink: #1d2119;
+    --muted: #5e6556;
+    --line: #e7e4d8;
+    --font: "Onest", "Helvetica Neue", Arial, sans-serif;
+    --r: 28px;
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { background: var(--bg); color: var(--text); font: 400 16px/1.65 var(--sans); }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
   img { display: block; max-width: 100%; }
-  main img { filter: sepia(.14) saturate(1.06); } /* warms the cool grey studio walls */
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--sage-dark); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
   .wrap {
-    max-width: 1100px; margin: 0 auto;
-    padding-left: max(20px, env(safe-area-inset-left, 0px));
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    max-width: 1240px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; text-wrap: balance; }
-  h2 { font-size: clamp(28px, 6vw, 40px); }
-  h3 { font-size: 22px; font-weight: 500; }
-  p + p { margin-top: 14px; }
-  section { padding-block: 72px; }
-  .soft { background: var(--soft); }
-  .center { text-align: center; }
-  .sec-title { margin-bottom: 40px; }
-  .sec-title p { color: var(--muted); max-width: 640px; margin: 14px auto 0; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 7vw, 64px); }
+  h3 { font-size: clamp(22px, 4vw, 28px); letter-spacing: -.015em; line-height: 1.15; }
+  p + p { margin-top: 12px; }
+  section { padding-block: 12px; }
   .muted { color: var(--muted); }
+  .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .tile { border-radius: var(--r); background: var(--tile); padding: 28px 24px; min-width: 0; position: relative; overflow: hidden; }
+  .tile.butter { background: var(--butter); }
+  .tile.leaf { background: var(--leaf); }
+  .tile.forest { background: var(--forest); color: #f4f2e6; }
+  .tile.photo { padding: 0; background: var(--leaf); }
+  .tile.photo img { width: 100%; height: 100%; object-fit: cover; }
+  .sec-head { display: grid; gap: 14px; padding: 72px 0 28px; }
+  .sec-head p { max-width: 560px; color: var(--muted); font-size: 18px; }
 
   /* Buttons */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 48px; padding: 0 28px; border-radius: 999px;
-    font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer;
-    border: 1px solid transparent; transition: background .2s, border-color .2s, color .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 24px; border-radius: 14px;
+    font: 500 16px/1 var(--font); text-decoration: none; cursor: pointer; border: 0;
+    transition: background .2s, transform .2s;
   }
-  .btn-main { background: var(--sage-dark); color: #fff; }
-  .btn-main:hover { background: #5b6d3b; }
-  .btn-line { background: var(--card); color: var(--text); border-color: var(--sage); }
-  .btn-line:hover { background: var(--soft); }
+  .btn:active { transform: scale(.98); }
+  .btn-dark { background: var(--forest); color: #f4f2e6; }
+  .btn-dark:hover { background: #1a2d17; }
+  .btn-light { background: rgba(255,255,255,.7); color: var(--ink); }
+  .btn-light:hover { background: #fff; }
+  .btn-cream { background: #f4f2e6; color: var(--forest); }
+  .btn-cream:hover { background: #fff; }
+  .btn .arr { font-size: 18px; line-height: 1; }
   .btn svg { width: 18px; height: 18px; flex: none; }
 
   /* Header */
-  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
-  .brand { font: 500 19px/1.1 var(--serif); text-decoration: none; }
-  .brand small { display: block; font: 400 12px/1.3 var(--sans); color: var(--muted); }
-  .nav { display: none; gap: 26px; font-size: 15px; }
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(251,250,245,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand { font-weight: 600; font-size: 17px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .nav { display: none; gap: 28px; font-size: 15px; }
   .nav a { text-decoration: none; color: var(--muted); }
-  .nav a:hover { color: var(--text); }
-  .top-phone { font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .nav a:hover { color: var(--ink); }
+  .top .btn { min-height: 42px; padding: 0 18px; font-size: 15px; border-radius: 12px; }
 
   /* Hero */
-  .hero { position: relative; padding: 0; background: var(--soft); }
-  .hero-img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 66% 20%; }
-  .hero-text { padding-block: 32px 8px; text-align: center; }
-  .hero-text .pre { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--sage-dark); font-weight: 600; }
-  .hero-text h1 { font-size: clamp(34px, 9vw, 58px); margin-top: 10px; }
-  .hero-text .sub { font: 400 clamp(19px, 4.6vw, 24px)/1.4 var(--serif); color: var(--muted); margin-top: 12px; }
-  .hero-text .btn { margin-top: 26px; }
-  .wave { display: block; width: 100%; height: 60px; margin-top: 32px; }
+  .hero { display: grid; gap: 12px; padding-top: 4px; }
+  .hero .tile.photo { aspect-ratio: 4 / 3.3; }
+  .hero .tile.photo img { object-position: 64% 22%; }
+  .hero-text { display: flex; flex-direction: column; gap: 20px; padding: 32px 24px; }
+  .hero-text h1 { font-size: clamp(46px, 12.5vw, 104px); letter-spacing: -.04em; line-height: .95; }
+  .hero-text .lead { font-size: clamp(20px, 4.6vw, 28px); line-height: 1.3; letter-spacing: -.015em; max-width: 520px; }
+  .hero-text .small { color: var(--muted); max-width: 480px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(37,60,33,.15); }
+  .meta b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+  .meta span { font-size: 13px; color: var(--muted); }
 
-  /* Intro */
-  .intro h2 { text-align: center; margin-bottom: 40px; }
-  .intro-grid { display: grid; gap: 32px; }
-  .intro-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 420px; width: 100%; margin: 0 auto; }
-  .intro-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
-  .facts li { list-style: none; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
-  .facts b { display: block; font-family: var(--serif); font-weight: 500; font-size: 16px; color: var(--sage-dark); }
+  /* About */
+  .about { display: grid; gap: 12px; }
+  .about .tile.photo { aspect-ratio: 4 / 5; }
+  .about .text h2 { margin-bottom: 22px; }
+  .about .text p { font-size: 17px; }
+  .about .text .big { font-size: clamp(20px, 4.4vw, 26px); line-height: 1.35; letter-spacing: -.015em; color: var(--ink); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .facts .tile { padding: 22px 20px; }
+  .facts b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .facts span { color: var(--muted); font-size: 14px; }
 
-  /* Alternating blocks */
-  .split { display: grid; gap: 32px; align-items: center; }
-  .split .photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 460px; width: 100%; }
-  .split .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .split h2 { margin-bottom: 20px; }
-  .ticks { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
-  .ticks li { position: relative; padding-left: 28px; }
-  .ticks li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2px solid var(--sage); border-bottom: 2px solid var(--sage); transform: rotate(-45deg); }
-  .note { margin-top: 26px; padding: 18px 20px; border-left: 3px solid var(--sage); background: var(--card); border-radius: 0 10px 10px 0; }
-  .note b { font-family: var(--serif); font-weight: 500; font-size: 18px; display: block; margin-bottom: 4px; }
+  /* Method */
+  .statement { font-size: clamp(28px, 6vw, 56px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; max-width: 1000px; padding: 72px 0 28px; text-wrap: balance; }
+  .statement em { font-style: normal; color: #6f8f45; }
+  .method { display: grid; gap: 12px; }
+  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .parts .tile { padding: 22px 20px; min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .parts .tile b { font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--forest); }
+  .method .tile.photo { aspect-ratio: 4 / 3; }
+  .method .forest h3 { margin-bottom: 12px; }
+  .method .forest p { color: rgba(244,242,230,.78); }
 
   /* Benefits */
-  .cols { display: grid; gap: 20px; }
-  .col { background: var(--card); border-radius: 16px; padding: 28px 24px; min-width: 0; }
-  .col h3 { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .col li { list-style: none; }
-  .col li + li { margin-top: 16px; }
-  .col li b { display: block; font-weight: 600; font-size: 15px; }
-  .col li span { color: var(--muted); font-size: 15px; }
+  .bento { display: grid; gap: 12px; }
+  .bento h3 { margin-bottom: 18px; }
+  .bento ul { list-style: none; display: grid; gap: 14px; }
+  .bento li b { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
+  .bento li span { color: var(--muted); font-size: 15px; }
+  .bento .tile.photo { min-height: 280px; }
 
   /* Course */
-  .sessions { max-width: 860px; margin: 0 auto; border-top: 1px solid var(--line); }
+  .sessions { border-top: 1px solid var(--line); }
   details.s { border-bottom: 1px solid var(--line); }
   details.s summary {
     list-style: none; cursor: pointer;
-    display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 12px; align-items: center;
-    padding: 18px 0;
+    display: grid; grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 12px; align-items: center; padding: 22px 0;
   }
   details.s summary::-webkit-details-marker { display: none; }
-  .s .n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sage-dark); color: #fff; font: 600 14px/1 var(--sans); }
-  .s .t b { display: block; font: 500 19px/1.3 var(--serif); }
-  .s .t small { display: block; font-size: 14px; color: var(--muted); }
-  .s .arrow { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .25s; justify-self: center; }
-  details.s[open] .arrow { transform: rotate(-135deg); }
-  .s .body { display: grid; gap: 20px; padding: 0 0 24px 56px; color: var(--muted); }
-  .s .body img { border-radius: 12px; width: 100%; max-width: 360px; aspect-ratio: 4 / 3; object-fit: cover; }
+  .s .n { font-size: 15px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .s .t b { display: block; font-size: clamp(20px, 4.4vw, 28px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+  .s .t small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .s .pl { width: 40px; height: 40px; border-radius: 12px; background: var(--butter); position: relative; transition: background .2s; }
+  .s .pl::before, .s .pl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--forest); transform: translate(-50%, -50%); border-radius: 2px; }
+  .s .pl::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s; }
+  details.s[open] .pl { background: var(--leaf-2); }
+  details.s[open] .pl::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .s .body { display: grid; gap: 18px; padding: 0 0 28px 68px; color: var(--muted); font-size: 17px; }
+  .s .body img { width: 100%; max-width: 420px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
 
   /* Gallery */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 12px; }
+  .gallery .tile.photo { aspect-ratio: 3 / 4; }
 
-  /* Two cards */
-  .two { display: grid; gap: 20px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; min-width: 0; }
-  .soft .card { border-color: var(--card); }
-  .card h3 { margin-bottom: 14px; }
-  .card .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 10px; }
-  .list li { list-style: none; position: relative; padding-left: 18px; }
-  .list li + li { margin-top: 12px; }
-  .list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
-  .list li b { font-weight: 600; }
+  /* How to */
+  .grid2 { display: grid; gap: 12px; }
+  .grid2 .tile h3 { margin-bottom: 16px; }
+  .clean { list-style: none; display: grid; gap: 12px; }
+  .clean li { padding-left: 22px; position: relative; color: var(--muted); }
+  .clean li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--forest); }
+  .clean li b { color: var(--ink); font-weight: 500; }
 
   /* Who */
-  .who { background: var(--powder); }
-  .who .text { max-width: 760px; margin: 0 auto; text-align: center; }
-  .who .lead { font: 400 clamp(21px, 4.8vw, 27px)/1.45 var(--serif); margin: 20px 0; }
+  .who.tile { padding: 48px 24px; }
+  .who .big { font-size: clamp(26px, 5.6vw, 52px); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; max-width: 980px; margin: 18px 0 22px; text-wrap: balance; }
+  .who p.muted { max-width: 640px; font-size: 17px; color: #3d4a31; }
 
   /* Prices */
-  .price-list { max-width: 760px; margin: 0 auto; }
-  .price-row { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; }
-  .price-row .name { font: 500 clamp(18px, 4.4vw, 22px)/1.3 var(--serif); }
-  .price-row .name small { display: block; font: 400 14px/1.4 var(--sans); color: var(--muted); }
-  .price-row .dots { flex: 1; border-bottom: 1px dotted #cdbf98; transform: translateY(-6px); min-width: 20px; }
-  .price-row .sum { font: 600 clamp(20px, 5vw, 24px)/1 var(--sans); color: var(--sage-dark); white-space: nowrap; }
+  .prices { display: grid; gap: 12px; }
+  .price { display: flex; flex-direction: column; gap: 6px; padding: 32px 26px; }
+  .price .amount { font-size: clamp(52px, 12vw, 88px); font-weight: 500; letter-spacing: -.045em; line-height: 1; margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .price .amount small { font-size: .45em; letter-spacing: 0; margin-left: 6px; }
+  .price .dur { color: var(--muted); font-size: 16px; }
+  .price .btn { margin-top: 26px; align-self: flex-start; }
+  .terms { display: grid; gap: 12px; margin-top: 12px; }
+  .terms .tile { padding: 22px 22px; }
+  .terms b { display: block; font-weight: 500; margin-bottom: 4px; }
+  .terms p { color: var(--muted); font-size: 15px; }
 
-  /* Contacts */
-  .contact { text-align: center; }
-  .contact .place { color: var(--muted); margin-top: 14px; }
-  .contact .lead { font: 400 clamp(19px, 4.6vw, 23px)/1.45 var(--serif); max-width: 620px; margin: 22px auto 0; }
-  .contact .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-  .phone { display: inline-block; margin-top: 26px; font: 600 22px/1.2 var(--sans); text-decoration: none; }
-  .phone-sub { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  /* Contact */
+  .contact.tile { padding: 44px 24px; display: grid; gap: 28px; }
+  .contact h2 { color: #f4f2e6; }
+  .contact .lead { color: rgba(244,242,230,.78); font-size: 18px; max-width: 520px; margin-top: 14px; }
+  .contact .phone { font-size: clamp(30px, 7.5vw, 56px); font-weight: 500; letter-spacing: -.03em; text-decoration: none; color: #f4f2e6; font-variant-numeric: tabular-nums; }
+  .contact .phone-sub { color: rgba(244,242,230,.6); font-size: 14px; margin-top: 6px; }
+  .contact .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact .place { color: rgba(244,242,230,.6); font-size: 15px; }
 
-  footer { background: var(--sage-dark); color: var(--card); text-align: center; font-size: 14px; padding-block: 22px; }
-  footer p { opacity: .85; }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
-  @media (max-width: 420px) {
-    .top-phone { font-size: 14px; }
-    .brand { font-size: 17px; }
+  @media (min-width: 720px) {
+    .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .parts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid2 { grid-template-columns: 1fr 1fr; }
+    .prices { grid-template-columns: 1fr 1fr; }
+    .terms { grid-template-columns: 1fr 1fr; }
+    .tile { padding: 36px 34px; }
   }
-  @media (min-width: 760px) {
-    section { padding-block: 96px; }
-    .two { grid-template-columns: 1fr 1fr; }
-    .cols { grid-template-columns: repeat(3, 1fr); }
-    .gallery { gap: 16px; }
-    .facts { grid-template-columns: repeat(4, 1fr); }
-  }
-  @media (min-width: 960px) {
+  @media (min-width: 1000px) {
     .nav { display: flex; }
-    .hero { min-height: 620px; display: grid; align-items: center; overflow: hidden; }
-    .hero-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 80% 22%; }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(250,242,220,.96) 0%, rgba(250,242,220,.82) 30%, rgba(250,242,220,.12) 56%, rgba(250,242,220,.12) 100%); }
-    .hero-inner { position: relative; z-index: 1; width: 100%; }
-    .hero-text { text-align: left; max-width: 480px; padding-block: 80px 130px; }
-    .hero-text h1 { font-size: 54px; }
-    .wave { position: absolute; left: 0; right: 0; bottom: -1px; margin: 0; z-index: 1; height: 80px; }
-    .intro-grid { grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
-    .split { grid-template-columns: 1fr 1fr; gap: 64px; }
-    .s .body { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+    .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(calc(100vh - 84px), 760px); }
+    .hero .tile.photo { aspect-ratio: auto; order: 2; }
+    .hero-text { padding: 48px 48px 36px; }
+    .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .about .text { padding: 48px; }
+    .about .facts { grid-column: 1 / -1; }
+    .method { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .method .parts { grid-column: 1 / -1; }
+    .method .tile.photo { aspect-ratio: 16 / 11; }
+    .method .forest { display: flex; flex-direction: column; justify-content: flex-end; padding: 44px; }
+    .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bento .wide { grid-column: span 2; }
+    .bento .tile.photo { min-height: 0; }
+    .s .body { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; padding-left: 68px; }
     .s .body img { order: 2; }
+    .who.tile { padding: 80px 64px; }
+    .price { padding: 44px 44px; }
+    .contact.tile { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 72px 64px; }
+    .contact .right { text-align: right; display: grid; gap: 18px; justify-items: end; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -203,199 +224,212 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#hero">Марина Денискина<small>ребалансинг OSHO</small></a>
+    <a class="brand" href="#hero">Марина Денискина</a>
     <nav class="nav" aria-label="Разделы">
       <a href="#about">Обо мне</a>
-      <a href="#method">Ребалансинг</a>
+      <a href="#method">Метод</a>
       <a href="#course">Курс</a>
       <a href="#prices">Цены</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a class="top-phone" href="tel:+79858885357">+7 985 888-53-57</a>
+    <a class="btn btn-dark" href="#contact">Записаться</a>
   </div>
 </header>
 
 <main>
 
-<section class="hero" id="hero">
-  <img class="hero-img" src="assets/hero.jpg" alt="Марина Денискина">
-  <div class="wrap hero-inner">
-    <div class="hero-text">
-      <p class="pre">Ребалансинг OSHO · телесная терапия · Москва</p>
-      <h1>Марина Денискина</h1>
-      <p class="sub">Здесь можно просто быть и чувствовать</p>
-      <a class="btn btn-main" href="#contact">Запись на сессию</a>
+<section id="hero">
+  <div class="wrap hero">
+    <div class="tile photo"><img src="assets/hero.jpg" alt="Марина Денискина"></div>
+    <div class="tile butter hero-text">
+      <p class="eyebrow">Ребалансинг OSHO · телесная терапия · Москва</p>
+      <h1>Ребалансинг</h1>
+      <p class="lead">Здесь можно просто быть и чувствовать</p>
+      <p class="small">Мягкий метод телесной терапии для тех, кто хочет познакомиться с собой, освободиться от напряжения и позволить себе чувствовать вкус жизни.</p>
+      <div class="hero-btns">
+        <a class="btn btn-dark" href="#contact">Записаться на сессию <span class="arr">→</span></a>
+        <a class="btn btn-light" href="#course">Курс из 10 сессий</a>
+      </div>
+      <div class="meta">
+        <div><b>60 мин</b><span>ознакомительная</span></div>
+        <div><b>100 мин</b><span>полная сессия</span></div>
+        <div><b>10</b><span>сессий в курсе</span></div>
+      </div>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 360 0 720 90 1080 40 C 1260 15 1380 25 1440 35 L1440 80 L0 80 Z" fill="#fffcf3"/></svg>
 </section>
 
-<section class="intro" id="about">
+<section id="about">
   <div class="wrap">
-    <h2>Давайте знакомиться! Я — Марина Денискина, телесный терапевт</h2>
-    <div class="intro-grid">
-      <div class="intro-photo"><img src="assets/about.jpg" alt="Марина Денискина" loading="lazy"></div>
-      <div>
-        <p>Я сертифицированный ребалансер OSHO. За моими плечами опыт работы с телом: как спортсменки, тренера, массажиста, кинезиолога.</p>
-        <p>К ребалансингу меня привела собственная травма, которая поставила точку в моей спортивной карьере и стала началом совсем другого пути. Я училась слышать себя, исследовать боль не как врага, а как подсказку. И постепенно открылось удивительное: наше тело — это не просто физическая оболочка. Оно живёт, дышит, говорит с нами на своём тихом, но очень честном языке.</p>
-        <p>Желание помочь себе переросло в изучение телесной терапии. Для меня ребалансинг — это не просто фасциальный массаж, а искусство чуткого, полного любви прикосновения. Я убедилась на своём опыте: ребалансинг мягко возвращает телу свободу, а жизни — вкус.</p>
-        <p><b>Я приглашаю вас в это бережное путешествие — к себе через тело.</b></p>
-        <ul class="facts">
-          <li><b>Спорт</b>спортсменка, тренер</li>
-          <li><b>Массаж</b>массажист</li>
-          <li><b>Кинезиология</b>кинезиолог</li>
-          <li><b>OSHO</b>сертифицированный ребалансер</li>
-        </ul>
+    <div class="sec-head"><p class="eyebrow">Обо мне</p></div>
+    <div class="about">
+      <div class="tile photo"><img src="assets/about.jpg" alt="Марина Денискина" loading="lazy"></div>
+      <div class="tile text">
+        <h2>Марина Денискина</h2>
+        <p class="big">Сертифицированный ребалансер OSHO, телесный терапевт. Тело живёт, дышит и говорит с нами на своём тихом, но очень честном языке.</p>
+        <p class="muted" style="margin-top:20px">К ребалансингу меня привела собственная травма, которая поставила точку в моей спортивной карьере и стала началом совсем другого пути. Я училась слышать себя, исследовать боль не как врага, а как подсказку.</p>
+        <p class="muted">Желание помочь себе переросло в изучение телесной терапии. Для меня ребалансинг — не просто фасциальный массаж, а искусство чуткого, полного любви прикосновения. Он мягко возвращает телу свободу, а жизни — вкус.</p>
+        <p style="margin-top:20px">Я приглашаю вас в это бережное путешествие — к себе через тело.</p>
+      </div>
+      <div class="facts">
+        <div class="tile leaf"><b>Спорт</b><span>спортсменка и тренер</span></div>
+        <div class="tile butter"><b>Массаж</b><span>массажист</span></div>
+        <div class="tile leaf"><b>Кинезиология</b><span>кинезиолог</span></div>
+        <div class="tile butter"><b>OSHO</b><span>сертифицированный ребалансер</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="soft" id="method">
-  <div class="wrap split">
-    <div class="photo"><img src="assets/method.jpg" alt="Марина проводит сессию ребалансинга" loading="lazy"></div>
-    <div>
-      <h2>Что такое ребалансинг</h2>
-      <p>Ребалансинг (Rebalancing) — глубокая телесная практика, которая мягко работает с телом, эмоциями и состоянием.</p>
-      <p>Эмоции, которые мы не прожили, остаются в теле напряжением, зажимами, блоками, болью. Ребалансинг мягко работает с ними — через прикосновение, дыхание и внимание.</p>
-      <ul class="ticks">
-        <li>индивидуальный анализ тела</li>
-        <li>глубокая работа с фасциями — соединительной тканью</li>
-        <li>техники освобождения суставов</li>
-        <li>работа с дыханием</li>
-      </ul>
-      <p style="margin-top:22px">В результате улучшаются подвижность, кровоснабжение тканей, осанка, общее физическое и эмоциональное состояние.</p>
-      <div class="note"><b>Сессия — как медитация вдвоём</b>В безопасном пространстве принятия даже лёгкое касание трогает самые глубокие слои. Воздействие происходит сразу на энергетическом, физическом и психологическом уровнях.</div>
-    </div>
-  </div>
-</section>
-
-<section id="benefits" class="soft" style="padding-top:0">
+<section id="method">
   <div class="wrap">
-    <div class="sec-title center">
-      <h2>Что даёт ребалансинг</h2>
-      <p>Соединение тела, сердца и ума. И в этой целостности появляется главное — ощущение, что вы живёте свою жизнь, а не чужую.</p>
+    <p class="statement">Эмоции, которые мы не прожили, остаются в теле <em>напряжением, зажимами, болью.</em> Ребалансинг мягко работает с ними — через прикосновение, дыхание и внимание.</p>
+    <div class="method">
+      <div class="tile photo"><img src="assets/method.jpg" alt="Марина проводит сессию ребалансинга" loading="lazy"></div>
+      <div class="tile forest">
+        <p class="eyebrow" style="color:rgba(244,242,230,.6);margin-bottom:auto">Метод</p>
+        <h3 style="margin-top:40px">Сессия — как медитация вдвоём</h3>
+        <p>В безопасном пространстве принятия даже лёгкое касание трогает самые глубокие слои. Воздействие происходит сразу на энергетическом, физическом и психологическом уровнях. Улучшаются подвижность, осанка, кровоснабжение тканей, общее состояние.</p>
+      </div>
+      <div class="parts">
+        <div class="tile"><span class="dot"></span><b>Индивидуальный анализ тела</b></div>
+        <div class="tile"><span class="dot"></span><b>Глубокая работа с фасциями</b></div>
+        <div class="tile"><span class="dot"></span><b>Освобождение суставов</b></div>
+        <div class="tile"><span class="dot"></span><b>Работа с дыханием</b></div>
+      </div>
     </div>
-    <div class="cols">
-      <div class="col">
-        <h3>На уровне тела</h3>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Что даёт ребалансинг</p>
+      <h2>Соединение тела, сердца и ума</h2>
+      <p>И в этой целостности появляется главное — ощущение, что вы живёте свою жизнь, а не чужую.</p>
+    </div>
+    <div class="bento">
+      <div class="tile leaf">
+        <h3>Тело</h3>
         <ul>
-          <li><b>Снимает хроническое напряжение</b><span>Прикосновение размягчает мышечные и фасциальные зажимы, которые копились годами как следы стресса и сдержанных эмоций.</span></li>
-          <li><b>Улучшает осанку, подвижность, дыхание</b><span>Через работу с грудной клеткой и диафрагмой дыхание становится глубже, а тело — устойчивее.</span></li>
-          <li><b>Высвобождает энергию</b><span>Когда тело перестаёт тратить ресурс на поддержание блоков, появляется больше сил и лёгкости.</span></li>
+          <li><b>Уходит хроническое напряжение</b><span>Размягчаются мышечные и фасциальные зажимы, копившиеся годами.</span></li>
+          <li><b>Осанка, суставы, дыхание</b><span>Дыхание глубже, тело устойчивее и центрированнее.</span></li>
+          <li><b>Больше энергии</b><span>Тело перестаёт тратить ресурс на поддержание блоков.</span></li>
         </ul>
       </div>
-      <div class="col">
-        <h3>На уровне сердца и души</h3>
+      <div class="tile photo"><img src="assets/g1.jpg" alt="Мягкое прикосновение к шее" loading="lazy"></div>
+      <div class="tile butter">
+        <h3>Сердце и душа</h3>
         <ul>
-          <li><b>Проживание подавленных чувств</b><span>Могут проявиться старые эмоции — гнев, печаль, страх. Их можно наконец почувствовать и отпустить.</span></li>
-          <li><b>Возвращение к чувствованию</b><span>Вы перестаёте только думать и начинаете проживать эмоции, быть в контакте.</span></li>
-          <li><b>Встреча с внутренним ребёнком</b><span>Открывается доступ к детским потребностям и возможность заботиться о себе по-новому.</span></li>
-          <li><b>Обретение целостности</b><span>Снимается разрыв между «надо» и «хочу». Вы живёте из своего центра, а не из чужих ожиданий.</span></li>
+          <li><b>Проживание подавленных чувств</b><span>Старые гнев, печаль, страх можно почувствовать и отпустить.</span></li>
+          <li><b>Возвращение к чувствованию</b><span>Не только думать, но и проживать, быть в контакте.</span></li>
+          <li><b>Встреча с внутренним ребёнком</b><span>Возможность заботиться о себе по-новому.</span></li>
+          <li><b>Целостность</b><span>Разрыв между «надо» и «хочу» уходит.</span></li>
         </ul>
       </div>
-      <div class="col">
-        <h3>На уровне ума</h3>
-        <ul>
-          <li><b>Остановка внутреннего диалога</b><span>Внимание возвращается в тело, появляется пауза между стимулом и реакцией.</span></li>
-          <li><b>Снижение тревожности</b><span>Тревога уменьшается не через «убеждение себя», а через расслабление тела.</span></li>
-          <li><b>Прояснение мыслей</b><span>Меньше тумана, больше способности видеть ситуацию целиком.</span></li>
-          <li><b>Возможность увидеть паттерны</b><span>Заметить привычные сценарии и выбрать иначе — не из страха, а из ясности.</span></li>
-          <li><b>Ослабление внутреннего критика</b><span>Ум перестаёт быть судьёй и становится наблюдателем.</span></li>
+      <div class="tile wide">
+        <h3>Ум</h3>
+        <ul style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px">
+          <li><b>Останавливается внутренний диалог</b><span>Появляется пауза между стимулом и реакцией.</span></li>
+          <li><b>Снижается тревожность</b><span>Через расслабление тела, а не «убеждение себя».</span></li>
+          <li><b>Проясняются мысли</b><span>Меньше тумана, видно ситуацию целиком.</span></li>
+          <li><b>Видны паттерны</b><span>Можно выбрать иначе — не из страха, а из ясности.</span></li>
+          <li><b>Тише внутренний критик</b><span>Ум становится наблюдателем, а не судьёй.</span></li>
         </ul>
       </div>
+      <div class="tile photo"><img src="assets/g2.jpg" alt="Работа с лицом" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 <section id="course">
   <div class="wrap">
-    <div class="sec-title center">
-      <h2>Курс из 10 сессий. Путь к себе шаг за шагом</h2>
-      <p>Каждая сессия посвящена определённым зонам тела и своей теме. Мы идём последовательно: от дыхания к опоре, от опоры к контакту, от контакта к целостности.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Курс из 10 сессий</p>
+      <h2>Путь к себе шаг за шагом</h2>
+      <p>От дыхания к опоре, от опоры к контакту, от контакта к целостности. Каждая сессия посвящена своей зоне тела и своей теме.</p>
     </div>
     <div class="sessions">
       <details class="s" open>
-        <summary><span class="n">1</span><span class="t"><b>«Открыться жизни»</b><small>Грудная клетка и дыхание</small></span><span class="arrow" aria-hidden="true"></span></summary>
+        <summary><span class="n">01</span><span class="t"><b>Открыться жизни</b><small>Грудная клетка и дыхание</small></span><span class="pl" aria-hidden="true"></span></summary>
         <div class="body"><img src="assets/s1.jpg" alt="Работа с грудной клеткой" loading="lazy"><div><p>Дыхание — это наша связь с жизнью. Когда оно свободно, мы чувствуем глубже и живём полнее. Когда мы сдерживаем дыхание, тело постепенно зажимается, а энергии становится меньше.</p><p>Освобождая грудную клетку, мы мягко возвращаем себе возможность дышать глубже и свободнее. Это первый шаг к тому, чтобы вернуть телу лёгкость, а себе — контакт с жизнью.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">2</span><span class="t"><b>«Связь с землёй»</b><small>Ноги и стопы</small></span><span class="arrow" aria-hidden="true"></span></summary>
+        <summary><span class="n">02</span><span class="t"><b>Связь с землёй</b><small>Ноги и стопы</small></span><span class="pl" aria-hidden="true"></span></summary>
         <div class="body"><img src="assets/s2.jpg" alt="Работа со стопой" loading="lazy"><div><p>Ноги — наша опора и связь с реальностью. Они отражают, насколько устойчиво и уверенно мы себя чувствуем, способны ли двигаться в жизни самостоятельно.</p><p>Работа со стопами и ногами мягко возвращает чувство заземлённости, опоры и права занимать своё место.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">3</span><span class="t"><b>«Отношения»</b><small>Плечи и тазовый пояс</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><img src="assets/s3.jpg" alt="Работа с шеей и плечами" loading="lazy"><div><p>Эта сессия — про взаимодействие с миром и людьми. Плечи и таз отвечают за то, как мы двигаемся, соединяемся, принимаем и отдаём.</p><p>Освобождая напряжение в этих зонах, мы возвращаем себе способность быть в контакте без лишних усилий и цепляния. Уважать свои и чужие границы, любить и быть любимыми, прикасаться и позволять себе быть затронутыми.</p></div></div>
+        <summary><span class="n">03</span><span class="t"><b>Отношения</b><small>Плечи и тазовый пояс</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><img src="assets/s3.jpg" alt="Работа с шеей и плечами" loading="lazy"><div><p>Эта сессия — про взаимодействие с миром и людьми. Плечи и таз отвечают за то, как мы двигаемся, соединяемся, принимаем и отдаём.</p><p>Освобождая напряжение в этих зонах, мы возвращаем себе способность быть в контакте без лишних усилий и цепляния. Уважать свои и чужие границы, любить и быть любимыми.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">4</span><span class="t"><b>«Контроль и сдача»</b><small>Внутренняя область ног и таз</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><img src="assets/s4.jpg" alt="Работа с ногой" loading="lazy"><div><p>Работаем с глубокими мышцами бёдер и тазом. Таз — основание, на котором держится всё тело, связующее звено между верхом и низом.</p><p>Главная тема этой зоны — сексуальность, а вместе с ней конфликт между контролем и сдачей. Наша задача — не убрать контроль и не уйти в полную сдачу, а найти между ними живой, естественный баланс.</p></div></div>
+        <summary><span class="n">04</span><span class="t"><b>Контроль и сдача</b><small>Внутренняя область ног и таз</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><img src="assets/s4.jpg" alt="Работа с ногой" loading="lazy"><div><p>Работаем с глубокими мышцами бёдер и тазом. Таз — основание, на котором держится всё тело, связующее звено между верхом и низом.</p><p>Главная тема этой зоны — сексуальность и конфликт между контролем и сдачей. Задача — не убрать контроль и не уйти в полную сдачу, а найти между ними живой, естественный баланс.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">5</span><span class="t"><b>«Возвращение в центр»</b><small>Живот и мышцы поясницы</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><div><p>Живот — эмоциональный центр. Здесь рождаются чувства, здесь живёт интуиция. Подвздошно-поясничная мышца находится в самой сердцевине тела и играет важную роль в ребалансинге.</p><p>Когда расслабляются поверхностные и глубокие мышцы живота и поясницы, уходит напряжение в центре нашего существа и освобождаются самые глубокие чувства.</p></div></div>
+        <summary><span class="n">05</span><span class="t"><b>Возвращение в центр</b><small>Живот и мышцы поясницы</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><div><p>Живот — эмоциональный центр. Здесь рождаются чувства, здесь живёт интуиция. Подвздошно-поясничная мышца находится в самой сердцевине тела и играет важную роль в ребалансинге.</p><p>Когда расслабляются мышцы живота и поясницы, уходит напряжение в центре нашего существа и освобождаются самые глубокие чувства.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">6</span><span class="t"><b>«Право быть собой»</b><small>Спина</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><img src="assets/s6.jpg" alt="Работа со спиной" loading="lazy"><div><p>Напряжение в спине часто связано с тем, что мы сдерживаем себя: тормозим своё развитие, останавливаем энергию, особенно когда дело касается сильных эмоций.</p><p>Когда мышцы спины освобождаются, возвращается гибкость позвоночника и плавность диафрагмы. Появляется способность жить спонтанно, уважая и проживая свои чувства.</p></div></div>
+        <summary><span class="n">06</span><span class="t"><b>Право быть собой</b><small>Спина</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><img src="assets/s6.jpg" alt="Работа со спиной" loading="lazy"><div><p>Напряжение в спине часто связано с тем, что мы сдерживаем себя: тормозим развитие, останавливаем энергию, особенно когда дело касается сильных эмоций.</p><p>Когда мышцы спины освобождаются, возвращается гибкость позвоночника и плавность диафрагмы. Появляется способность жить спонтанно, уважая и проживая свои чувства.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">7</span><span class="t"><b>«Центр осознания»</b><small>Голова, лицо, шея</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><img src="assets/s7.jpg" alt="Работа с головой и лицом" loading="lazy"><div><p>«Нечего терять, кроме своей головы» — основная тема этой сессии.</p><p>Шея — главный мост между мыслями и чувствами. Напрягая шею и челюсть, мы контролируем всё, что появляется на лице, создаём «маски» и прячем своё настоящее лицо.</p><p>Мягкое прикосновение помогает пережить глубокое расслабление и вспомнить ощущение чуда и тайны жизни, которое у каждого из нас было в детстве.</p></div></div>
+        <summary><span class="n">07</span><span class="t"><b>Центр осознания</b><small>Голова, лицо, шея</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><img src="assets/s7.jpg" alt="Работа с головой и лицом" loading="lazy"><div><p>«Нечего терять, кроме своей головы» — основная тема этой сессии.</p><p>Шея — главный мост между мыслями и чувствами. Напрягая шею и челюсть, мы создаём «маски» и прячем своё настоящее лицо. Мягкое прикосновение помогает глубоко расслабиться и вспомнить ощущение чуда и тайны жизни из детства.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">8</span><span class="t"><b>«К целостности. Вертикаль»</b><small>Соединение верха и низа тела</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><img src="assets/g3.jpg" alt="Сессия ребалансинга" loading="lazy"><div><p>Горизонтальные линии разделения могут проходить через таз, талию, диафрагму или шею. Когда эти части соединяются, в теле появляется равновесие: корни и небо, чувства и разум, сознательное и бессознательное.</p></div></div>
+        <summary><span class="n">08</span><span class="t"><b>К целостности. Вертикаль</b><small>Соединение верха и низа тела</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><img src="assets/g3.jpg" alt="Сессия ребалансинга" loading="lazy"><div><p>Линии разделения могут проходить через таз, талию, диафрагму или шею. Когда эти части соединяются, в теле появляется равновесие: корни и небо, чувства и разум, сознательное и бессознательное.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">9</span><span class="t"><b>«К целостности. Горизонталь»</b><small>Соединение правой и левой стороны</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><div><p>Правая и левая стороны тела отражают разные аспекты личности — внутреннюю женщину и внутреннего мужчину, инь и ян. Соединяя их, мы гармонизируем эти энергии, которые живут в каждом из нас.</p></div></div>
+        <summary><span class="n">09</span><span class="t"><b>К целостности. Горизонталь</b><small>Соединение правой и левой стороны</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><div><p>Правая и левая стороны тела отражают разные аспекты личности — внутреннюю женщину и внутреннего мужчину, инь и ян. Соединяя их, мы гармонизируем эти энергии.</p></div></div>
       </details>
       <details class="s">
-        <summary><span class="n">10</span><span class="t"><b>«Космическая интеграция»</b><small>Тело как единое целое</small></span><span class="arrow" aria-hidden="true"></span></summary>
-        <div class="body"><div><p>Эта сессия — о переживании целостности, невинности, завершённости, силы и чистоты. Это чувство знакомо каждому, но для большинства из нас оно осталось в далёком прошлом или приходит лишь редкими вспышками.</p><p>Весь курс ведёт к одному: почувствовать своё тело как единое целое, осознать себя частью чего-то большего и восстановить глубокий контакт с собой.</p></div></div>
+        <summary><span class="n">10</span><span class="t"><b>Космическая интеграция</b><small>Тело как единое целое</small></span><span class="pl" aria-hidden="true"></span></summary>
+        <div class="body"><div><p>Переживание целостности, невинности, завершённости, силы и чистоты. Это чувство знакомо каждому, но у многих оно осталось в далёком прошлом.</p><p>Весь курс ведёт к одному: почувствовать своё тело как единое целое и восстановить глубокий контакт с собой.</p></div></div>
       </details>
+    </div>
+    <div class="gallery">
+      <div class="tile photo"><img src="assets/s2b.jpg" alt="Работа со стопами" loading="lazy"></div>
+      <div class="tile photo"><img src="assets/s6.jpg" alt="Работа со спиной" loading="lazy"></div>
+      <div class="tile photo"><img src="assets/s3.jpg" alt="Работа с шеей" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap gallery">
-    <img src="assets/g1.jpg" alt="Работа с шеей" loading="lazy">
-    <img src="assets/s2b.jpg" alt="Работа со стопами" loading="lazy">
-    <img src="assets/g2.jpg" alt="Работа с лицом" loading="lazy">
-  </div>
-</section>
-
-<section class="soft" id="howto">
+<section id="howto">
   <div class="wrap">
-    <div class="sec-title center"><h2>Как проходить ребалансинг</h2></div>
-    <div class="two">
-      <div class="card">
-        <span class="tag">Периодичность</span>
-        <h3>Курс из 10 сессий — раз в неделю</h3>
-        <p class="muted">Ребалансинг глубже всего раскрывается в регулярности. Так тело успевает мягко интегрировать изменения, шаг за шагом возвращаясь к себе.</p>
-        <p class="muted">Можно прийти и разово: просто побыть, снять напряжение, встретиться с собой здесь и сейчас. Сессия всегда подстраивается под ваш запрос и состояние.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Как проходить</p>
+      <h2>Глубже всего — в регулярности</h2>
+    </div>
+    <div class="grid2">
+      <div class="tile leaf">
+        <h3>Курс — раз в неделю</h3>
+        <p>Так тело успевает мягко интегрировать изменения, шаг за шагом возвращаясь к себе.</p>
+        <p class="muted">Можно прийти и разово: побыть, снять напряжение, встретиться с собой здесь и сейчас. Сессия подстраивается под ваш запрос и состояние.</p>
       </div>
-      <div class="card">
-        <span class="tag">До сессии</span>
-        <ul class="list">
-          <li><b>Одежда.</b> Сессия проводится в нижнем белье, в идеале с возможностью освободить верхнюю часть тела для работы с грудной клеткой. Если некомфортно, выберите бельё, которое не помешает процессу.</li>
+      <div class="tile">
+        <h3>До сессии</h3>
+        <ul class="clean">
+          <li><b>Одежда.</b> Сессия проводится в нижнем белье, в идеале с возможностью освободить верхнюю часть тела. Если некомфортно, выберите бельё, которое не помешает процессу.</li>
           <li><b>Питание.</b> За 2 часа до сессии желательно не есть.</li>
-          <li><b>Запрос.</b> Можно заранее сформулировать, с чем вы идёте на сессию.</li>
+          <li><b>Запрос.</b> Можно заранее сформулировать, с чем вы идёте.</li>
         </ul>
       </div>
-      <div class="card">
-        <span class="tag">После сессии</span>
-        <ul class="list">
-          <li><b>Душ или ванна.</b> Вода помогает телу завершить процесс и мягко смыть то, что освободилось.</li>
-          <li><b>Тёплая вода внутрь.</b> Поддерживает тело в бережном очищении и восстановлении.</li>
-          <li><b>Побыть с собой.</b> Не торопитесь, не заполняйте пространство делами и разговорами. Гуляйте, молчите, чувствуйте.</li>
+      <div class="tile">
+        <h3>После сессии</h3>
+        <ul class="clean">
+          <li><b>Душ или ванна.</b> Вода помогает телу завершить процесс.</li>
+          <li><b>Тёплая вода внутрь.</b> Поддерживает восстановление.</li>
+          <li><b>Побыть с собой.</b> Не торопитесь, гуляйте, молчите, чувствуйте.</li>
         </ul>
       </div>
-      <div class="card">
-        <span class="tag">Противопоказания</span>
-        <ul class="list">
+      <div class="tile butter">
+        <h3>Противопоказания</h3>
+        <ul class="clean">
           <li>Острые инфекции, заболевания, открытые раны</li>
           <li>Тяжёлые сердечно-сосудистые заболевания</li>
           <li>Беременность</li>
@@ -406,57 +440,72 @@
   </div>
 </section>
 
-<section class="who" id="who">
-  <div class="wrap text">
-    <h2>С кем я работаю</h2>
-    <p class="lead">Ребалансинг — не просто массаж, где можно закрыть глаза и «уйти в себя». Это процесс сотворчества, медитация вдвоём, живой диалог через прикосновение, дыхание и внимание.</p>
-    <p class="muted">Вы не пассивный получатель, а активный участник: исследуете своё тело, замечаете, чувствуете, делитесь. А я рядом — как проводник и свидетель этого процесса. Если вы готовы не просто присутствовать, а познакомиться с собой глубже — это для вас.</p>
+<section id="who" style="padding-top:72px">
+  <div class="wrap">
+    <div class="tile leaf who">
+      <p class="eyebrow">С кем я работаю</p>
+      <p class="big">Это процесс сотворчества. Медитация вдвоём. Живой диалог через прикосновение, дыхание и внимание.</p>
+      <p class="muted">Ребалансинг — не массаж, где можно закрыть глаза и «уйти в себя». Вы — активный участник: исследуете своё тело, замечаете, чувствуете, делитесь. А я рядом как проводник и свидетель. Если вы готовы познакомиться с собой глубже — это для вас.</p>
+    </div>
   </div>
 </section>
 
 <section id="prices">
   <div class="wrap">
-    <div class="sec-title center"><h2>Стоимость сессий</h2></div>
-    <div class="price-list">
-      <div class="price-row"><span class="name">Ознакомительная сессия<small>60 минут</small></span><span class="dots"></span><span class="sum">5 000 ₽</span></div>
-      <div class="price-row"><span class="name">Разовая сессия<small>100 минут</small></span><span class="dots"></span><span class="sum">10 000 ₽</span></div>
+    <div class="sec-head">
+      <p class="eyebrow">Цены</p>
+      <h2>Стоимость сессий</h2>
     </div>
-    <div class="two" style="max-width:760px;margin:40px auto 0">
-      <div class="card">
-        <span class="tag">Как мы договариваемся</span>
-        <p class="muted">Я бережно отношусь к своему времени и к вашему. При первой записи — предоплата 100%. Так я знаю, что вы придёте, а вы — что время уже ваше.</p>
+    <div class="prices">
+      <div class="tile butter price">
+        <p class="eyebrow">Ознакомительная сессия</p>
+        <p class="amount">5 000<small>₽</small></p>
+        <p class="dur">60 минут</p>
+        <a class="btn btn-dark" href="#contact">Записаться <span class="arr">→</span></a>
       </div>
-      <div class="card">
-        <span class="tag">Отмена</span>
-        <p class="muted">Отменить сессию можно не позднее чем за 24 часа. При более поздней отмене сессия оплачивается полностью.</p>
+      <div class="tile leaf price">
+        <p class="eyebrow">Разовая сессия</p>
+        <p class="amount">10 000<small>₽</small></p>
+        <p class="dur">100 минут</p>
+        <a class="btn btn-dark" href="#contact">Записаться <span class="arr">→</span></a>
       </div>
+    </div>
+    <div class="terms">
+      <div class="tile"><b>Предоплата 100% при первой записи</b><p>Я бережно отношусь к своему времени и к вашему. Так я знаю, что вы придёте, а вы — что время уже ваше.</p></div>
+      <div class="tile"><b>Отмена — за 24 часа</b><p>При более поздней отмене сессия оплачивается полностью.</p></div>
     </div>
   </div>
 </section>
 
-<section class="soft contact" id="contact">
+<section id="contact" style="padding-top:72px">
   <div class="wrap">
-    <h2>Контакты и запись</h2>
-    <p class="place">Сессии проходят в Москве. Кабинет арендую индивидуально под каждую запись.</p>
-    <p class="lead">Чтобы записаться на сессию или задать вопрос, напишите мне в WhatsApp или Telegram.</p>
-    <div class="btns">
-      <a class="btn btn-main" href="https://wa.me/79858885357" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/></svg>WhatsApp</a>
-      <a class="btn btn-line" href="https://t.me/+79858885357" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg>Telegram</a>
+    <div class="tile forest contact">
+      <div>
+        <p class="eyebrow" style="color:rgba(244,242,230,.6)">Контакты и запись</p>
+        <h2 style="margin-top:14px">Записаться или задать вопрос</h2>
+        <p class="lead">Напишите в WhatsApp или Telegram — подберём удобное время.</p>
+        <div class="btns" style="margin-top:26px">
+          <a class="btn btn-cream" href="https://wa.me/79858885357" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/></svg>WhatsApp</a>
+          <a class="btn btn-cream" href="https://t.me/+79858885357" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15Z"/><path d="m9 13 8-6"/></svg>Telegram</a>
+        </div>
+      </div>
+      <div class="right">
+        <div><a class="phone" href="tel:+79858885357">+7 985 888-53-57</a><p class="phone-sub">телефон, WhatsApp, Telegram</p></div>
+        <p class="place">Москва · кабинет арендую индивидуально под каждую запись</p>
+      </div>
     </div>
-    <a class="phone" href="tel:+79858885357">+7 985 888-53-57<span class="phone-sub">телефон, WhatsApp, Telegram</span></a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap"><p>© 2026 Марина Денискина · Ребалансинг OSHO · Москва</p></div>
+  <div class="wrap"><span>© 2026 Марина Денискина</span><span>Ребалансинг OSHO · Москва</span></div>
 </footer>
 
 <script>
-  // Only one session open at a time
   (function () {
     var ds = Array.prototype.slice.call(document.querySelectorAll('details.s'));
     ds.forEach(function (d) {
