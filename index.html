@@ -14,7 +14,7 @@
 <style>
   /* Layout: gallery on putty paper — full-bleed sections, hard light/dark cuts, monumental serif wordmark. */
   :root {
-    --putty: #c4c3b6; --ink: #000000; --bone: #e7e5e4; --chalk: #ebebeb;
+    --putty: #c4c3b6; --ink: #34322c; --room: #66645a; --cream: #f3f1ea; --bone: #e7e5e4; --chalk: #ebebeb;
     --vellum: #dfdcd5; --graphite: #595855; --paper: #ffffff;
     --serif: "Playfair Display", "Times New Roman", serif;
     --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -32,9 +32,9 @@
   h1, h2, h3, p, span, .amt { font-variant-numeric: lining-nums; }
   .serif { font-family: var(--serif); font-weight: 500; font-variant-numeric: lining-nums; }
   .label { font: 500 12px/1.25 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); font: 400 12px/1 var(--sans); padding: 10px 18px; border-radius: 28.8px; letter-spacing: .02em; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--room); color: var(--cream); font: 400 12px/1 var(--sans); padding: 10px 18px; border-radius: 28.8px; letter-spacing: .02em; }
   .pill:hover { text-decoration: none; opacity: .85; }
-  .pill.inv { background: var(--paper); color: var(--ink); }
+  .pill.inv { background: var(--cream); color: var(--ink); }
   .hex { width: 12px; height: 12px; display: inline-block; }
 
   /* Header */
@@ -50,28 +50,28 @@
   .word { font: 500 16.9vw/.84 var(--serif); letter-spacing: -.03em; white-space: nowrap; margin: 7vh 0 -1.6vw; text-align: center; }
 
   /* Painting panel with notched card */
-  .panel { position: relative; min-height: 92vh; display: grid; place-items: center; padding-block: 80px; background: #808080; }
+  .panel { position: relative; min-height: 92vh; display: grid; place-items: center; padding-block: 80px; background: #a3a194; }
   .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .notch { position: relative; width: min(400px, 86vw); aspect-ratio: 1; background: var(--ink); color: var(--paper); border-radius: 9px; padding: 36px 32px; display: flex; flex-direction: column; justify-content: space-between;
+  .notch { position: relative; width: min(400px, 86vw); aspect-ratio: 1; background: var(--room); color: var(--cream); border-radius: 9px; padding: 36px 32px; display: flex; flex-direction: column; justify-content: space-between;
     clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px); }
   .notch .q { font: 400 clamp(26px, 6vw, 34px)/1.1 var(--serif); letter-spacing: -.005em; }
   .notch .q i { font-style: italic; }
   .notch .row { display: flex; justify-content: space-between; align-items: end; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-  .notch p.s { font-size: 13px; color: #cfcfcf; margin-top: 16px; }
+  .notch p.s { font-size: 13px; color: rgba(243,241,234,.78); margin-top: 16px; }
 
   /* Dark room */
-  .room { background: var(--ink); color: var(--paper); padding-block: 96px 104px; text-align: center; }
+  .room { background: var(--room); color: var(--cream); padding-block: 96px 104px; text-align: center; }
   .corner { display: flex; justify-content: space-between; margin-bottom: 40px; }
   .room h2, .sec h2 { font: 500 clamp(44px, 11vw, 94px)/.9 var(--serif); letter-spacing: -.009em; }
   .vign { display: grid; gap: 56px; margin-top: 72px; }
   .vign .v h3 { font: 400 24px/1.33 var(--serif); margin-bottom: 20px; }
   .vign .v img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin: 0 auto; }
-  .vign .v p { font-size: 14px; color: #bdbdbd; max-width: 260px; margin: 20px auto 14px; }
+  .vign .v p { font-size: 14px; color: rgba(243,241,234,.78); max-width: 260px; margin: 20px auto 14px; }
 
   /* About */
   .sec { padding-block: 96px; }
   .about { display: grid; gap: 40px; margin-top: 48px; align-items: center; }
-  .about .circ { width: min(340px, 78vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin: 0 auto; background: #808080; }
+  .about .circ { width: min(340px, 78vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin: 0 auto; background: #a3a194; }
   .about .circ img { width: 100%; height: 100%; object-fit: cover; }
   .about .lead { font: 400 clamp(22px, 5vw, 26px)/1.33 var(--serif); letter-spacing: -.005em; }
   .about p.b { margin-top: 16px; color: var(--graphite); max-width: 520px; }
@@ -80,7 +80,7 @@
 
   /* Course */
   .bone { background: var(--bone); }
-  .sessions { margin-top: 56px; border-top: 1px solid var(--ink); }
+  .sessions { margin-top: 56px; border-top: 1px solid #8f8d80; }
   details.s { border-bottom: 1px solid #b9b7ad; }
   details.s summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0,1fr) 20px; gap: 4px 14px; align-items: baseline; padding: 18px 0; }
   details.s summary::-webkit-details-marker { display: none; }
@@ -94,14 +94,14 @@
   details.s p { padding: 0 0 22px 54px; max-width: 680px; color: var(--graphite); }
 
   /* Prices */
-  .prices { display: grid; gap: 1px; background: #333; margin-top: 56px; border-block: 1px solid #333; text-align: left; }
-  .prices > div { background: var(--ink); padding: 32px 0; }
+  .prices { display: grid; gap: 1px; background: rgba(243,241,234,.25); margin-top: 56px; border-block: 1px solid rgba(243,241,234,.25); text-align: left; }
+  .prices > div { background: var(--room); padding: 32px 0; }
   .prices .amt { font: 500 clamp(64px, 15vw, 128px)/.9 var(--serif); letter-spacing: -.02em; margin-top: 16px; }
   .prices .amt small { font-size: .4em; }
-  .terms { text-align: left; margin-top: 28px; font-size: 13px; color: #bdbdbd; display: grid; gap: 6px; }
+  .terms { text-align: left; margin-top: 28px; font-size: 13px; color: rgba(243,241,234,.78); display: grid; gap: 6px; }
 
   /* Info */
-  .info { display: grid; gap: 1px; background: var(--ink); border-block: 1px solid var(--ink); margin-top: 56px; }
+  .info { display: grid; gap: 1px; background: #a3a194; border-block: 1px solid #a3a194; margin-top: 56px; }
   .info > div { background: var(--putty); padding: 28px 0; }
   .info h3 { font: 400 26px/1.2 var(--serif); margin-bottom: 12px; }
   .info ul { list-style: none; display: grid; gap: 8px; color: var(--graphite); }
