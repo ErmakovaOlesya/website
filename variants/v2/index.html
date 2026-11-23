@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Марина Денискина · ребалансинг · вариант 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Марина Денискина — телесный терапевт, сертифицированный ребалансер OSHO. Москва.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: evening brasserie — dark olive canvas, cream breathing sections, one lemon accent, square edges. */
+  :root {
+    --olive: #1d0b0d; --forest: #103b15; --lemon: #f7ea48; --cream: #fcf9f0; --sage: #dbe2dc; --white: #ffffff;
+    --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { background: var(--olive); color: var(--cream); font: 400 16px/1.37 var(--sans); letter-spacing: .04em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--olive); }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  :focus-visible { outline: 1px solid var(--lemon); outline-offset: 3px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .up { text-transform: uppercase; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--lemon); color: var(--olive); font: 600 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 15px 20px; border-radius: 1px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.05); }
+  .ghost { display: inline-flex; align-items: center; gap: 6px; font: 500 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .outline { border: 1px solid var(--white); border-radius: 1px; padding: 8px 12px; font-size: 14px; text-transform: uppercase; }
+  .outline:hover { text-decoration: none; background: var(--cream); color: var(--olive); }
+  .light { background: var(--cream); color: var(--forest); }
+  h2 { font: 500 clamp(28px, 6vw, 36px)/1.15 var(--sans); letter-spacing: .03em; text-transform: uppercase; }
+  .display { font: 400 clamp(30px, 8.4vw, 64px)/1.04 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--lemon); }
+  section { padding-block: 72px; }
+
+  /* Nav */
+  .nav { border-bottom: 1px solid rgba(252,249,240,.12); }
+  .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 80px; gap: 16px; }
+  .nav .links { display: none; gap: 24px; font-size: 14px; text-transform: uppercase; }
+  .nav .mark { font: 500 clamp(20px, 5vw, 30px)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; grid-column: 1; justify-self: start; }
+  .nav .right { justify-self: end; grid-column: 3; }
+
+  /* Hero */
+  .hero { display: grid; padding: 0; }
+  .hero .ph { aspect-ratio: 4 / 3.4; overflow: hidden; }
+  .hero .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 18%; }
+  .hero .tx { padding: 44px 20px 64px; }
+  .hero .pre { font-size: 14px; text-transform: uppercase; color: rgba(252,249,240,.7); margin-bottom: 22px; }
+  .hero .sub { font-size: 20px; line-height: 1.35; letter-spacing: .02em; margin: 24px 0 32px; max-width: 460px; }
+  .hero .stats { display: flex; gap: 28px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(252,249,240,.15); font-size: 14px; text-transform: uppercase; color: rgba(252,249,240,.75); }
+  .hero .stats b { display: block; font: 500 30px/1 var(--sans); color: var(--cream); letter-spacing: .03em; margin-bottom: 6px; }
+
+  /* Three cards */
+  .cards { display: grid; gap: 40px 30px; margin-top: 40px; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .card h3 { font: 500 26px/1.2 var(--sans); letter-spacing: .02em; text-transform: uppercase; margin: 26px 0 10px; }
+  .card p { font-size: 17px; line-height: 1.4; letter-spacing: .02em; margin-bottom: 16px; color: #2c4a2f; }
+  .intro { font-size: 19px; line-height: 1.35; letter-spacing: .02em; max-width: 640px; margin-top: 18px; color: #2c4a2f; }
+
+  /* Featured */
+  .feat { display: grid; gap: 36px; align-items: center; }
+  .feat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .feat p { font-size: 18px; line-height: 1.45; letter-spacing: .02em; color: #2c4a2f; }
+  .feat p + p { margin-top: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tags span { border: 1px solid var(--forest); border-radius: 1px; padding: 7px 10px; font-size: 13px; text-transform: uppercase; }
+
+  /* Course */
+  .slist { list-style: none; display: grid; margin-top: 40px; border-top: 1px solid rgba(252,249,240,.15); }
+  .slist li { display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 12px; padding: 18px 0; border-bottom: 1px solid rgba(252,249,240,.15); }
+  .slist .n { font: 500 22px/1.2 var(--sans); color: var(--lemon); }
+  .slist b { display: block; font: 500 20px/1.25 var(--sans); letter-spacing: .03em; text-transform: uppercase; }
+  .slist small { font-size: 14px; color: rgba(252,249,240,.65); }
+  .course .lead { font-size: 19px; line-height: 1.35; letter-spacing: .02em; color: rgba(252,249,240,.8); max-width: 640px; margin-top: 18px; }
+
+  /* Prices */
+  .prices { display: grid; gap: 1px; background: rgba(252,249,240,.15); border-block: 1px solid rgba(252,249,240,.15); margin-top: 40px; }
+  .prices > div { background: var(--olive); padding: 32px 0; }
+  .prices .amt { font: 400 clamp(54px, 13vw, 75px)/1 var(--sans); letter-spacing: .06em; color: var(--lemon); margin-top: 14px; }
+  .prices .lbl { font-size: 14px; text-transform: uppercase; color: rgba(252,249,240,.75); }
+  .terms { margin-top: 22px; font-size: 14px; color: rgba(252,249,240,.65); }
+
+  /* Info */
+  .info { display: grid; gap: 36px; margin-top: 40px; }
+  .info h3 { font: 500 20px/1.25 var(--sans); letter-spacing: .04em; text-transform: uppercase; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--sage); }
+  .info ul { list-style: none; display: grid; gap: 8px; font-size: 16px; letter-spacing: .02em; color: #2c4a2f; }
+  .info b { font-weight: 600; color: var(--forest); }
+
+  /* Footer */
+  .foot { text-align: center; padding-block: 88px 40px; }
+  .foot .display { margin-bottom: 30px; }
+  .foot .phone { display: block; font: 500 26px/1.2 var(--sans); letter-spacing: .04em; margin-top: 30px; }
+  .foot .links { display: flex; justify-content: center; gap: 28px; margin-top: 18px; }
+  .foot .meta { margin-top: 64px; padding-top: 18px; border-top: 1px solid rgba(252,249,240,.12); font-size: 13px; color: rgba(252,249,240,.55); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .totop { position: fixed; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; border-radius: 40px; background: var(--forest); color: var(--cream); display: grid; place-items: center; z-index: 20; }
+  .totop:hover { text-decoration: none; }
+
+  @media (min-width: 860px) {
+    section { padding-block: 110px; }
+    .nav .links { display: flex; }
+    .nav .mark { grid-column: 2; justify-self: center; font-size: 34px; }
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(calc(100vh - 80px), 820px); }
+    .hero .ph { order: 2; aspect-ratio: auto; }
+    .hero .ph img { object-position: 68% 20%; }
+    .hero .tx { display: flex; flex-direction: column; justify-content: center; padding: 72px 56px 72px max(40px, calc((100vw - 1200px) / 2 + 20px)); }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 72px; }
+    .feat.rev img { order: -1; }
+    .slist { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+    .prices { grid-template-columns: 1fr 1fr; }
+    .prices > div + div { padding-left: 40px; }
+    .info { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="links" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#course">Курс</a><a href="#prices">Стоимость</a></nav>
+    <a class="mark" href="#top">Марина</a>
+    <a class="outline right" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="ph"><img src="../../assets/hero.jpg" alt="Марина Денискина"></div>
+  <div class="tx">
+    <p class="pre">Ребалансинг OSHO · Москва</p>
+    <h1 class="display">Просто быть<br>и&nbsp;чувствовать</h1>
+    <p class="sub">Мягкая телесная терапия с Мариной Денискиной. Возвращение к себе через прикосновение, дыхание и внимание.</p>
+    <p><a class="btn" href="#book">Записаться на сессию <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></p>
+    <div class="stats"><div><b>10</b>сессий в курсе</div><div><b>100</b>минут сессия</div><div><b>OSHO</b>сертификат</div></div>
+  </div>
+</section>
+
+<section class="light" id="method">
+  <div class="wrap">
+    <h2>Что даёт ребалансинг</h2>
+    <p class="intro">Эмоции, которые мы не прожили, остаются в теле напряжением и зажимами. Ребалансинг мягко работает с ними. Сессия — как медитация вдвоём.</p>
+    <div class="cards">
+      <article class="card"><img src="../../assets/g1.jpg" alt="Работа с шеей" loading="lazy"><h3>Тело</h3><p>Уходит хроническое напряжение, свободнее дыхание и осанка, больше энергии.</p><a class="ghost" href="#course">Курс <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></article>
+      <article class="card"><img src="../../assets/s2b.jpg" alt="Работа со стопами" loading="lazy"><h3>Сердце</h3><p>Проживание подавленных чувств, возвращение к чувствованию и контакту.</p><a class="ghost" href="#course">Курс <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></article>
+      <article class="card"><img src="../../assets/s7.jpg" alt="Работа с лицом" loading="lazy"><h3>Ум</h3><p>Тише внутренний диалог, меньше тревоги, ясность вместо тумана.</p><a class="ghost" href="#course">Курс <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="about" style="padding-top:0">
+  <div class="wrap feat">
+    <div>
+      <h2>Обо мне</h2>
+      <p style="margin-top:20px"><b style="font-weight:600;color:var(--forest)">Марина Денискина</b> — телесный терапевт, сертифицированный ребалансер OSHO. Спортсменка, тренер, массажист, кинезиолог.</p>
+      <p>К ребалансингу меня привела собственная травма, которая поставила точку в спортивной карьере и стала началом другого пути. Для меня ребалансинг — искусство чуткого, полного любви прикосновения. Он мягко возвращает телу свободу, а жизни — вкус.</p>
+      <div class="tags"><span>Спорт</span><span>Массаж</span><span>Кинезиология</span><span>OSHO</span></div>
+    </div>
+    <img src="../../assets/about.jpg" alt="Марина Денискина" loading="lazy">
+  </div>
+</section>
+
+<section class="course" id="course">
+  <div class="wrap">
+    <h2>Курс из 10 сессий</h2>
+    <p class="lead">Путь к себе шаг за шагом: от дыхания к опоре, от опоры к контакту, от контакта к целостности. Рекомендуется раз в неделю, можно прийти и разово.</p>
+    <ol class="slist"><li><span class="n">01</span><span><b>Открыться жизни</b><small>Грудная клетка и дыхание</small></span></li><li><span class="n">02</span><span><b>Связь с землёй</b><small>Ноги и стопы</small></span></li><li><span class="n">03</span><span><b>Отношения</b><small>Плечи и тазовый пояс</small></span></li><li><span class="n">04</span><span><b>Контроль и сдача</b><small>Внутренняя область ног и таз</small></span></li><li><span class="n">05</span><span><b>Возвращение в центр</b><small>Живот и поясница</small></span></li><li><span class="n">06</span><span><b>Право быть собой</b><small>Спина</small></span></li><li><span class="n">07</span><span><b>Центр осознания</b><small>Голова, лицо, шея</small></span></li><li><span class="n">08</span><span><b>К целостности. Вертикаль</b><small>Соединение верха и низа</small></span></li><li><span class="n">09</span><span><b>К целостности. Горизонталь</b><small>Правая и левая сторона</small></span></li><li><span class="n">10</span><span><b>Космическая интеграция</b><small>Тело как единое целое</small></span></li></ol>
+  </div>
+</section>
+
+<section class="light" style="padding-block:0">
+  <div class="wrap feat rev" style="padding-block:72px">
+    <div>
+      <h2>Как проходит сессия</h2>
+      <p style="margin-top:20px">Индивидуальный анализ тела, глубокая работа с фасциями, освобождение суставов и работа с дыханием.</p>
+      <p>Вы не пассивный получатель, а активный участник: исследуете своё тело, замечаете, чувствуете, делитесь. Я рядом как проводник и свидетель.</p>
+      <p style="margin-top:26px"><a class="ghost" href="#book">Записаться <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <img src="../../assets/method.jpg" alt="Марина проводит сессию" loading="lazy">
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Стоимость</h2>
+    <div class="prices">
+      <div><p class="lbl">Ознакомительная · 60 минут</p><p class="amt">5 000 ₽</p></div>
+      <div><p class="lbl">Разовая · 100 минут</p><p class="amt">10 000 ₽</p></div>
+    </div>
+    <p class="terms">При первой записи — предоплата 100%. Отмена — не позднее чем за 24 часа, при более поздней отмене сессия оплачивается полностью.</p>
+    <p style="margin-top:32px"><a class="btn" href="#book">Записаться <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <h2>Важно знать</h2>
+    <div class="info">
+      <div><h3>До сессии</h3><ul><li><b>Одежда:</b> нижнее бельё, в идеале с возможностью освободить верхнюю часть тела.</li><li><b>Питание:</b> за 2 часа лучше не есть.</li><li><b>Запрос:</b> можно заранее почувствовать, с чем вы идёте.</li></ul></div>
+      <div><h3>После сессии</h3><ul><li>Душ или ванна, тёплая вода внутрь.</li><li>Побыть с собой: не торопиться, гулять, молчать, чувствовать.</li></ul></div>
+      <div><h3>Противопоказания</h3><ul><li>Острые инфекции, заболевания, открытые раны</li><li>Тяжёлые сердечно-сосудистые заболевания</li><li>Беременность</li><li>Острый период психических расстройств</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="foot" id="book">
+  <div class="wrap">
+    <p class="display">Запись на&nbsp;сессию</p>
+    <a class="btn" href="https://wa.me/79858885357" target="_blank" rel="noopener">Написать в WhatsApp <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+    <a class="phone" href="tel:+79858885357">+7 985 888-53-57</a>
+    <div class="links"><a class="ghost" href="https://t.me/+79858885357" target="_blank" rel="noopener">Telegram <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a><a class="ghost" href="tel:+79858885357">Позвонить <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></div>
+    <div class="meta"><span>© 2026 Марина Денискина</span><span>Москва · кабинет арендую индивидуально под каждую запись</span></div>
+  </div>
+</section>
+</main>
+<a class="totop" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
+</body>
+</html>
+
