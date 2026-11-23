@@ -5,290 +5,223 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Марина Денискина · ребалансинг</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Марина Денискина — телесный терапевт, сертифицированный ребалансер OSHO. Сессии ребалансинга в Москве.">
+<meta name="description" content="Марина Денискина — телесный терапевт, сертифицированный ребалансер OSHO. Москва.">
 <meta property="og:title" content="Ребалансинг · Марина Денискина">
 <meta property="og:image" content="assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Layout: warm, low-light one-pager — dark umber hero with window light, cream middle, taupe booking bar. */
+  /* Layout: gallery on putty paper — full-bleed sections, hard light/dark cuts, monumental serif wordmark. */
   :root {
-    --umber: #231b14;
-    --umber-2: #2f251c;
-    --cream: #efe8dd;
-    --paper: #f6f1e9;
-    --taupe: #7b6955;
-    --gold: #e6c79a;
-    --ink: #2a241d;
-    --muted: #766a5d;
-    --line: #dcd2c3;
-    --light: #f4ece0;
-    --serif: "Cormorant Garamond", Georgia, serif;
-    --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    --putty: #c4c3b6; --ink: #000000; --bone: #e7e5e4; --chalk: #ebebeb;
+    --vellum: #dfdcd5; --graphite: #595855; --paper: #ffffff;
+    --serif: "Playfair Display", "Times New Roman", serif;
+    --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font: 300 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--umber); }
+  body { background: var(--putty); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--putty); }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.05; font-variant-numeric: lining-nums; }
-  .muted { color: var(--muted); }
-
-  .btn-o { display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,236,224,.65); color: var(--light); font-size: 14px; transition: background .25s, color .25s; }
-  .btn-o:hover { background: var(--light); color: var(--umber); }
-  .circle { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(244,236,224,.7); display: grid; place-items: center; color: var(--light); flex: none; transition: background .25s, color .25s; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3, p, span, .amt { font-variant-numeric: lining-nums; }
+  .serif { font-family: var(--serif); font-weight: 500; font-variant-numeric: lining-nums; }
+  .label { font: 500 12px/1.25 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); font: 400 12px/1 var(--sans); padding: 10px 18px; border-radius: 28.8px; letter-spacing: .02em; }
+  .pill:hover { text-decoration: none; opacity: .85; }
+  .pill.inv { background: var(--paper); color: var(--ink); }
+  .hex { width: 12px; height: 12px; display: inline-block; }
 
   /* Header */
-  .top { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px); z-index: 20; color: var(--light); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-  .brand { font-size: 15px; letter-spacing: .02em; }
-  .burger { width: 26px; height: 18px; position: relative; background: none; border: 0; cursor: pointer; color: var(--light); }
-  .burger span, .burger::before, .burger::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: currentColor; }
-  .burger::before { top: 2px; } .burger span { top: 9px; } .burger::after { top: 16px; }
-  .nav { display: none; }
-  .menu { position: fixed; inset: 0; z-index: 30; background: var(--umber); color: var(--light); display: flex; flex-direction: column; justify-content: center; gap: 18px;
-    padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
-  [hidden] { display: none !important; }
-  .menu a { font: 400 40px/1.1 var(--serif); }
-  .menu .close { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: max(24px, env(safe-area-inset-right, 0px)); background: none; border: 0; color: var(--light); font-size: 30px; cursor: pointer; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .mono { width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font: 500 16px/1 var(--serif); }
+  .top a.t { font-size: 12px; }
 
   /* Hero */
-  .hero { position: relative; overflow: hidden; background: var(--umber); color: var(--light); min-height: 620px; display: flex; align-items: center; }
-  .hero .ph { position: absolute; inset: 0; }
-  .hero .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 20%; filter: sepia(.5) saturate(1.15) brightness(.5) contrast(1.2); }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(35,27,20,.92) 0%, rgba(35,27,20,.6) 45%, rgba(35,27,20,.15) 75%), linear-gradient(0deg, rgba(35,27,20,.7), rgba(35,27,20,0) 40%); }
-  .beams { position: absolute; inset: -10% -10% auto auto; width: 75%; height: 80%; z-index: 1; pointer-events: none;
-    background: repeating-linear-gradient(118deg, transparent 0 70px, rgba(255,205,140,.22) 70px 105px, transparent 105px 170px);
-    filter: blur(7px); mix-blend-mode: screen;
-    -webkit-mask-image: radial-gradient(ellipse at 80% 20%, #000 20%, transparent 70%); mask-image: radial-gradient(ellipse at 80% 20%, #000 20%, transparent 70%); }
-  .hero-wrap { position: relative; z-index: 2; width: 100%; }
-  .hero .in { position: relative; z-index: 2; padding-block: 120px 80px; max-width: 520px; }
-  .hero .pre { font-size: 15px; color: rgba(244,236,224,.85); }
-  .hero h1 { font-size: clamp(54px, 15vw, 104px); margin: 10px 0 18px; }
-  .hero .lead { font-size: clamp(17px, 4.4vw, 21px); line-height: 1.45; max-width: 300px; color: rgba(244,236,224,.92); }
-  .hero .btn-o { margin-top: 30px; }
+  .hero { position: relative; overflow: hidden; text-align: center; padding-top: 7vh; }
+  .hero h1 { font: 500 clamp(30px, 6.5vw, 52px)/1.05 var(--serif); letter-spacing: -.009em; max-width: 680px; margin: 0 auto; }
+  .hero h1 i { font-weight: 400; }
+  .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: 22px 0 22px; font: 500 14px/1.25 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+  .word { font: 500 16.9vw/.84 var(--serif); letter-spacing: -.03em; white-space: nowrap; margin: 7vh 0 -1.6vw; text-align: center; }
+
+  /* Painting panel with notched card */
+  .panel { position: relative; min-height: 92vh; display: grid; place-items: center; padding-block: 80px; background: #808080; }
+  .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .notch { position: relative; width: min(400px, 86vw); aspect-ratio: 1; background: var(--ink); color: var(--paper); border-radius: 9px; padding: 36px 32px; display: flex; flex-direction: column; justify-content: space-between;
+    clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px); }
+  .notch .q { font: 400 clamp(26px, 6vw, 34px)/1.1 var(--serif); letter-spacing: -.005em; }
+  .notch .q i { font-style: italic; }
+  .notch .row { display: flex; justify-content: space-between; align-items: end; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+  .notch p.s { font-size: 13px; color: #cfcfcf; margin-top: 16px; }
+
+  /* Dark room */
+  .room { background: var(--ink); color: var(--paper); padding-block: 96px 104px; text-align: center; }
+  .corner { display: flex; justify-content: space-between; margin-bottom: 40px; }
+  .room h2, .sec h2 { font: 500 clamp(44px, 11vw, 94px)/.9 var(--serif); letter-spacing: -.009em; }
+  .vign { display: grid; gap: 56px; margin-top: 72px; }
+  .vign .v h3 { font: 400 24px/1.33 var(--serif); margin-bottom: 20px; }
+  .vign .v img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin: 0 auto; }
+  .vign .v p { font-size: 14px; color: #bdbdbd; max-width: 260px; margin: 20px auto 14px; }
 
   /* About */
-  .about { padding: 64px 0; }
-  .about .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
-  .about .card img { width: 100%; aspect-ratio: 1 / 1.05; object-fit: cover; border-radius: 4px; filter: sepia(.18) saturate(.95); }
-  .about h3 { font-size: 26px; }
-  .about .name { font: 400 22px/1.2 var(--serif); margin: 8px 0 12px; }
-  .about p.s { font-size: 14px; color: var(--muted); }
-  .about p.s + p.s { margin-top: 8px; }
-  .about .more { margin-top: 32px; display: grid; gap: 14px; color: var(--muted); max-width: 640px; }
-  .about .more b { color: var(--ink); font-weight: 500; }
+  .sec { padding-block: 96px; }
+  .about { display: grid; gap: 40px; margin-top: 48px; align-items: center; }
+  .about .circ { width: min(340px, 78vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin: 0 auto; background: #808080; }
+  .about .circ img { width: 100%; height: 100%; object-fit: cover; }
+  .about .lead { font: 400 clamp(22px, 5vw, 26px)/1.33 var(--serif); letter-spacing: -.005em; }
+  .about p.b { margin-top: 16px; color: var(--graphite); max-width: 520px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+  .tags span { border: 1px solid var(--ink); border-radius: 28.8px; padding: 6px 12px; font-size: 12px; }
 
-  /* Method */
-  .method { padding: 8px 0 64px; }
-  .method h2, .course h2, .prices h2 { font-size: clamp(34px, 8vw, 52px); }
-  .method p.lead { font: 400 clamp(21px, 5vw, 26px)/1.4 var(--serif); margin-top: 18px; max-width: 760px; }
-  .three { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); margin-top: 30px; }
-  .three div { background: var(--cream); padding: 22px 0; }
-  .three b { font: 500 22px/1.2 var(--serif); display: block; margin-bottom: 4px; }
-  .three span { font-size: 14px; color: var(--muted); }
-
-  /* Course card */
-  .course { padding: 0 0 64px; }
-  .ccard { position: relative; display: block; margin-top: 24px; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--umber); color: var(--light); cursor: pointer; }
-  .ccard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: sepia(.55) saturate(1.1) brightness(.55) contrast(1.2); transition: transform .8s ease; }
-  .ccard:hover img { transform: scale(1.03); }
-  .ccard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(35,27,20,.75), rgba(35,27,20,0) 55%); }
-  .ccard .beams { width: 60%; height: 100%; inset: 0 0 auto auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
-  .ccard .cap { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
-  .ccard .cap p { font-size: 14px; color: rgba(244,236,224,.85); max-width: 360px; }
-  .ccard:hover .circle { background: var(--light); color: var(--umber); }
-  .slist { list-style: none; margin-top: 8px; display: none; }
-  .slist.open { display: block; }
-  .slist li { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .slist .n { font: 400 22px/1.3 var(--serif); color: var(--taupe); font-variant-numeric: lining-nums; }
-  .slist b { display: block; font: 500 21px/1.25 var(--serif); }
-  .slist small { font-size: 13px; color: var(--muted); }
-  .course .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  /* Course */
+  .bone { background: var(--bone); }
+  .sessions { margin-top: 56px; border-top: 1px solid var(--ink); }
+  details.s { border-bottom: 1px solid #b9b7ad; }
+  details.s summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0,1fr) 20px; gap: 4px 14px; align-items: baseline; padding: 18px 0; }
+  details.s summary::-webkit-details-marker { display: none; }
+  .s .n { font: 400 16px/1 var(--serif); grid-row: span 2; }
+  .s .t { font: 400 26px/1.2 var(--serif); letter-spacing: -.005em; }
+  .s .z { grid-column: 2; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); }
+  .s .pm { grid-column: 3; grid-row: 1; position: relative; width: 12px; height: 12px; align-self: center; }
+  .s .pm::before, .s .pm::after { content: ""; position: absolute; left: 0; top: 5.5px; width: 12px; height: 1px; background: var(--ink); }
+  .s .pm::after { transform: rotate(90deg); transition: transform .25s; }
+  details.s[open] .pm::after { transform: rotate(0); }
+  details.s p { padding: 0 0 22px 54px; max-width: 680px; color: var(--graphite); }
 
   /* Prices */
-  .prices { padding: 0 0 64px; }
-  .prow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .prow span { font: 400 24px/1.2 var(--serif); }
-  .prow small { display: block; font-size: 13px; color: var(--muted); font-family: var(--sans); }
-  .prow b { font: 500 26px/1 var(--serif); white-space: nowrap; font-variant-numeric: lining-nums; }
-  .prices .t { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .prices { display: grid; gap: 1px; background: #333; margin-top: 56px; border-block: 1px solid #333; text-align: left; }
+  .prices > div { background: var(--ink); padding: 32px 0; }
+  .prices .amt { font: 500 clamp(64px, 15vw, 128px)/.9 var(--serif); letter-spacing: -.02em; margin-top: 16px; }
+  .prices .amt small { font-size: .4em; }
+  .terms { text-align: left; margin-top: 28px; font-size: 13px; color: #bdbdbd; display: grid; gap: 6px; }
 
   /* Info */
-  .info { padding: 0 0 64px; }
-  details.i { border-top: 1px solid var(--line); }
-  details.i:last-child { border-bottom: 1px solid var(--line); }
-  details.i summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font: 400 23px/1.2 var(--serif); }
-  details.i summary::-webkit-details-marker { display: none; }
-  details.i summary::after { content: "+"; font: 300 22px var(--sans); color: var(--taupe); }
-  details.i[open] summary::after { content: "–"; }
-  details.i ul { list-style: none; padding: 0 0 20px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
-  details.i li b { color: var(--ink); font-weight: 500; }
+  .info { display: grid; gap: 1px; background: var(--ink); border-block: 1px solid var(--ink); margin-top: 56px; }
+  .info > div { background: var(--putty); padding: 28px 0; }
+  .info h3 { font: 400 26px/1.2 var(--serif); margin-bottom: 12px; }
+  .info ul { list-style: none; display: grid; gap: 8px; color: var(--graphite); }
+  .info li b { color: var(--ink); font-weight: 500; }
 
-  /* Booking bar */
-  .book { position: relative; overflow: hidden; background: var(--taupe); color: var(--light); }
-  .book .leaves { position: absolute; right: -30px; bottom: -40px; width: 300px; opacity: .38; mix-blend-mode: multiply; pointer-events: none; }
-  .book .glow { position: absolute; right: 0; top: 0; bottom: 0; width: 55%; background: radial-gradient(ellipse at 80% 30%, rgba(255,214,160,.35), rgba(255,214,160,0) 65%); pointer-events: none; }
-  .book .in { position: relative; z-index: 2; padding-block: 34px; display: flex; align-items: center; gap: 18px; }
-  .book h2 { font-size: clamp(28px, 7vw, 44px); }
-  .book:hover .circle { background: var(--light); color: var(--taupe); }
-  .contacts { background: var(--umber); color: rgba(244,236,224,.8); font-size: 14px; }
-  .contacts .wrap { padding-block: 26px 34px; display: grid; gap: 10px; }
-  .contacts .ph { font: 400 28px/1.1 var(--serif); color: var(--light); font-variant-numeric: lining-nums; }
-  .contacts .links { display: flex; gap: 22px; }
-  .contacts .links a { border-bottom: 1px solid rgba(244,236,224,.4); }
+  /* Footer CTA */
+  .foot { background: var(--chalk); padding-block: 96px 28px; text-align: center; overflow: hidden; }
+  .foot h2 { font: 500 clamp(52px, 14vw, 140px)/.86 var(--serif); letter-spacing: -.02em; }
+  .foot h2 i { font-weight: 400; }
+  .foot .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+  .foot .phone { display: block; margin-top: 28px; font: 500 22px/1.2 var(--sans); }
+  .foot .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 96px; padding-top: 16px; border-top: 1px solid var(--vellum); font-size: 12px; color: var(--graphite); text-align: left; }
 
   @media (min-width: 860px) {
-    .burger { display: none; }
-    .nav { display: flex; gap: 32px; font-size: 14px; color: rgba(244,236,224,.85); }
-    .hero { min-height: min(90vh, 820px); }
-    .hero .ph { left: 42%; }
-    .hero .ph img { object-position: 50% 20%; }
-    .hero::before { background: linear-gradient(90deg, var(--umber) 0%, var(--umber) 42%, rgba(35,27,20,.55) 56%, rgba(35,27,20,.05) 80%), linear-gradient(0deg, rgba(35,27,20,.6), rgba(35,27,20,0) 40%); }
-    .hero .in { padding-block: 140px 100px; }
-    .hero .lead { max-width: 380px; }
-    .about { padding: 96px 0; }
-    .about .card { grid-template-columns: 380px minmax(0, 1fr); gap: 56px; }
-    .about h3 { font-size: 34px; }
-    .about .name { font-size: 30px; }
-    .about p.s { font-size: 16px; }
-    .three { grid-template-columns: repeat(3, 1fr); background: none; gap: 40px; }
-    .course .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-    .ccard { aspect-ratio: 16 / 10; }
-    .slist { display: block; margin-top: 24px; }
-    .course .toggle-hint { display: none; }
-    .prices .grid, .info .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-    .book .in { padding-block: 52px; }
-    .book .leaves { width: 420px; }
-    .contacts .wrap { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; }
+    .pad { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+    .vign { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .about { grid-template-columns: 1fr 1fr; gap: 80px; }
+    .about .circ { width: 420px; }
+    .prices { grid-template-columns: 1fr 1fr; }
+    .prices > div + div { padding-left: 40px; }
+    .info { grid-template-columns: repeat(3, 1fr); background: none; gap: 40px; }
+    details.s summary { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 280px) 20px; }
+    .s .n { grid-row: 1; }
+    .s .z { grid-column: 3; grid-row: 1; text-align: right; }
+    .s .pm { grid-column: 4; }
+    details.s p { padding-left: 70px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ccard img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Марина Денискина</a>
-    <nav class="nav" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#course">Курс</a><a href="#prices">Стоимость</a><a href="#book">Запись</a></nav>
-    <button class="burger" id="burger" type="button" aria-label="Меню"><span></span></button>
-  </div>
+<header class="top pad">
+  <a class="mono" href="#hero" aria-label="Марина Денискина">М</a>
+  <a class="t" href="#book">Записаться на сессию</a>
 </header>
-<div class="menu" id="menu" hidden>
-  <button class="close" id="close" type="button" aria-label="Закрыть">×</button>
-  <a href="#about">Обо мне</a><a href="#method">Ребалансинг</a><a href="#course">Курс</a><a href="#prices">Стоимость</a><a href="#book">Запись</a>
-</div>
 
-<main id="top">
-<section class="hero">
-  <div class="ph"><img src="assets/about.jpg" alt="Марина Денискина"></div>
-  <div class="beams" aria-hidden="true"></div>
-  <div class="wrap hero-wrap"><div class="in">
-    <p class="pre">Телесная терапия</p>
-    <h1>Ребалансинг</h1>
-    <p class="lead">Возвращение к естественной живости тела и чувств.</p>
-    <a class="btn-o" href="#book">Записаться <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
-  </div></div>
+<main>
+<section class="hero" id="hero">
+  <div class="pad">
+    <p class="label" style="margin-bottom:18px">Марина Денискина · телесная терапия · Москва</p>
+    <h1>Здесь можно просто быть <i>и</i> чувствовать</h1>
+    <div class="stats"><span>Курс: 10 сессий</span><span>Сессия: 100 мин</span><span>OSHO</span></div>
+    <a class="pill" href="#book">Записаться на сессию</a>
+  </div>
+  <p class="word" aria-hidden="true">Ребалансинг</p>
 </section>
 
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="card">
-      <img src="assets/hero.jpg" alt="Марина Денискина" style="object-position:60% 15%">
-      <div>
-        <h3>Обо мне</h3>
-        <p class="name">Марина Денискина</p>
-        <p class="s">Телесный терапевт, сертифицированный ребалансер OSHO.</p>
-        <p class="s">Соединяю опыт работы с телом — спортсменки, тренера, массажиста, кинезиолога — с внимательным отношением к человеку.</p>
-      </div>
+<section class="panel" aria-label="Сессия">
+  <img src="assets/method.jpg" alt="Марина проводит сессию ребалансинга">
+  <div class="notch">
+    <div>
+      <p class="q">Сессия — как <i>медитация</i> вдвоём</p>
+      <p class="s">Мягкая работа с телом через прикосновение, дыхание и внимание. Эмоции, которые мы не прожили, остаются в теле напряжением — ребалансинг бережно их отпускает.</p>
     </div>
-    <div class="more">
-      <p>К ребалансингу меня привела собственная травма, которая поставила точку в моей спортивной карьере и стала началом совсем другого пути. Я училась слышать себя и исследовать боль не как врага, а как подсказку.</p>
-      <p><b>Для меня ребалансинг — искусство чуткого, полного любви прикосновения.</b> Он мягко возвращает телу свободу, а жизни — вкус.</p>
+    <div class="row"><span>Листайте</span><span>Ребалансинг OSHO</span></div>
+  </div>
+</section>
+
+<section class="room pad" id="method">
+  <div class="corner label"><span>Что даёт</span><span>Метод</span></div>
+  <h2>Тело. Сердце. Ум.</h2>
+  <div class="vign">
+    <div class="v"><h3>Тело</h3><img src="assets/g1.jpg" alt="Работа с шеей" loading="lazy"><p>Уходит хроническое напряжение, свободнее дыхание и осанка, больше энергии.</p><svg class="hex" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 10.5 3.4v5.2L6 11.2 1.5 8.6V3.4Z" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+    <div class="v"><h3>Сердце</h3><img src="assets/s2b.jpg" alt="Работа со стопами" loading="lazy"><p>Проживание подавленных чувств и возвращение к чувствованию.</p><svg class="hex" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 10.5 3.4v5.2L6 11.2 1.5 8.6V3.4Z" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+    <div class="v"><h3>Ум</h3><img src="assets/s7.jpg" alt="Работа с лицом" loading="lazy"><p>Тише внутренний диалог, меньше тревоги, ясность вместо тумана.</p><svg class="hex" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 10.5 3.4v5.2L6 11.2 1.5 8.6V3.4Z" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+  </div>
+</section>
+
+<section class="sec pad" id="about">
+  <div class="corner label"><span>Обо мне</span><span>Ребалансер OSHO</span></div>
+  <h2 style="text-align:center">Марина Денискина</h2>
+  <div class="about">
+    <div class="circ"><img src="assets/about.jpg" alt="Марина Денискина" loading="lazy"></div>
+    <div>
+      <p class="lead">Тело живёт, дышит и говорит с нами на своём тихом, но очень честном языке.</p>
+      <p class="b">К ребалансингу меня привела собственная травма, которая поставила точку в спортивной карьере и стала началом другого пути. Для меня ребалансинг — искусство чуткого, полного любви прикосновения. Он мягко возвращает телу свободу, а жизни — вкус.</p>
+      <div class="tags"><span>Спорт</span><span>Тренер</span><span>Массаж</span><span>Кинезиология</span><span>OSHO</span></div>
     </div>
   </div>
 </section>
 
-<section class="method" id="method">
-  <div class="wrap">
-    <h2>Что такое ребалансинг</h2>
-    <p class="lead">Эмоции, которые мы не прожили, остаются в теле напряжением и зажимами. Ребалансинг мягко работает с ними через прикосновение, дыхание и внимание. Сессия — как медитация вдвоём.</p>
-    <div class="three">
-      <div><b>Тело</b><span>уходит хроническое напряжение, свободнее дыхание и осанка, больше энергии</span></div>
-      <div><b>Сердце</b><span>проживание подавленных чувств, возвращение к чувствованию</span></div>
-      <div><b>Ум</b><span>тише внутренний диалог, меньше тревоги, яснее мысли</span></div>
-    </div>
+<section class="sec bone pad" id="course">
+  <div class="corner label"><span>Курс</span><span>Раз в неделю</span></div>
+  <h2 style="text-align:center">10 сессий</h2>
+  <p style="text-align:center;margin-top:20px;color:var(--graphite)">От дыхания к опоре, от опоры к контакту, от контакта к целостности.</p>
+  <div class="sessions"><details class="s" open><summary><span class="n">01</span><span class="t">Открыться жизни</span><span class="z">Грудная клетка и дыхание</span><span class="pm" aria-hidden="true"></span></summary><p>Дыхание — наша связь с жизнью. Освобождая грудную клетку, мы мягко возвращаем себе возможность дышать глубже и свободнее, а телу — лёгкость.</p></details><details class="s"><summary><span class="n">02</span><span class="t">Связь с землёй</span><span class="z">Ноги и стопы</span><span class="pm" aria-hidden="true"></span></summary><p>Ноги — наша опора и связь с реальностью. Работа со стопами возвращает чувство заземлённости и права занимать своё место.</p></details><details class="s"><summary><span class="n">03</span><span class="t">Отношения</span><span class="z">Плечи и тазовый пояс</span><span class="pm" aria-hidden="true"></span></summary><p>Про то, как мы соединяемся с миром, принимаем и отдаём. Уважать свои и чужие границы, любить и быть любимыми.</p></details><details class="s"><summary><span class="n">04</span><span class="t">Контроль и сдача</span><span class="z">Внутренняя область ног и таз</span><span class="pm" aria-hidden="true"></span></summary><p>Таз — основание всего тела. Задача — найти живой, естественный баланс между контролем и сдачей.</p></details><details class="s"><summary><span class="n">05</span><span class="t">Возвращение в центр</span><span class="z">Живот и поясница</span><span class="pm" aria-hidden="true"></span></summary><p>Живот — эмоциональный центр, здесь живёт интуиция. Расслабление освобождает самые глубокие чувства.</p></details><details class="s"><summary><span class="n">06</span><span class="t">Право быть собой</span><span class="z">Спина</span><span class="pm" aria-hidden="true"></span></summary><p>Напряжение в спине — след того, что мы сдерживаем себя. Возвращается гибкость позвоночника и спонтанность.</p></details><details class="s"><summary><span class="n">07</span><span class="t">Центр осознания</span><span class="z">Голова, лицо, шея</span><span class="pm" aria-hidden="true"></span></summary><p>«Нечего терять, кроме своей головы». Мягкое прикосновение снимает маски и возвращает ощущение чуда.</p></details><details class="s"><summary><span class="n">08</span><span class="t">К целостности. Вертикаль</span><span class="z">Соединение верха и низа</span><span class="pm" aria-hidden="true"></span></summary><p>Корни и небо, чувства и разум соединяются, и в теле появляется равновесие.</p></details><details class="s"><summary><span class="n">09</span><span class="t">К целостности. Горизонталь</span><span class="z">Правая и левая сторона</span><span class="pm" aria-hidden="true"></span></summary><p>Внутренняя женщина и внутренний мужчина, инь и ян приходят в гармонию.</p></details><details class="s"><summary><span class="n">10</span><span class="t">Космическая интеграция</span><span class="z">Тело как единое целое</span><span class="pm" aria-hidden="true"></span></summary><p>Почувствовать себя единым целым и восстановить глубокий контакт с собой.</p></details></div>
+</section>
+
+<section class="room pad" id="prices">
+  <div class="corner label"><span>Стоимость</span><span>Москва</span></div>
+  <h2>Стоимость</h2>
+  <div class="prices">
+    <div><p class="label">Ознакомительная · 60 минут</p><p class="amt">5 000<small> ₽</small></p></div>
+    <div><p class="label">Разовая · 100 минут</p><p class="amt">10 000<small> ₽</small></p></div>
+  </div>
+  <div class="terms"><p>При первой записи — предоплата 100%.</p><p>Отмена — не позднее чем за 24 часа, при более поздней отмене сессия оплачивается полностью.</p></div>
+</section>
+
+<section class="sec pad">
+  <div class="corner label"><span>Важно знать</span><span>До · После · Противопоказания</span></div>
+  <div class="info" style="margin-top:0">
+    <div><h3>До сессии</h3><ul><li><b>Одежда:</b> нижнее бельё, в идеале с возможностью освободить верхнюю часть тела.</li><li><b>Питание:</b> за 2 часа лучше не есть.</li><li><b>Запрос:</b> можно заранее почувствовать, с чем вы идёте.</li></ul></div>
+    <div><h3>После сессии</h3><ul><li>Душ или ванна, тёплая вода внутрь.</li><li>Побыть с собой: не торопиться, гулять, молчать, чувствовать.</li></ul></div>
+    <div><h3>Противопоказания</h3><ul><li>Острые инфекции, заболевания, открытые раны</li><li>Тяжёлые сердечно-сосудистые заболевания</li><li>Беременность</li><li>Острый период психических расстройств</li></ul></div>
   </div>
 </section>
 
-<section class="course" id="course">
-  <div class="wrap">
-    <h2>Курс из 10 сессий</h2>
-    <div class="grid">
-      <div>
-        <a class="ccard" id="ccard" href="#course" aria-controls="slist" aria-expanded="false">
-          <img src="assets/s6.jpg" alt="Работа со спиной" loading="lazy">
-          <span class="beams" aria-hidden="true"></span>
-          <span class="cap"><p>Путь к себе шаг за шагом: от дыхания к опоре, от опоры к контакту, от контакта к целостности.</p><span class="circle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></span>
-        </a>
-        <p class="note">Рекомендуется раз в неделю. Можно прийти и на разовую сессию.</p>
-      </div>
-      <ol class="slist" id="slist"><li><span class="n">01</span><span><b>Открыться жизни</b><small>Грудная клетка и дыхание</small></span></li><li><span class="n">02</span><span><b>Связь с землёй</b><small>Ноги и стопы</small></span></li><li><span class="n">03</span><span><b>Отношения</b><small>Плечи и тазовый пояс</small></span></li><li><span class="n">04</span><span><b>Контроль и сдача</b><small>Внутренняя область ног и таз</small></span></li><li><span class="n">05</span><span><b>Возвращение в центр</b><small>Живот и поясница</small></span></li><li><span class="n">06</span><span><b>Право быть собой</b><small>Спина</small></span></li><li><span class="n">07</span><span><b>Центр осознания</b><small>Голова, лицо, шея</small></span></li><li><span class="n">08</span><span><b>К целостности. Вертикаль</b><small>Соединение верха и низа</small></span></li><li><span class="n">09</span><span><b>К целостности. Горизонталь</b><small>Правая и левая сторона</small></span></li><li><span class="n">10</span><span><b>Космическая интеграция</b><small>Тело как единое целое</small></span></li></ol>
-    </div>
-  </div>
+<section class="foot pad" id="book">
+  <h2>К себе <i>через</i> тело</h2>
+  <div class="btns"><a class="pill" href="https://wa.me/79858885357" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="pill" href="https://t.me/+79858885357" target="_blank" rel="noopener">Написать в Telegram</a></div>
+  <a class="phone" href="tel:+79858885357">+7 985 888-53-57</a>
+  <div class="meta"><span>© 2026 Марина Денискина</span><span>Москва · кабинет арендую индивидуально под каждую запись</span></div>
 </section>
-
-<section class="prices" id="prices">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <h2>Стоимость</h2>
-        <div class="prow"><span>Ознакомительная сессия<small>60 минут</small></span><b>5 000 ₽</b></div>
-        <div class="prow"><span>Разовая сессия<small>100 минут</small></span><b>10 000 ₽</b></div>
-        <p class="t">При первой записи — предоплата 100%. Отмена — не позднее чем за 24 часа.</p>
-      </div>
-      <div class="info" style="padding:0">
-        <h2 style="margin-bottom:10px">Важно знать</h2>
-        <details class="i"><summary>До сессии</summary><ul><li><b>Одежда:</b> нижнее бельё, в идеале с возможностью освободить верхнюю часть тела.</li><li><b>Питание:</b> за 2 часа до сессии лучше не есть.</li><li><b>Запрос:</b> можно заранее почувствовать, с чем вы идёте.</li></ul></details>
-        <details class="i"><summary>После сессии</summary><ul><li>Душ или ванна, тёплая вода внутрь.</li><li>Побыть с собой: не торопиться, гулять, молчать, чувствовать.</li></ul></details>
-        <details class="i"><summary>Противопоказания</summary><ul><li>Острые инфекции, заболевания, открытые раны</li><li>Тяжёлые сердечно-сосудистые заболевания</li><li>Беременность</li><li>Острый период психических расстройств</li></ul></details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<a class="book" id="book" href="https://wa.me/79858885357" target="_blank" rel="noopener" style="display:block">
-  <span class="glow" aria-hidden="true"></span>
-  <svg class="leaves" viewBox="0 0 420 360" aria-hidden="true"><defs><filter id="lf"><feGaussianBlur stdDeviation="3.5"/></filter></defs><g filter="url(#lf)" fill="#2a2118"><path d="M40 380 Q215.0 200.0 330 20" stroke="#2a2118" stroke-width="3" fill="none"/><ellipse cx="49" cy="328" rx="31" ry="13" transform="rotate(-107 49 328)"/><ellipse cx="109" cy="340" rx="33" ry="14" transform="rotate(9 109 340)"/><ellipse cx="83" cy="281" rx="33" ry="14" transform="rotate(-110 83 281)"/><ellipse cx="140" cy="285" rx="28" ry="12" transform="rotate(-10 140 285)"/><ellipse cx="118" cy="240" rx="30" ry="13" transform="rotate(-115 118 240)"/><ellipse cx="172" cy="250" rx="23" ry="10" transform="rotate(11 172 250)"/><ellipse cx="161" cy="198" rx="25" ry="10" transform="rotate(-103 161 198)"/><ellipse cx="214" cy="201" rx="29" ry="12" transform="rotate(2 214 201)"/><ellipse cx="202" cy="153" rx="25" ry="10" transform="rotate(-91 202 153)"/><ellipse cx="254" cy="153" rx="33" ry="14" transform="rotate(-4 254 153)"/><ellipse cx="231" cy="110" rx="24" ry="10" transform="rotate(-110 231 110)"/><ellipse cx="281" cy="114" rx="24" ry="10" transform="rotate(9 281 114)"/><ellipse cx="269" cy="65" rx="24" ry="10" transform="rotate(-107 269 65)"/><ellipse cx="326" cy="59" rx="32" ry="14" transform="rotate(-11 326 59)"/><ellipse cx="309" cy="18" rx="25" ry="10" transform="rotate(-96 309 18)"/><path d="M150 380 Q315.0 260.0 420 140" stroke="#2a2118" stroke-width="3" fill="none"/><ellipse cx="158" cy="334" rx="32" ry="14" transform="rotate(-106 158 334)"/><ellipse cx="217" cy="353" rx="34" ry="14" transform="rotate(6 217 353)"/><ellipse cx="198" cy="305" rx="30" ry="13" transform="rotate(-95 198 305)"/><ellipse cx="251" cy="322" rx="33" ry="14" transform="rotate(3 251 322)"/><ellipse cx="229" cy="272" rx="34" ry="14" transform="rotate(-99 229 272)"/><ellipse cx="275" cy="299" rx="26" ry="11" transform="rotate(21 275 299)"/><ellipse cx="268" cy="251" rx="24" ry="10" transform="rotate(-91 268 251)"/><ellipse cx="308" cy="261" rx="23" ry="10" transform="rotate(2 308 261)"/><ellipse cx="302" cy="216" rx="29" ry="12" transform="rotate(-89 302 216)"/><ellipse cx="349" cy="229" rx="30" ry="13" transform="rotate(-2 349 229)"/><ellipse cx="336" cy="189" rx="26" ry="11" transform="rotate(-90 336 189)"/><ellipse cx="379" cy="209" rx="28" ry="12" transform="rotate(19 379 209)"/><ellipse cx="370" cy="157" rx="28" ry="12" transform="rotate(-90 370 157)"/><ellipse cx="408" cy="176" rx="23" ry="10" transform="rotate(16 408 176)"/><ellipse cx="397" cy="134" rx="22" ry="9" transform="rotate(-106 397 134)"/></g></svg>
-  <span class="wrap in"><h2>Запись на сессию</h2><span class="circle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></span>
-</a>
 </main>
-
-<footer class="contacts">
-  <div class="wrap">
-    <a class="ph" href="tel:+79858885357">+7 985 888-53-57</a>
-    <span>Москва · кабинет арендую индивидуально под каждую запись</span>
-    <span class="links"><a href="https://wa.me/79858885357" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+79858885357" target="_blank" rel="noopener">Telegram</a></span>
-  </div>
-</footer>
 
 <script>
   (function () {
-    var menu = document.getElementById('menu');
-    document.getElementById('burger').addEventListener('click', function () { menu.hidden = false; });
-    document.getElementById('close').addEventListener('click', function () { menu.hidden = true; });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.hidden = true; });
-    var card = document.getElementById('ccard'), list = document.getElementById('slist');
-    card.addEventListener('click', function (e) {
-      e.preventDefault();
-      var open = list.classList.toggle('open');
-      card.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    var ds = Array.prototype.slice.call(document.querySelectorAll('details.s'));
+    ds.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; }); }); });
   })();
 </script>
 </body>
