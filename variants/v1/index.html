@@ -47,10 +47,15 @@
 
   /* Hero */
   .hero { display: grid; padding: 0; }
-  .hero .ph { aspect-ratio: 4 / 4.4; overflow: hidden; background: #c9c9cb; }
+  .hero .ph { aspect-ratio: 4 / 3.2; overflow: hidden; background: #c9c9cb; }
   .hero .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
   .hero .tx { padding: 48px 20px 64px; }
-  .hero h1 { font-size: clamp(42px, 10vw, 72px); margin: 18px 0 34px; }
+  .hero h1 { font-size: clamp(36px, 8.5vw, 54px); margin: 16px 0 18px; }
+  .hero .who { font-size: 16px; color: var(--muted); max-width: 460px; }
+  .hero .who b { color: var(--ink); font-weight: 500; }
+  .hero .facts2 { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 26px 0 30px; padding-top: 18px; border-top: 1px solid var(--line); width: 100%; max-width: 460px; }
+  .hero .facts2 b { display: block; font: 400 26px/1.1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums; }
+  .hero .facts2 span { font-size: 12px; color: var(--muted); }
 
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
@@ -125,9 +130,10 @@
   @media (min-width: 960px) {
     section { padding-block: 120px; }
     .nav { display: flex; }
-    .hero { grid-template-columns: 1fr 1fr; min-height: min(calc(100vh - 68px), 820px); }
+    .hero { grid-template-columns: 1.25fr 1fr; height: min(calc(100vh - 68px), 600px); }
     .hero .ph { order: 2; aspect-ratio: auto; }
-    .hero .tx { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 80px 64px 80px max(20px, calc((100vw - 1160px) / 2 + 20px)); }
+    .hero .tx { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 48px 64px 48px max(20px, calc((100vw - 1160px) / 2 + 20px)); }
+    .hero .ph img { object-position: 50% 18%; }
     .split { grid-template-columns: 1fr 1fr; gap: 88px; }
     .method { grid-template-columns: 1.2fr 1fr; gap: 88px; align-items: end; }
     .split.rev > :first-child { order: 2; }
@@ -152,6 +158,8 @@
   <div class="tx">
     <p class="caps">Ребалансинг OSHO · Москва</p>
     <h1>Ребалансинг — здесь можно просто быть и&nbsp;чувствовать</h1>
+    <p class="who"><b>Марина Денискина</b>, сертифицированный ребалансер OSHO. Бережная работа с телом через прикосновение, дыхание и внимание — чтобы снять напряжение и вернуть себе чувствительность.</p>
+    <div class="facts2"><div><b>100 мин</b><span>одна сессия</span></div><div><b>10</b><span>сессий в курсе</span></div><div><b>от 5 000 ₽</b><span>ознакомительная</span></div></div>
     <a class="btn" href="#contact">Записаться на сессию <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
   </div>
 </section>
