@@ -87,6 +87,7 @@
   .ab-more .c, .ab-more[open] .o { display: none; }
   .ab-more[open] .c { display: inline; }
   .ab img { align-self: start; }
+  .ab .ab-text { max-width: 600px; }
 
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
@@ -168,6 +169,9 @@
     .hero::after { background: linear-gradient(90deg, #55504c 0%, #55504c 46%, rgba(85,80,76,.5) 54%, rgba(85,80,76,0) 68%); }
     .hero .tx { padding-block: 120px 80px; }
     .split { grid-template-columns: 1fr 1fr; gap: 88px; }
+    .about-sec { padding-block: 88px; }
+    .split.ab { grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: 72px; align-items: stretch; }
+    .ab img { aspect-ratio: auto; height: 100%; object-position: 50% 15%; }
     .w-wrap { grid-template-columns: 1fr 1.1fr; gap: 88px; align-items: start; }
     .w-head { position: sticky; top: 40px; }
 
@@ -235,7 +239,7 @@
   </div>
 </section>
 
-<section class="alt what" id="about">
+<section class="alt what about-sec" id="about">
   <div class="wrap split rev ab">
     <img src="../../assets/p-hero.jpg" alt="Марина Денискина" loading="lazy">
     <div>
@@ -244,14 +248,11 @@
         <p class="ab-first">Меня зовут Марина Денискина, сертифицированный ребалансер OSHO, телесный терапевт.</p>
         <p>За моими плечами – опыт работы с телом: как спортсменки, тренера, массажиста, кинезиолога.</p>
         <p>К ребалансингу меня привела собственная травма тела, которая поставила точку в моей спортивной карьере – и стала началом совсем другого пути.</p>
-        <details class="ab-more">
-          <summary><span class="o">Читать дальше</span><span class="c">Свернуть</span></summary>
           <p>Я училась слышать себя, исследовать боль не как врага, а как подсказку. И, постепенно открылось удивительное: наше тело – это не просто физическая оболочка. Оно живет, дышит, говорит с нами на своем тихом, но очень честном языке.</p>
           <p>Желание помочь себе переросло в изучение телесной терапии. Я училась чувствовать, что тело пытается рассказать, когда слова уже не нужны.</p>
           <p>Для меня ребалансинг – это не просто фасциальный массаж. Это искусство чуткого, полного любви прикосновения.</p>
           <p>Я убедилась на своем опыте: ребалансинг мягко возвращает телу свободу, а жизни – вкус.</p>
           <p class="ab-first">Я приглашаю вас в это бережное путешествие – к себе через тело.</p>
-        </details>
       </div>
     </div>
   </div>
