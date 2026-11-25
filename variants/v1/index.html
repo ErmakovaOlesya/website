@@ -106,6 +106,21 @@
   .md-x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--bg-2); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
   body.lock { overflow: hidden; }
 
+  /* Benefits — tabs + collapsible items */
+  .b-tabs { display: flex; gap: 6px; padding: 5px; background: var(--bg-2); border-radius: 999px; width: fit-content; max-width: 100%; overflow-x: auto; }
+  .b-tab { border: 0; background: none; cursor: pointer; white-space: nowrap; padding: 11px 20px; border-radius: 999px; font: 500 16px/1 var(--sans); color: #5a524b; }
+  .b-tab[aria-selected="true"] { background: var(--taupe-dark); color: #fff; }
+  .b-level { font: 500 15px/1.5 var(--sans) !important; color: var(--muted) !important; margin: 26px 0 6px; }
+  .b-item { border-bottom: 1px solid var(--line); }
+  .b-item:first-of-type { border-top: 1px solid var(--line); }
+  .b-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font: 500 19px/1.4 var(--sans); color: #2b2622; }
+  .b-item summary::-webkit-details-marker { display: none; }
+  .b-item i { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+  .b-item i::before, .b-item i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; background: #2b2622; transform: translate(-50%,-50%); }
+  .b-item i::after { transform: translate(-50%,-50%) rotate(90deg); transition: transform .25s; }
+  .b-item[open] i::after { transform: translate(-50%,-50%) rotate(0); }
+  .b-item p { padding: 0 0 20px; max-width: 620px; }
+
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
   .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -286,13 +301,15 @@
   </div>
 </div>
 
-<section id="benefits">
-  <div class="wrap">
-    <div class="head"><p class="caps">Что даёт ребалансинг</p><h2 style="margin-top:18px">Соединение тела, сердца и ума</h2><p>И в этой целостности появляется главное — ощущение, что вы живёте свою жизнь, а не чужую.</p></div>
-    <div class="cols">
-      <div class="col"><span class="k">I</span><h3>Тело</h3><ul><li>уходит хроническое напряжение</li><li>свободнее осанка, суставы, дыхание</li><li>больше энергии и лёгкости</li></ul></div>
-      <div class="col"><span class="k">II</span><h3>Сердце и душа</h3><ul><li>проживание подавленных чувств</li><li>возвращение к чувствованию</li><li>встреча с внутренним ребёнком</li></ul></div>
-      <div class="col"><span class="k">III</span><h3>Ум</h3><ul><li>затихает внутренний диалог</li><li>меньше тревоги, яснее мысли</li><li>тише внутренний критик</li></ul></div>
+<section id="benefits" class="what">
+  <div class="wrap w-wrap">
+    <div class="w-head">
+      <h2>Что дает ребалансинг?</h2>
+      <p class="w-lead">Соединение тела, сердца и ума. И в этой целостности появляется главное – ощущение, что вы живете свою жизнь, а не чужую.</p>
+    </div>
+    <div>
+      <div class="b-tabs" role="tablist" aria-label="Уровни"><button class="b-tab" type="button" role="tab" id="bt-body" aria-controls="bp-body" aria-selected="true">Тело</button><button class="b-tab" type="button" role="tab" id="bt-heart" aria-controls="bp-heart" aria-selected="false">Сердце и душа</button><button class="b-tab" type="button" role="tab" id="bt-mind" aria-controls="bp-mind" aria-selected="false">Ум</button></div>
+      <div class="b-panel" role="tabpanel" id="bp-body" aria-labelledby="bt-body"><p class="b-level">На уровне тела:</p><details class="b-item"><summary><span>Снимает хроническое напряжение в теле</span><i aria-hidden="true"></i></summary><p>Снимает хроническое напряжение в теле – прикосновение размягчает мышечные и фасциальные зажимы, которые копились годами как следы стресса и сдержанных эмоций.</p></details><details class="b-item"><summary><span>Улучшает осанку, подвижность суставов, дыхание</span><i aria-hidden="true"></i></summary><p>Улучшает осанку, подвижность суставов, дыхание – через работу с грудной клеткой и диафрагмой дыхание становится глубже, а тело более центрированным и устойчивым.</p></details><details class="b-item"><summary><span>Высвобождение энергии</span><i aria-hidden="true"></i></summary><p>Высвобождение энергии – когда тело перестает тратить ресурс на поддержание блоков, появляется больше жизненных сил и легкости.</p></details></div><div class="b-panel" role="tabpanel" id="bp-heart" aria-labelledby="bt-heart" hidden><p class="b-level">На уровне сердца и души (психики и эмоций):</p><details class="b-item"><summary><span>Осознание и проживание подавленных чувств</span><i aria-hidden="true"></i></summary><p>Осознание и проживание подавленных чувств – в безопасном пространстве прикосновения могут проявиться старые эмоции – гнев, печаль, страх, – которые вы привыкли прятать. Их можно наконец почувствовать и отпустить.</p></details><details class="b-item"><summary><span>Возвращение к чувствованию</span><i aria-hidden="true"></i></summary><p>Возвращение к чувствованию – вы перестаете только думать и начинаете проживать эмоции – сопереживать, радоваться, грустить, быть в контакте.</p></details><details class="b-item"><summary><span>Встреча с внутренним ребенком</span><i aria-hidden="true"></i></summary><p>Встреча с внутренним ребенком – через телесный контакт часто открывается доступ к детским ранам и потребностям, которые не были удовлетворены. Это позволяет начать заботиться о себе по-новому.</p></details><details class="b-item"><summary><span>Обретение целостности</span><i aria-hidden="true"></i></summary><p>Обретение целостности – снимается разрыв между «надо» и «хочу», между телом и душой. Появляется ощущение, что вы живете из своего центра, а не из чужих ожиданий.</p></details></div><div class="b-panel" role="tabpanel" id="bp-mind" aria-labelledby="bt-mind" hidden><p class="b-level">На уровне ума (паттерны, мысли, установки, убеждения)</p><details class="b-item"><summary><span>Остановка внутреннего диалога</span><i aria-hidden="true"></i></summary><p>Остановка внутреннего диалога – внимание возвращается в телесные ощущение, и ум перестает бесконечно «пережевывать» мысли – появляется пауза между стимулом и реакцией.</p></details><details class="b-item"><summary><span>Снижение тревожности</span><i aria-hidden="true"></i></summary><p>Снижение тревожности – когда тело расслабляется, ум перестает получать сигналы опасности из зажатых тканей – тревога уменьшается не через «убеждение себя», а через расслабление тела.</p></details><details class="b-item"><summary><span>Прояснение мыслей</span><i aria-hidden="true"></i></summary><p>Прояснение мыслей – освобождение от телесного напряжения помогает уму работать яснее: меньше тумана, больше способности видеть ситуацию целиком.</p></details><details class="b-item"><summary><span>Возможность увидеть паттерны со стороны</span><i aria-hidden="true"></i></summary><p>Возможность увидеть паттерны со стороны – когда тело расслаблено и сердце открыто, ум получает шанс заметить привычные сценарии и убеждения – и выбрать иначе, не из страха, а из ясности.</p></details><details class="b-item"><summary><span>Ослабление внутреннего критика</span><i aria-hidden="true"></i></summary><p>Ослабление внутреннего критика – через мягкое прикосновение и принятие телесных ощущений постепенно ослабевает привычка оценивать себя – ум перестает быть судьей и становится наблюдателем.</p></details></div>
     </div>
   </div>
 </section>
@@ -354,6 +371,8 @@
     cl.addEventListener('click', shut);
     ov.addEventListener('click', function (e) { if (e.target === ov) shut(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) shut(); });
+    var bt = Array.prototype.slice.call(document.querySelectorAll('.b-tab'));
+    bt.forEach(function (t) { t.addEventListener('click', function () { bt.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', on); document.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); }); });
     var ds = Array.prototype.slice.call(document.querySelectorAll('details.s'));
     ds.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; }); }); });
   })();
