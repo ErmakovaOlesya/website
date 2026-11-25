@@ -125,7 +125,8 @@
   /* Course — compact cards, full text in a modal */
   .c-head { display: grid; gap: 14px; }
   .c-head h2 { text-wrap: wrap; }
-  .c-head p { max-width: 860px; margin-top: 0; text-wrap: balance; }
+  .c-head p.w-lead { max-width: none; margin-top: 0; font-size: clamp(18px, 3.6vw, 19px) !important; }
+  .c-head p.w-lead + p.w-lead { margin-top: 6px; }
   .c-head p + p { margin-top: 12px; }
   .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
   .c-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; font: inherit; color: #2b2622; min-width: 0; transition: border-color .2s, transform .2s; }
