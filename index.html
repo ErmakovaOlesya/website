@@ -158,6 +158,17 @@
   .pr-sum { grid-area: s; font: 500 20px/1 var(--sans); color: #2b2622; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pr-btn { margin-top: 28px; }
 
+  /* Contacts */
+  .ct { background: var(--bg); padding-block: 64px; }
+  .ct-list { margin-top: 26px; border-top: 1px solid var(--line); }
+  .ct-row { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .ct-l { font: 600 18px/1.5 var(--sans); color: #2b2622; }
+  .ct-v { font: 500 20px/1.4 var(--sans); color: #2b2622; font-variant-numeric: tabular-nums; }
+  .ct-v2 { font: 400 18px/1.6 var(--sans); color: #2b2622; }
+  .ct-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn-line { background: transparent; color: #2b2622; border: 1px solid #2b2622; }
+  footer { color: #2b2622 !important; font-size: 15px !important; }
+
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
   .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -435,15 +446,20 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap split">
+<section class="what ct" id="contact">
+  <div class="wrap a2">
     <img src="assets/p-contact.jpg" alt="Марина Денискина" loading="lazy">
     <div>
-      <p class="caps">Контакты · Москва</p>
-      <h2 style="margin-top:18px">Записаться на сессию</h2>
-      <p class="muted" style="margin-top:18px">Напишите мне — подберём удобное время. Кабинет арендую индивидуально под каждую запись.</p>
-      <a class="phone" href="tel:+79858885357">+7 985 888-53-57</a>
-      <div class="btns"><a class="btn" href="https://wa.me/79858885357" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line" href="https://t.me/+79858885357" target="_blank" rel="noopener">Telegram</a></div>
+      <h2>Контакты и запись</h2>
+      <div class="ct-list">
+        <div class="ct-row"><span class="ct-l">Телефон, WhatsApp, Telegram:</span><a class="ct-v" href="tel:+79858885357">+79858885357</a></div>
+        <div class="ct-row"><span class="ct-l">Где проходят сессии:</span><span class="ct-v2">г. Москва. Арендую кабинет под запись индивидуально.</span></div>
+      </div>
+      <div class="ct-btns">
+        <a class="btn" href="https://wa.me/79858885357" target="_blank" rel="noopener">WhatsApp <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="btn btn-line" href="https://t.me/+79858885357" target="_blank" rel="noopener">Telegram <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="btn btn-line" href="tel:+79858885357">Позвонить <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
