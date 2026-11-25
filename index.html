@@ -56,22 +56,24 @@
   .hero h1 { font-size: clamp(42px, 10vw, 76px); line-height: 1.05; margin: 18px 0 34px; color: #fff; max-width: 760px; }
   .btn-cream { background: #f6f0e8; color: var(--ink); min-height: 58px; padding: 0 32px; font-size: 17px; }
   .btn-cream:hover { background: #fff; }
-  /* What is rebalancing */
-  .what p { font-size: 17px; line-height: 1.8; }
-  .w-lead { font: 400 clamp(24px, 5.2vw, 34px)/1.3 var(--serif) !important; max-width: 860px; margin-top: 22px; color: var(--ink); }
-  .w-grid { display: grid; gap: 40px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
-  .w-text p + p { margin-top: 16px; }
-  .w-sub { font-size: 12px !important; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  /* What is rebalancing — plain, high-contrast sans for reading */
+  .what { color: #2b2622; }
+  .what h2 { font-weight: 400; }
+  .what p, .what li { font: 400 18px/1.7 var(--sans); color: #2b2622; }
+  .w-lead { font: 500 clamp(20px, 4.4vw, 24px)/1.5 var(--sans) !important; max-width: 820px; margin-top: 24px; }
+  .w-grid { display: grid; gap: 40px; margin-top: 44px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .w-text p + p { margin-top: 18px; }
+  .w-sub { font: 600 17px/1.4 var(--sans) !important; color: #2b2622 !important; margin-bottom: 12px; }
   .w-list { list-style: none; border-top: 1px solid var(--line); }
-  .w-list li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
-  .w-list span { font: italic 400 20px/1.4 var(--serif); color: var(--taupe); font-variant-numeric: lining-nums; }
-  .w-band { background: var(--bg-2); padding: 44px 28px; margin-top: 56px; text-align: center; }
-  .w-quote { font: 400 clamp(30px, 6.5vw, 46px)/1.15 var(--serif) !important; color: var(--ink); }
-  .w-qtext { max-width: 600px; margin: 14px auto 0; color: var(--muted); }
-  .w-band .w-sub { margin-bottom: 0; }
-  .w-levels { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 16px; max-width: 720px; margin-left: auto; margin-right: auto; }
-  .w-levels div { background: var(--bg-2); padding: 14px 10px; font: 400 23px/1.2 var(--serif); }
-  .w-final { font: 400 clamp(22px, 4.8vw, 30px)/1.4 var(--serif) !important; color: var(--ink); max-width: 820px; margin: 56px auto 0; text-align: center; }
+  .w-list li { display: grid; grid-template-columns: 40px 1fr; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .w-list span { font: 600 15px/1.9 var(--sans); color: var(--taupe-dark); font-variant-numeric: lining-nums; }
+  .w-band { background: var(--bg-2); padding: 40px 24px; margin-top: 56px; }
+  .w-quote { font: 500 clamp(22px, 5vw, 28px)/1.35 var(--sans) !important; }
+  .w-qtext { max-width: 680px; margin-top: 10px; }
+  .w-band .w-sub { margin-top: 32px; }
+  .w-levels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .w-levels div { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 9px 20px; font: 500 17px/1.3 var(--sans); }
+  .w-final { font: 500 clamp(19px, 4.2vw, 22px)/1.6 var(--sans) !important; max-width: 820px; margin-top: 48px; padding-left: 20px; border-left: 3px solid var(--taupe); }
 
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
@@ -154,7 +156,6 @@
     .hero .tx { padding-block: 120px 80px; }
     .split { grid-template-columns: 1fr 1fr; gap: 88px; }
     .w-grid { grid-template-columns: 1fr 1fr; gap: 88px; }
-    .w-levels { grid-template-columns: repeat(3, 1fr); }
     .w-band { padding: 64px 48px; }
     .method { grid-template-columns: 1.2fr 1fr; gap: 88px; align-items: end; }
     .split.rev > :first-child { order: 2; }
@@ -185,8 +186,7 @@
 
 <section id="method" class="what">
   <div class="wrap">
-    <p class="caps">Метод</p>
-    <h2 style="margin-top:16px">Что такое ребалансинг?</h2>
+    <h2>Что такое ребалансинг?</h2>
     <p class="w-lead">Ребалансинг (Rebalancing) — это глубокая телесная практика, которая мягко работает с&nbsp;телом, эмоциями, состоянием.</p>
 
     <div class="w-grid">
@@ -195,7 +195,7 @@
         <p>В результате улучшается подвижность, кровоснабжение тканей, осанка, общее физическое и эмоциональное состояние.</p>
       </div>
       <div>
-        <p class="w-sub">Метод сочетает</p>
+        <p class="w-sub">Метод сочетает:</p>
         <ol class="w-list">
           <li><span>01</span>Индивидуальный анализ тела</li>
           <li><span>02</span>Глубокую работу с фасциями — соединительной тканью</li>
@@ -208,7 +208,7 @@
     <div class="w-band">
       <p class="w-quote">Сессия — как медитация вдвоём.</p>
       <p class="w-qtext">В безопасном пространстве принятия даже лёгкое касание трогает самые глубокие слои вашего существа.</p>
-      <p class="w-sub" style="margin-top:36px">Воздействие происходит сразу на нескольких уровнях</p>
+      <p class="w-sub">Воздействие происходит сразу на нескольких уровнях:</p>
       <div class="w-levels"><div>Энергетическом</div><div>Физическом</div><div>Психологическом</div></div>
     </div>
 
