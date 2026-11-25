@@ -76,6 +76,18 @@
   .w-dots li { position: relative; padding-left: 20px; }
   .w-dots li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--taupe); }
 
+  /* About */
+  .ab .ab-text { margin-top: 26px; max-width: 560px; }
+  .ab .ab-text p + p, .ab-more p { margin-top: 16px; }
+  .ab .ab-first { font-weight: 500 !important; }
+  .ab-more summary { list-style: none; cursor: pointer; display: inline-flex; margin-top: 18px; font: 500 16px/1.4 var(--sans); color: var(--taupe-dark); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .ab-more summary::-webkit-details-marker { display: none; }
+  .ab-more[open] summary { order: 2; }
+  .ab-more { display: flex; flex-direction: column; align-items: flex-start; }
+  .ab-more .c, .ab-more[open] .o { display: none; }
+  .ab-more[open] .c { display: inline; }
+  .ab img { align-self: start; }
+
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
   .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -223,15 +235,24 @@
   </div>
 </section>
 
-<section class="alt" id="about">
-  <div class="wrap split rev">
+<section class="alt what" id="about">
+  <div class="wrap split rev ab">
     <img src="assets/p-hero.jpg" alt="Марина Денискина" loading="lazy">
     <div>
-      <p class="caps">Обо мне</p>
-      <h2 style="margin-top:18px">Марина Денискина</h2>
-      <p class="lead">Тело живёт, дышит и говорит с нами на своём тихом, но очень честном языке.</p>
-      <p class="muted">К ребалансингу меня привела собственная травма, которая поставила точку в спортивной карьере и стала началом другого пути. Для меня ребалансинг — искусство чуткого, полного любви прикосновения. Он мягко возвращает телу свободу, а жизни — вкус.</p>
-      <div class="facts"><div><b>Спорт</b><span>спортсменка, тренер</span></div><div><b>Массаж</b><span>массажист</span></div><div><b>Кинезиология</b><span>кинезиолог</span></div><div><b>OSHO</b><span>ребалансер</span></div></div>
+      <h2>Обо мне</h2>
+      <div class="ab-text">
+        <p class="ab-first">Меня зовут Марина Денискина, сертифицированный ребалансер OSHO, телесный терапевт.</p>
+        <p>За моими плечами – опыт работы с телом: как спортсменки, тренера, массажиста, кинезиолога.</p>
+        <p>К ребалансингу меня привела собственная травма тела, которая поставила точку в моей спортивной карьере – и стала началом совсем другого пути.</p>
+        <details class="ab-more">
+          <summary><span class="o">Читать дальше</span><span class="c">Свернуть</span></summary>
+          <p>Я училась слышать себя, исследовать боль не как врага, а как подсказку. И, постепенно открылось удивительное: наше тело – это не просто физическая оболочка. Оно живет, дышит, говорит с нами на своем тихом, но очень честном языке.</p>
+          <p>Желание помочь себе переросло в изучение телесной терапии. Я училась чувствовать, что тело пытается рассказать, когда слова уже не нужны.</p>
+          <p>Для меня ребалансинг – это не просто фасциальный массаж. Это искусство чуткого, полного любви прикосновения.</p>
+          <p>Я убедилась на своем опыте: ребалансинг мягко возвращает телу свободу, а жизни – вкус.</p>
+          <p class="ab-first">Я приглашаю вас в это бережное путешествие – к себе через тело.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>
