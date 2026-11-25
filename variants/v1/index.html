@@ -14,13 +14,13 @@
   /* Layout: calm, laconic one-pager — straight edges, split blocks. Colour: linen beige + taupe from the new photoshoot. */
   :root {
     --bg: #f4f1ec; --bg-2: #ebe6df; --paper: #faf8f5;
-    --taupe: #8b7e72; --taupe-dark: #6d6157; --ink: #3a3430; --muted: #7a7169; --line: #ddd6cc;
+    --taupe: #8b7e72; --taupe-dark: #6d6157; --ink: #3a3430; --muted: #655d56; --line: #ddd6cc;
     --serif: "Cormorant Garamond", Georgia, serif; --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { background: var(--bg); color: var(--ink); font: 300 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #3a3430; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
@@ -56,6 +56,23 @@
   .hero h1 { font-size: clamp(42px, 10vw, 76px); line-height: 1.05; margin: 18px 0 34px; color: #fff; max-width: 760px; }
   .btn-cream { background: #f6f0e8; color: var(--ink); min-height: 58px; padding: 0 32px; font-size: 17px; }
   .btn-cream:hover { background: #fff; }
+  /* What is rebalancing */
+  .what p { font-size: 17px; line-height: 1.8; }
+  .w-lead { font: 400 clamp(24px, 5.2vw, 34px)/1.3 var(--serif) !important; max-width: 860px; margin-top: 22px; color: var(--ink); }
+  .w-grid { display: grid; gap: 40px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .w-text p + p { margin-top: 16px; }
+  .w-sub { font-size: 12px !important; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .w-list { list-style: none; border-top: 1px solid var(--line); }
+  .w-list li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .w-list span { font: italic 400 20px/1.4 var(--serif); color: var(--taupe); font-variant-numeric: lining-nums; }
+  .w-band { background: var(--bg-2); padding: 44px 28px; margin-top: 56px; text-align: center; }
+  .w-quote { font: 400 clamp(30px, 6.5vw, 46px)/1.15 var(--serif) !important; color: var(--ink); }
+  .w-qtext { max-width: 600px; margin: 14px auto 0; color: var(--muted); }
+  .w-band .w-sub { margin-bottom: 0; }
+  .w-levels { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 16px; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .w-levels div { background: var(--bg-2); padding: 14px 10px; font: 400 23px/1.2 var(--serif); }
+  .w-final { font: 400 clamp(22px, 4.8vw, 30px)/1.4 var(--serif) !important; color: var(--ink); max-width: 820px; margin: 56px auto 0; text-align: center; }
+
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
   .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -136,6 +153,9 @@
     .hero::after { background: linear-gradient(90deg, #55504c 0%, #55504c 46%, rgba(85,80,76,.5) 54%, rgba(85,80,76,0) 68%); }
     .hero .tx { padding-block: 120px 80px; }
     .split { grid-template-columns: 1fr 1fr; gap: 88px; }
+    .w-grid { grid-template-columns: 1fr 1fr; gap: 88px; }
+    .w-levels { grid-template-columns: repeat(3, 1fr); }
+    .w-band { padding: 64px 48px; }
     .method { grid-template-columns: 1.2fr 1fr; gap: 88px; align-items: end; }
     .split.rev > :first-child { order: 2; }
     .s .body { grid-template-columns: minmax(0,1fr) 300px; }
@@ -163,15 +183,36 @@
   </div>
 </section>
 
-<section id="method">
-  <div class="wrap method">
-    <div>
-      <p class="caps">Телесный терапевт · ребалансер OSHO</p>
-      <h2 style="margin-top:18px">Ребалансинг</h2>
-      <p class="lead">Диалог с телом, который возвращает к жизни</p>
-      <p class="muted">Эмоции, которые мы не прожили, остаются в теле напряжением, зажимами, болью. Ребалансинг мягко работает с ними через прикосновение, дыхание и внимание. Сессия — как медитация вдвоём.</p>
+<section id="method" class="what">
+  <div class="wrap">
+    <p class="caps">Метод</p>
+    <h2 style="margin-top:16px">Что такое ребалансинг?</h2>
+    <p class="w-lead">Ребалансинг (Rebalancing) — это глубокая телесная практика, которая мягко работает с&nbsp;телом, эмоциями, состоянием.</p>
+
+    <div class="w-grid">
+      <div class="w-text">
+        <p>Эмоции, которые мы не прожили, остаются в теле напряжением, зажимами, блоками, болью. Ребалансинг мягко работает с ними — через прикосновение, дыхание и внимание.</p>
+        <p>В результате улучшается подвижность, кровоснабжение тканей, осанка, общее физическое и эмоциональное состояние.</p>
+      </div>
+      <div>
+        <p class="w-sub">Метод сочетает</p>
+        <ol class="w-list">
+          <li><span>01</span>Индивидуальный анализ тела</li>
+          <li><span>02</span>Глубокую работу с фасциями — соединительной тканью</li>
+          <li><span>03</span>Техники освобождения суставов</li>
+          <li><span>04</span>Работу с дыханием</li>
+        </ol>
+      </div>
     </div>
-    <ul class="parts"><li>Индивидуальный анализ тела</li><li>Глубокая работа с фасциями</li><li>Освобождение суставов</li><li>Работа с дыханием</li></ul>
+
+    <div class="w-band">
+      <p class="w-quote">Сессия — как медитация вдвоём.</p>
+      <p class="w-qtext">В безопасном пространстве принятия даже лёгкое касание трогает самые глубокие слои вашего существа.</p>
+      <p class="w-sub" style="margin-top:36px">Воздействие происходит сразу на нескольких уровнях</p>
+      <div class="w-levels"><div>Энергетическом</div><div>Физическом</div><div>Психологическом</div></div>
+    </div>
+
+    <p class="w-final">Ребалансинг позволяет растворить мышечные напряжения и психологические барьеры, возвращая согласие между телом, умом и&nbsp;сердцем.</p>
   </div>
 </section>
 
