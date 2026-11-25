@@ -121,6 +121,22 @@
   .b-item[open] i::after { transform: translate(-50%,-50%) rotate(0); }
   .b-item p { padding: 0 0 20px; max-width: 620px; }
 
+  /* Course — compact cards, full text in a modal */
+  .c-head { display: grid; gap: 22px; }
+  .c-head p + p { margin-top: 12px; }
+  .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; }
+  .c-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; font: inherit; color: #2b2622; min-width: 0; transition: border-color .2s, transform .2s; }
+  .c-card:hover { border-color: var(--taupe); transform: translateY(-2px); }
+  .c-n { font: 500 13px/1.3 var(--sans) !important; color: var(--taupe-dark) !important; letter-spacing: .04em; }
+  .c-t { font: 500 17px/1.3 var(--sans); }
+  .c-z { font: 400 14px/1.4 var(--sans); color: var(--muted); }
+  .c-more { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 8px; font: 500 14px/1 var(--sans); color: var(--taupe-dark); }
+  .md .c-zone { font-weight: 500; margin-top: 2px; }
+  .md h3 { font-size: 34px; }
+  .sess-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .sess-nav button { border: 0; background: none; cursor: pointer; font: 500 15px/1.4 var(--sans); color: var(--taupe-dark); padding: 4px 0; }
+  .sess-nav button:disabled { visibility: hidden; }
+
   /* Split */
   .split { display: grid; gap: 40px; align-items: center; }
   .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -201,6 +217,9 @@
     .hero::after { background: linear-gradient(90deg, #55504c 0%, #55504c 46%, rgba(85,80,76,.5) 54%, rgba(85,80,76,0) 68%); }
     .hero .tx { padding-block: 120px 80px; }
     .split { grid-template-columns: 1fr 1fr; gap: 88px; }
+    .c-head { grid-template-columns: 1fr 1.1fr; gap: 88px; align-items: start; }
+    .c-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .c-card { padding: 22px 18px; min-height: 170px; }
     .about2 { padding-block: 80px; }
     .a2 { grid-template-columns: 420px minmax(0, 1fr); gap: 80px; }
     .a2 img { max-width: 420px; }
@@ -313,15 +332,29 @@
   </div>
 </section>
 
-<section class="alt" id="course">
+<section class="alt what" id="course">
   <div class="wrap">
-    <p class="caps">Курс из 10 сессий</p>
-    <h2 style="margin-top:18px">Путь к себе через тело</h2>
-    <p class="path">дыхание <i>—</i> опора <i>—</i> контакт <i>—</i> целостность</p>
-    <p class="muted" style="margin-top:14px;max-width:620px">Каждая сессия посвящена своей зоне тела и своей теме. Рекомендуется раз в неделю, можно прийти и разово.</p>
-    <div class="sessions"><details class="s" open><summary><span class="n">01</span><span class="t"><b>Открыться жизни</b><small>Грудная клетка и дыхание</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Дыхание — наша связь с жизнью. Освобождая грудную клетку, мы мягко возвращаем себе возможность дышать глубже и свободнее.</p></div></details><details class="s"><summary><span class="n">02</span><span class="t"><b>Связь с землёй</b><small>Ноги и стопы</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Ноги — наша опора и связь с реальностью. Работа возвращает чувство заземлённости, опоры и права занимать своё место.</p></div></details><details class="s"><summary><span class="n">03</span><span class="t"><b>Отношения</b><small>Плечи и тазовый пояс</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Про то, как мы соединяемся, принимаем и отдаём. Уважать свои и чужие границы, любить и быть любимыми.</p></div></details><details class="s"><summary><span class="n">04</span><span class="t"><b>Контроль и сдача</b><small>Внутренняя область ног и таз</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Таз — основание тела. Задача — найти живой, естественный баланс между контролем и сдачей.</p></div></details><details class="s"><summary><span class="n">05</span><span class="t"><b>Возвращение в центр</b><small>Живот и поясница</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Живот — эмоциональный центр, здесь живёт интуиция. Расслабление освобождает самые глубокие чувства.</p></div></details><details class="s"><summary><span class="n">06</span><span class="t"><b>Право быть собой</b><small>Спина</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Возвращается гибкость позвоночника и способность жить спонтанно, проживая свои чувства.</p></div></details><details class="s"><summary><span class="n">07</span><span class="t"><b>Центр осознания</b><small>Голова, лицо, шея</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>«Нечего терять, кроме своей головы». Мягкое прикосновение снимает маски и возвращает ощущение чуда.</p></div></details><details class="s"><summary><span class="n">08</span><span class="t"><b>К целостности. Вертикаль</b><small>Соединение верха и низа</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Корни и небо, чувства и разум соединяются, и в теле появляется равновесие.</p></div></details><details class="s"><summary><span class="n">09</span><span class="t"><b>К целостности. Горизонталь</b><small>Правая и левая сторона</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Внутренняя женщина и внутренний мужчина, инь и ян приходят в гармонию.</p></div></details><details class="s"><summary><span class="n">10</span><span class="t"><b>Космическая интеграция</b><small>Тело как единое целое</small></span><span class="pl" aria-hidden="true"></span></summary><div class="body"><p>Почувствовать себя единым целым и восстановить глубокий контакт с собой.</p></div></details></div>
+    <div class="c-head">
+      <h2>Курс из 10 сессий. Путь к себе шаг за шагом.</h2>
+      <div>
+        <p>Структура ребалансинга состоит из 10 сессий. Каждая сессия посвящена определенным зонам тела и совей теме.</p>
+        <p>Мы идем последовательно – от дыхания к опоре, от опоры к контакту, от контакта к целостности.</p>
+      </div>
+    </div>
+    <div class="c-grid"><button class="c-card" type="button" data-i="0"><span class="c-n">Сессия 1</span><span class="c-t">«Открыться жизни»</span><span class="c-z">Грудная клетка и дыхание.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="1"><span class="c-n">Сессия 2</span><span class="c-t">«Связь с землей»</span><span class="c-z">Ноги и стопы.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="2"><span class="c-n">Сессия 3</span><span class="c-t">«Отношения»</span><span class="c-z">Плечи и тазовый пояс.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="3"><span class="c-n">Сессия 4</span><span class="c-t">«Контроль и сдача»</span><span class="c-z">Внутренняя область ног и таз.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="4"><span class="c-n">Сессия 5</span><span class="c-t">«Возвращение в центр»</span><span class="c-z">Живот и мышцы поясницы.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="5"><span class="c-n">Сессия 6</span><span class="c-t">«Право быть собой»</span><span class="c-z">Спина.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="6"><span class="c-n">Сессия 7</span><span class="c-t">«Центр осознания»</span><span class="c-z">Голова, лицо, шея.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="7"><span class="c-n">Сессия 8</span><span class="c-t">«К целостности. Вертикаль»</span><span class="c-z">Соединение верха и низа тела.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="8"><span class="c-n">Сессия 9</span><span class="c-t">«К целостности. Горизонталь»</span><span class="c-z">Соединение правой и левой стороны.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="9"><span class="c-n">Сессия 10</span><span class="c-t">«Космическая интеграция»</span><span class="c-z">Тело как единое целое.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
   </div>
 </section>
+
+<div class="ov" id="sess" hidden role="dialog" aria-modal="true" aria-labelledby="sess-t">
+  <div class="md">
+    <button class="md-x" type="button" id="sess-close" aria-label="Закрыть"><svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+    <p class="c-n" id="sess-n"></p>
+    <h3 id="sess-t"></h3>
+    <p class="c-zone" id="sess-z"></p>
+    <div id="sess-p"></div>
+    <div class="sess-nav"><button type="button" id="sess-prev">← Предыдущая</button><button type="button" id="sess-next">Следующая →</button></div>
+  </div>
+</div>
 
 <section id="howto">
   <div class="wrap">
@@ -372,6 +405,24 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) shut(); });
     var bt = Array.prototype.slice.call(document.querySelectorAll('.b-tab'));
     bt.forEach(function (t) { t.addEventListener('click', function () { bt.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', on); document.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); }); });
+    var SD = [{"n": "1", "t": "«Открыться жизни»", "z": "Грудная клетка и дыхание.", "p": ["Дыхание – это наша связь с жизнью. Когда оно свободно, мы чувствуем глубже и живем полнее. Но когда мы сдерживаем дыхание, тело постепенно зажимается, а энергии становится меньше.", "Освобождая грудную клетку, мы мягко возвращаем себе возможность дышать глубже и свободнее. Это первый шаг к тому, чтобы вернуть телу легкость, а себе – контакт с жизнью."]}, {"n": "2", "t": "«Связь с землей»", "z": "Ноги и стопы.", "p": ["Ноги – это наша опора и связь с реальностью. Они отражают, насколько мы чувствуем себя устойчиво, уверенно, способны двигаться в жизни самостоятельно.", "Работа со стопами и ногами мягко возвращает чувство заземленности, опоры и права занимать свое место."]}, {"n": "3", "t": "«Отношения»", "z": "Плечи и тазовый пояс.", "p": ["Эта сессия – про взаимодействие с миром и людьми. Плечи и таз отвечают за то, как мы двигаемся, соединяемся, принимаем и отдаем.", "Освобождая напряжение в этих зонах, мы мягко возвращаем себе способность быть в контакте – без лишних усилий, тяжести и цепляния. Уважать свои и чужие границы, любить и быть любимыми, прикасаться и позволять себе быть затронутыми."]}, {"n": "4", "t": "«Контроль и сдача»", "z": "Внутренняя область ног и таз.", "p": ["В этой сессии работаем с глубокими мышцами бедер и тазом. Таз – это основание, на котором держится все тело, связующее звено между верхом и низом.", "Главная тема этой зоны – сексуальность, а вместе с ней – конфликт между контролем и сдачей. Запрет на выражение этой части себя ослабляет жизненную силу.", "Наша задача – не убрать контроль и не уйти в полную сдачу, а найти между ними живой, естественный баланс."]}, {"n": "5", "t": "«Возвращение в центр»", "z": "Живот и мышцы поясницы.", "p": ["Живот – это эмоциональный центр. Здесь рождаются чувства, здесь живет интуиция. Подвздошно-поясничная мышца находится в самой сердцевине нашего тела и играет важную роль в ребалансинге.", "Расслабляя поверхностные и глубокие мышцы живота и поясницы, снимается напряжение в центре нашего существа – освобождаются самые глубокие чувства."]}, {"n": "6", "t": "«Право быть собой»", "z": "Спина.", "p": ["Напряжение в спине часто связано с тем, что мы сдерживаем себя. Тормозим свое развитие, останавливаем энергию, особенно когда дело касается сильных эмоций.", "Освобождая мышцы спины, возвращается гибкость позвоночника и плавность в диафрагме. Энергия начинает свободно течь через все тело. Появляется способность жить спонтанно, уважая и проживая свои чувства."]}, {"n": "7", "t": "«Центр осознания»", "z": "Голова, лицо, шея.", "p": ["«Нечего терять, кроме своей головы» – основная тема этой сессии.", "Шея – главный мост между мыслями и чувствами, импульсами и реакциями. Напрягая шею и челюсть, мы можем контролировать все, что появляется на лице. Так мы создаем «маски» и прячем свое настоящее лицо.", "Мягкое прикосновение к этим зонам помогает пережить глубокое, естественное расслабление. И вспомнить, то ощущение чуда и тайны жизни, которое у каждого из нас было в детстве."]}, {"n": "8", "t": "«К целостности. Вертикаль»", "z": "Соединение верха и низа тела.", "p": ["Горизонтальные линии разделения могут проходить через таз, талию, диафрагму или шею. Соединяя эти части, в теле появляется равновесие: корни и небо, чувства и разум, сознательное и бессознательное."]}, {"n": "9", "t": "«К целостности. Горизонталь»", "z": "Соединение правой и левой стороны.", "p": ["Правая и левая стороны тела отражают разные аспекты личности – внутреннюю женщину и внутреннего мужчину, Инь и Ян. Соединяя их, происходит гармонизация этих энергий, которые живут в каждом из нас."]}, {"n": "10", "t": "«Космическая интеграция»", "z": "Тело как единое целое.", "p": ["Эта сессия – о переживании целостности, невинности, завершенности, силы и чистоты. Это чувство знакомо каждому, но для большинства из нас оно осталось в далеком прошлом или проходит лишь редкими вспышками.", "В контексте курса из 10 сессий мы стремимся к одному: почувствовать свое тело как единое органическое целое, осознать себя частью чего-то большего и восстановить глубокий контакт с собой и со всем Существованием."]}];
+    var so = document.getElementById('sess'), sc = document.getElementById('sess-close'), si = 0, sl = null;
+    function sset(i) { si = i; var d = SD[i];
+      document.getElementById('sess-n').textContent = 'Сессия ' + d.n;
+      document.getElementById('sess-t').textContent = d.t;
+      document.getElementById('sess-z').textContent = d.z;
+      var box = document.getElementById('sess-p'); box.textContent = '';
+      d.p.forEach(function (t) { var e = document.createElement('p'); e.textContent = t; box.appendChild(e); });
+      document.getElementById('sess-prev').disabled = i === 0;
+      document.getElementById('sess-next').disabled = i === SD.length - 1;
+      so.querySelector('.md').scrollTop = 0; }
+    function sclose() { so.hidden = true; document.body.classList.remove('lock'); if (sl) sl.focus(); }
+    document.querySelectorAll('.c-card').forEach(function (b) { b.addEventListener('click', function () { sl = b; sset(+b.dataset.i); so.hidden = false; document.body.classList.add('lock'); sc.focus(); }); });
+    sc.addEventListener('click', sclose);
+    so.addEventListener('click', function (e) { if (e.target === so) sclose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !so.hidden) sclose(); });
+    document.getElementById('sess-prev').addEventListener('click', function () { if (si > 0) sset(si - 1); });
+    document.getElementById('sess-next').addEventListener('click', function () { if (si < SD.length - 1) sset(si + 1); });
     var ds = Array.prototype.slice.call(document.querySelectorAll('details.s'));
     ds.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; }); }); });
   })();
