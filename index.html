@@ -124,17 +124,21 @@
   .c-head p.w-lead { max-width: none; margin-top: 0; }
   .c-head p.w-lead + p.w-lead { margin-top: 6px; }
   .c-head p + p { margin-top: 12px; }
-  .c-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 40px; position: relative; padding-left: 42px; }
-  .c-grid::before { content: ""; position: absolute; left: 14px; top: 12px; bottom: 12px; width: 2px; background: var(--taupe); border-radius: 2px; }
-  .c-card::before { content: ""; position: absolute; left: -42px; top: 50%; width: 34px; height: 2px; margin-top: -1px; background: var(--taupe); }
-  .c-card::after { content: ""; position: absolute; left: -35px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--paper); border: 2px solid var(--taupe-dark); box-shadow: 0 0 0 4px var(--paper); transition: background .2s; pointer-events: none; }
-  .c-card:hover::after { background: var(--taupe-dark); }
-  .c-card { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; text-align: left; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; font: inherit; color: #534d43; min-width: 0; transition: border-color .2s, transform .2s; }
-  .c-card:hover { border-color: var(--taupe); transform: translateY(-2px); }
-  .c-n { font: 600 12px/1.4 var(--sans) !important; color: var(--taupe-dark) !important; letter-spacing: .16em; text-transform: uppercase; }
-  .c-t { font: 600 19px/1.4 var(--sans); color: #443d33; }
-  .c-z { font: 500 15px/1.6 var(--sans); color: #6e675b; }
-  .c-more { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 12px; font: 600 14px/1 var(--sans); color: var(--taupe-dark); }
+  .strand-wrap { margin-top: 48px; overflow-x: auto; scrollbar-width: none; }
+  .strand-wrap::-webkit-scrollbar { display: none; }
+  .strand { position: relative; display: grid; grid-template-columns: repeat(10, minmax(96px, 1fr)); min-width: 880px; padding: 96px 0 130px; }
+  .strand::before { content: ""; position: absolute; left: 5%; right: 5%; top: 137px; height: 2px; background: var(--taupe); }
+  .bead { position: relative; display: flex; justify-content: center; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+  .bead-n { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-top: 20px; border-radius: 50%; background: var(--paper); border: 2px solid var(--taupe-dark); box-shadow: 0 0 0 5px var(--paper); font: 600 15px/1 var(--sans); color: var(--taupe-dark); transition: background .25s, color .25s; }
+  .bead-tx { position: absolute; left: 50%; transform: translateX(-50%); width: 118px; display: flex; flex-direction: column; gap: 4px; text-align: center; pointer-events: none; }
+  .bead:nth-child(odd) .bead-tx { bottom: 127px; }
+  .bead:nth-child(even) .bead-tx { top: 84px; }
+  .bead-t { font: 600 14px/1.35 var(--sans); color: #443d33; transition: color .25s; }
+  .bead-z { font: 500 12px/1.45 var(--sans); color: #8a8172; }
+  .bead:hover .bead-n, .bead:focus-visible .bead-n { background: var(--taupe-dark); color: var(--paper); }
+  .bead:hover .bead-t { color: var(--taupe-dark); }
+  .bead:focus-visible { outline: none; }
+  .bead:focus-visible .bead-n { box-shadow: 0 0 0 5px var(--paper), 0 0 0 8px var(--taupe); }
   .md .c-zone { font-weight: 500; margin-top: 2px; }
   .md h3 { font-size: 34px; }
   .sess-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -175,7 +179,6 @@
   @media (max-width: 959px) { .sprig { opacity: .55; } }
 
   /* Extra softness */
-  .c-card { border-radius: 22px !important; box-shadow: 0 10px 28px -22px rgba(165,151,132,.45); }
   .md { border-radius: 24px !important; }
   .btn, .b-tab { transition: background .3s ease, color .3s ease, transform .3s ease; }
   .btn:hover { transform: translateY(-1px); }
@@ -207,7 +210,6 @@
   .orn { display: block; color: #dad5c6; margin-bottom: 10px; line-height: 0; }
   [data-tone="dk"] .orn { color: #e8e4d6; }
   .contact .orn, .a2 .orn { margin-bottom: 6px; }
-  .c-card { position: relative; }
   .c-leaf { position: absolute; top: 14px; right: 14px; width: 18px; height: 18px; color: #dad5c6; opacity: .8; }
   .hero { position: relative; }
   .sp-hero { left: -20px; right: auto; bottom: -10px; z-index: 1; opacity: .55; transform: scaleX(-1); }
@@ -296,15 +298,6 @@
     .split { grid-template-columns: 1fr 1fr; gap: 88px; }
     .pr-row { grid-template-columns: minmax(0, 1fr) 160px 160px; grid-template-areas: "n d s"; }
     .pr-sum { text-align: right; }
-    .c-grid { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: 22px 0; padding-left: 0; }
-    .c-grid::before { left: 50%; margin-left: -1px; top: 14px; bottom: 14px; }
-    .c-card:nth-child(odd) { grid-column: 1; }
-    .c-card:nth-child(even) { grid-column: 3; }
-    .c-card:nth-child(odd)::before { left: auto; right: -36px; width: 36px; }
-    .c-card:nth-child(odd)::after { left: auto; right: -44px; }
-    .c-card:nth-child(even)::before { left: -36px; width: 36px; }
-    .c-card:nth-child(even)::after { left: -44px; }
-    .c-card { padding: 18px 18px 16px; }
     #course { padding-block: 72px; }
     .about2 { padding-block: 80px; }
     .a2 { grid-template-columns: 420px minmax(0, 1fr); gap: 80px; }
@@ -433,7 +426,7 @@
         <p class="w-lead">Мы идем последовательно – от дыхания к опоре, от опоры к контакту, от контакта к целостности.</p>
       </div>
     </div>
-    <div class="c-grid"><button class="c-card" type="button" data-i="0"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 1</span><span class="c-t">«Открыться жизни»</span><span class="c-z">Грудная клетка и дыхание.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="1"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 2</span><span class="c-t">«Связь с землей»</span><span class="c-z">Ноги и стопы.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="2"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 3</span><span class="c-t">«Отношения»</span><span class="c-z">Плечи и тазовый пояс.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="3"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 4</span><span class="c-t">«Контроль и сдача»</span><span class="c-z">Внутренняя область ног и таз.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="4"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 5</span><span class="c-t">«Возвращение в центр»</span><span class="c-z">Живот и мышцы поясницы.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="5"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 6</span><span class="c-t">«Право быть собой»</span><span class="c-z">Спина.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="6"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 7</span><span class="c-t">«Центр осознания»</span><span class="c-z">Голова, лицо, шея.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="7"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 8</span><span class="c-t">«К целостности. Вертикаль»</span><span class="c-z">Соединение верха и низа тела.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="8"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 9</span><span class="c-t">«К целостности. Горизонталь»</span><span class="c-z">Соединение правой и левой стороны.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button><button class="c-card" type="button" data-i="9"><svg class="c-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 19 15 9" stroke="currentColor" stroke-width="1.1"/></svg><span class="c-n">Сессия 10</span><span class="c-t">«Космическая интеграция»</span><span class="c-z">Тело как единое целое.</span><span class="c-more">Подробнее <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></button></div>
+    <div class="strand-wrap"><div class="strand" role="list" aria-label="Курс из 10 сессий"><button class="bead" type="button" data-i="0" role="listitem"><span class="bead-n">1</span><span class="bead-tx"><span class="bead-t">«Открыться жизни»</span><span class="bead-z">Грудная клетка и дыхание</span></span></button><button class="bead" type="button" data-i="1" role="listitem"><span class="bead-n">2</span><span class="bead-tx"><span class="bead-t">«Связь с землей»</span><span class="bead-z">Ноги и стопы</span></span></button><button class="bead" type="button" data-i="2" role="listitem"><span class="bead-n">3</span><span class="bead-tx"><span class="bead-t">«Отношения»</span><span class="bead-z">Плечи и тазовый пояс</span></span></button><button class="bead" type="button" data-i="3" role="listitem"><span class="bead-n">4</span><span class="bead-tx"><span class="bead-t">«Контроль и сдача»</span><span class="bead-z">Внутренняя область ног и таз</span></span></button><button class="bead" type="button" data-i="4" role="listitem"><span class="bead-n">5</span><span class="bead-tx"><span class="bead-t">«Возвращение в центр»</span><span class="bead-z">Живот и мышцы поясницы</span></span></button><button class="bead" type="button" data-i="5" role="listitem"><span class="bead-n">6</span><span class="bead-tx"><span class="bead-t">«Право быть собой»</span><span class="bead-z">Спина</span></span></button><button class="bead" type="button" data-i="6" role="listitem"><span class="bead-n">7</span><span class="bead-tx"><span class="bead-t">«Центр осознания»</span><span class="bead-z">Голова, лицо, шея</span></span></button><button class="bead" type="button" data-i="7" role="listitem"><span class="bead-n">8</span><span class="bead-tx"><span class="bead-t">«К целостности. Вертикаль»</span><span class="bead-z">Соединение верха и низа тела</span></span></button><button class="bead" type="button" data-i="8" role="listitem"><span class="bead-n">9</span><span class="bead-tx"><span class="bead-t">«К целостности. Горизонталь»</span><span class="bead-z">Соединение правой и левой стороны</span></span></button><button class="bead" type="button" data-i="9" role="listitem"><span class="bead-n">10</span><span class="bead-tx"><span class="bead-t">«Космическая интеграция»</span><span class="bead-z">Тело как единое целое</span></span></button></div></div>
   </div>
 </section>
 
@@ -550,7 +543,7 @@
       document.getElementById('sess-next').disabled = i === SD.length - 1;
       so.querySelector('.md').scrollTop = 0; }
     function sclose() { so.hidden = true; document.body.classList.remove('lock'); if (sl) sl.focus(); }
-    document.querySelectorAll('.c-card').forEach(function (b) { b.addEventListener('click', function () { sl = b; sset(+b.dataset.i); so.hidden = false; document.body.classList.add('lock'); sc.focus(); }); });
+    document.querySelectorAll('.bead').forEach(function (b) { b.addEventListener('click', function () { sl = b; sset(+b.dataset.i); so.hidden = false; document.body.classList.add('lock'); sc.focus(); }); });
     sc.addEventListener('click', sclose);
     so.addEventListener('click', function (e) { if (e.target === so) sclose(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !so.hidden) sclose(); });
