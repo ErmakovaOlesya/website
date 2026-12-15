@@ -126,13 +126,13 @@
   .c-head p + p { margin-top: 12px; }
   .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; position: relative; }
   .ribbon { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .ribbon path { fill: none; stroke: var(--taupe); stroke-width: 2; stroke-linecap: round; }
-  .c-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; font: inherit; color: #534d43; min-width: 0; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .ribbon .band { fill: rgba(191,182,163,.55); stroke: none; }
+  .ribbon .line { fill: none; stroke: rgba(148,134,117,.4); stroke-width: 1.5; }
+  .c-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; font: inherit; color: #534d43; min-width: 0; transition: border-color .2s, transform .2s, box-shadow .2s; }
   .c-card:hover { border-color: var(--taupe); transform: translateY(-3px); box-shadow: 0 14px 30px -22px rgba(148,134,117,.55); }
   .c-card:focus-visible { outline: 2px solid var(--taupe-dark); outline-offset: 3px; }
   .c-n { font: 600 12px/1.4 var(--sans) !important; color: var(--taupe-dark) !important; letter-spacing: .16em; text-transform: uppercase; }
   .c-t { font: 600 17px/1.4 var(--sans); color: #443d33; }
-  .c-z { font: 500 13px/1.5 var(--sans); color: #8a8172; }
   @media (min-width: 960px) { .c-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
   .md .c-zone { font-weight: 500; margin-top: 2px; }
   .md h3 { font-size: 34px; }
@@ -421,7 +421,7 @@
         <p class="w-lead">Мы идем последовательно – от дыхания к опоре, от опоры к контакту, от контакта к целостности.</p>
       </div>
     </div>
-    <div class="c-grid"><svg class="ribbon" aria-hidden="true"><path d=""/></svg><button class="c-card" type="button" data-i="0"><span class="c-n">Сессия 1</span><span class="c-t">«Открыться жизни»</span><span class="c-z">Грудная клетка и дыхание</span></button><button class="c-card" type="button" data-i="1"><span class="c-n">Сессия 2</span><span class="c-t">«Связь с землей»</span><span class="c-z">Ноги и стопы</span></button><button class="c-card" type="button" data-i="2"><span class="c-n">Сессия 3</span><span class="c-t">«Отношения»</span><span class="c-z">Плечи и тазовый пояс</span></button><button class="c-card" type="button" data-i="3"><span class="c-n">Сессия 4</span><span class="c-t">«Контроль и сдача»</span><span class="c-z">Внутренняя область ног и таз</span></button><button class="c-card" type="button" data-i="4"><span class="c-n">Сессия 5</span><span class="c-t">«Возвращение в центр»</span><span class="c-z">Живот и мышцы поясницы</span></button><button class="c-card" type="button" data-i="5"><span class="c-n">Сессия 6</span><span class="c-t">«Право быть собой»</span><span class="c-z">Спина</span></button><button class="c-card" type="button" data-i="6"><span class="c-n">Сессия 7</span><span class="c-t">«Центр осознания»</span><span class="c-z">Голова, лицо, шея</span></button><button class="c-card" type="button" data-i="7"><span class="c-n">Сессия 8</span><span class="c-t">«К целостности. Вертикаль»</span><span class="c-z">Соединение верха и низа тела</span></button><button class="c-card" type="button" data-i="8"><span class="c-n">Сессия 9</span><span class="c-t">«К целостности. Горизонталь»</span><span class="c-z">Соединение правой и левой стороны</span></button><button class="c-card" type="button" data-i="9"><span class="c-n">Сессия 10</span><span class="c-t">«Космическая интеграция»</span><span class="c-z">Тело как единое целое</span></button></div>
+    <div class="c-grid"><svg class="ribbon" aria-hidden="true"><path class="band" d=""/><path class="line" d=""/></svg><button class="c-card" type="button" data-i="0"><span class="c-n">Сессия 1</span><span class="c-t">«Открыться жизни»</span></button><button class="c-card" type="button" data-i="1"><span class="c-n">Сессия 2</span><span class="c-t">«Связь с землей»</span></button><button class="c-card" type="button" data-i="2"><span class="c-n">Сессия 3</span><span class="c-t">«Отношения»</span></button><button class="c-card" type="button" data-i="3"><span class="c-n">Сессия 4</span><span class="c-t">«Контроль и сдача»</span></button><button class="c-card" type="button" data-i="4"><span class="c-n">Сессия 5</span><span class="c-t">«Возвращение в центр»</span></button><button class="c-card" type="button" data-i="5"><span class="c-n">Сессия 6</span><span class="c-t">«Право быть собой»</span></button><button class="c-card" type="button" data-i="6"><span class="c-n">Сессия 7</span><span class="c-t">«Центр осознания»</span></button><button class="c-card" type="button" data-i="7"><span class="c-n">Сессия 8</span><span class="c-t">«К целостности. Вертикаль»</span></button><button class="c-card" type="button" data-i="8"><span class="c-n">Сессия 9</span><span class="c-t">«К целостности. Горизонталь»</span></button><button class="c-card" type="button" data-i="9"><span class="c-n">Сессия 10</span><span class="c-t">«Космическая интеграция»</span></button></div>
   </div>
 </section>
 
@@ -542,9 +542,9 @@
     sc.addEventListener('click', sclose);
     so.addEventListener('click', function (e) { if (e.target === so) sclose(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !so.hidden) sclose(); });
-    var rbp = document.querySelector('.ribbon path'), cg = document.querySelector('.c-grid');
+    var rbB = document.querySelector('.ribbon .band'), rbL = document.querySelector('.ribbon .line'), cg = document.querySelector('.c-grid');
     function ribbonDraw() {
-      if (!rbp || !cg) return;
+      if (!rbB || !cg) return;
       var W = cg.clientWidth, H = cg.clientHeight; if (!W || !H) return;
       var ys = [], seen = {};
       Array.prototype.forEach.call(cg.querySelectorAll('.c-card'), function (c) {
@@ -552,16 +552,21 @@
         if (!seen[y]) { seen[y] = 1; ys.push(y); }
       });
       ys.sort(function (a, b) { return a - b; });
-      var d = 'M 0,' + ys[0];
-      for (var i = 0; i < ys.length; i++) {
-        var y = ys[i], yn = ys[i + 1];
-        if (yn == null) { d += (i % 2 === 0 ? ' H ' + W : ' H 0'); break; }
-        var r = Math.max(6, Math.min(22, (yn - y) / 2 - 2));
-        if (i % 2 === 0) d += ' H ' + (W - r) + ' Q ' + W + ',' + y + ' ' + W + ',' + (y + r) + ' V ' + (yn - r) + ' Q ' + W + ',' + yn + ' ' + (W - r) + ',' + yn;
-        else d += ' H ' + r + ' Q 0,' + y + ' 0,' + (y + r) + ' V ' + (yn - r) + ' Q 0,' + yn + ' ' + r + ',' + yn;
+      var cy = (ys[0] + ys[ys.length - 1]) / 2;
+      var A = Math.max(40, (ys[ys.length - 1] - ys[0]) / 2 * 1.18);
+      var f = Math.max(1, ys.length / 2);
+      var rw = 28, N = 90, k = 2 * Math.PI * f / W;
+      var top = [], bot = [], line = [];
+      for (var i = 0; i <= N; i++) {
+        var x = W * i / N;
+        var y = cy - A * Math.cos(k * x);
+        top.push(x.toFixed(1) + ',' + (y - rw / 2).toFixed(1));
+        bot.push(x.toFixed(1) + ',' + (y + rw / 2).toFixed(1));
+        line.push(x.toFixed(1) + ',' + y.toFixed(1));
       }
-      rbp.setAttribute('d', d);
-      rbp.parentNode.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      rbB.setAttribute('d', 'M ' + top.join(' L ') + ' L ' + bot.reverse().join(' L ') + ' Z');
+      rbL.setAttribute('d', 'M ' + line.join(' L '));
+      rbB.parentNode.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     }
     ribbonDraw();
     window.addEventListener('resize', ribbonDraw);
