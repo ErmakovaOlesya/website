@@ -126,8 +126,8 @@
   .c-head p + p { margin-top: 12px; }
   .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; position: relative; }
   .ribbon { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; pointer-events: none; }
-  .ribbon .band { fill: url(#rb-grad); opacity: .9; stroke: none; filter: drop-shadow(0 2px 3px rgba(148,134,117,.28)); }
-  .ribbon .line { fill: none; stroke: rgba(120,110,92,.3); stroke-width: 1; }
+  .ribbon .stem { fill: none; stroke: #b0a58c; stroke-width: 2.5; stroke-linecap: round; }
+  .ribbon .leaf { fill: none; stroke: #b0a58c; stroke-width: 1.2; stroke-linecap: round; opacity: .9; }
   .c-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 14px; font: inherit; color: #534d43; min-width: 0; min-height: 106px; transition: border-color .2s, transform .2s, box-shadow .2s; }
   .c-card:hover { border-color: var(--taupe); transform: translateY(-3px); box-shadow: 0 14px 30px -22px rgba(148,134,117,.55); }
   .c-card:focus-visible { outline: 2px solid var(--taupe-dark); outline-offset: 3px; }
@@ -421,7 +421,7 @@
         <p class="w-lead">Мы идем последовательно – от дыхания к опоре, от опоры к контакту, от контакта к целостности.</p>
       </div>
     </div>
-    <div class="c-grid"><svg class="ribbon" aria-hidden="true"><defs><linearGradient id="rb-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eee8db"/><stop offset=".42" stop-color="#d9d1be"/><stop offset=".58" stop-color="#c6bda6"/><stop offset="1" stop-color="#a2987f"/></linearGradient></defs><path class="band" d=""/><path class="line" d=""/></svg><button class="c-card" type="button" data-i="0"><span class="c-n">Сессия 1</span><span class="c-t">«Открыться жизни»</span></button><button class="c-card" type="button" data-i="1"><span class="c-n">Сессия 2</span><span class="c-t">«Связь с землей»</span></button><button class="c-card" type="button" data-i="2"><span class="c-n">Сессия 3</span><span class="c-t">«Отношения»</span></button><button class="c-card" type="button" data-i="3"><span class="c-n">Сессия 4</span><span class="c-t">«Контроль и сдача»</span></button><button class="c-card" type="button" data-i="4"><span class="c-n">Сессия 5</span><span class="c-t">«Возвращение в центр»</span></button><button class="c-card" type="button" data-i="5"><span class="c-n">Сессия 6</span><span class="c-t">«Право быть собой»</span></button><button class="c-card" type="button" data-i="6"><span class="c-n">Сессия 7</span><span class="c-t">«Центр осознания»</span></button><button class="c-card" type="button" data-i="7"><span class="c-n">Сессия 8</span><span class="c-t">«К целостности. Вертикаль»</span></button><button class="c-card" type="button" data-i="8"><span class="c-n">Сессия 9</span><span class="c-t">«К целостности. Горизонталь»</span></button><button class="c-card" type="button" data-i="9"><span class="c-n">Сессия 10</span><span class="c-t">«Космическая интеграция»</span></button></div>
+    <div class="c-grid"><svg class="ribbon" aria-hidden="true"><path class="stem" d=""/><g class="twigs"></g></svg><button class="c-card" type="button" data-i="0"><span class="c-n">Сессия 1</span><span class="c-t">«Открыться жизни»</span></button><button class="c-card" type="button" data-i="1"><span class="c-n">Сессия 2</span><span class="c-t">«Связь с землей»</span></button><button class="c-card" type="button" data-i="2"><span class="c-n">Сессия 3</span><span class="c-t">«Отношения»</span></button><button class="c-card" type="button" data-i="3"><span class="c-n">Сессия 4</span><span class="c-t">«Контроль и сдача»</span></button><button class="c-card" type="button" data-i="4"><span class="c-n">Сессия 5</span><span class="c-t">«Возвращение в центр»</span></button><button class="c-card" type="button" data-i="5"><span class="c-n">Сессия 6</span><span class="c-t">«Право быть собой»</span></button><button class="c-card" type="button" data-i="6"><span class="c-n">Сессия 7</span><span class="c-t">«Центр осознания»</span></button><button class="c-card" type="button" data-i="7"><span class="c-n">Сессия 8</span><span class="c-t">«К целостности. Вертикаль»</span></button><button class="c-card" type="button" data-i="8"><span class="c-n">Сессия 9</span><span class="c-t">«К целостности. Горизонталь»</span></button><button class="c-card" type="button" data-i="9"><span class="c-n">Сессия 10</span><span class="c-t">«Космическая интеграция»</span></button></div>
   </div>
 </section>
 
@@ -542,46 +542,65 @@
     sc.addEventListener('click', sclose);
     so.addEventListener('click', function (e) { if (e.target === so) sclose(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !so.hidden) sclose(); });
-    var rbB = document.querySelector('.ribbon .band'), rbL = document.querySelector('.ribbon .line'), cg = document.querySelector('.c-grid');
+    var rbS = document.querySelector('.ribbon .stem'), rbT = document.querySelector('.ribbon .twigs'), cg = document.querySelector('.c-grid');
     function ribbonDraw() {
-      if (!rbB || !cg) return;
+      if (!rbS || !cg) return;
       var W = cg.clientWidth, H = cg.clientHeight; if (!W || !H) return;
       var ys = [], seen = {};
-      Array.prototype.forEach.call(cg.querySelectorAll('.c-card'), function (c) {
+      var cards = cg.querySelectorAll('.c-card');
+      var rects = [];
+      Array.prototype.forEach.call(cards, function (c) {
         var y = Math.round(c.offsetTop + c.offsetHeight / 2);
         if (!seen[y]) { seen[y] = 1; ys.push(y); }
+        rects.push({ l: c.offsetLeft, t: c.offsetTop, r: c.offsetLeft + c.offsetWidth, b: c.offsetTop + c.offsetHeight });
       });
       ys.sort(function (a, b) { return a - b; });
       var narrow = W < 700;
-      var Rmax = narrow ? 20 : 78, amp = narrow ? 12 : 22, rw = 30;
-      var N = 36, M = 22;
-      var top = [], bot = [], line = [];
-      function push(px, py) {
-        top.push(px.toFixed(1) + ',' + (py - rw / 2).toFixed(1));
-        bot.push(px.toFixed(1) + ',' + (py + rw / 2).toFixed(1));
-        line.push(px.toFixed(1) + ',' + py.toFixed(1));
-      }
-      function wave(px) { return amp * Math.sin(2 * Math.PI * px / W); }
+      var Rmax = narrow ? 18 : 72, amp = narrow ? 10 : 18;
+      var N = 40, M = 24;
+      var px = [], py = [];
+      function wave(x) { return amp * (Math.sin(2 * Math.PI * x / W) + .35 * Math.sin(4 * Math.PI * x / W)); }
       var dir = 1;
       for (var i = 0; i < ys.length; i++) {
         var y = ys[i], x0 = dir > 0 ? 0 : W, x1 = dir > 0 ? W : 0;
         for (var j = 0; j <= N; j++) {
-          var px = x0 + (x1 - x0) * j / N;
-          push(px, y - wave(px));
+          var q = x0 + (x1 - x0) * j / N;
+          px.push(q); py.push(y - wave(q));
         }
         var yn = ys[i + 1];
         if (yn != null) {
           var R = Math.min((yn - y) / 2, Rmax), cy = (y + yn) / 2, sd = x1 === W ? 1 : -1;
           for (var j2 = 1; j2 <= M; j2++) {
             var a = -Math.PI / 2 + Math.PI * j2 / M;
-            push(x1 + sd * R * Math.cos(a), cy + R * Math.sin(a));
+            px.push(x1 + sd * R * Math.cos(a)); py.push(cy + R * Math.sin(a));
           }
           dir = -dir;
         }
       }
-      rbB.setAttribute('d', 'M ' + top.join(' L ') + ' L ' + bot.reverse().join(' L ') + ' Z');
-      rbL.setAttribute('d', 'M ' + line.join(' L '));
-      rbB.parentNode.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var d = 'M ' + px[0].toFixed(1) + ',' + py[0].toFixed(1);
+      for (var k = 1; k < px.length; k++) d += ' L ' + px[k].toFixed(1) + ',' + py[k].toFixed(1);
+      rbS.setAttribute('d', d);
+      rbS.parentNode.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      rbT.innerHTML = '';
+      var prevX = -1e9, prevY = -1e9, flip = 1;
+      for (var k2 = 4; k2 < px.length - 4; k2 += 2) {
+        var lx = px[k2], ly = py[k2];
+        if ((lx - prevX) * (lx - prevX) + (ly - prevY) * (ly - prevY) < 85 * 85) continue;
+        var inside = false;
+        for (var m = 0; m < rects.length; m++) {
+          var r = rects[m];
+          if (lx > r.l - 10 && lx < r.r + 10 && ly > r.t - 10 && ly < r.b + 10) { inside = true; break; }
+        }
+        if (inside) continue;
+        prevX = lx; prevY = ly;
+        var ang = Math.atan2(py[k2 + 3] - py[k2 - 3], px[k2 + 3] - px[k2 - 3]) * 180 / Math.PI;
+        var el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        el.setAttribute('d', 'M5 19C5 10 11 5 20 4c0 9-5 15-15 15Z M5 19 15 9');
+        el.setAttribute('transform', 'translate(' + lx.toFixed(1) + ',' + ly.toFixed(1) + ') rotate(' + (ang + 52 * flip).toFixed(0) + ') scale(0.88) translate(-12,-11)');
+        el.setAttribute('class', 'leaf');
+        rbT.appendChild(el);
+        flip = -flip;
+      }
     }
     ribbonDraw();
     window.addEventListener('resize', ribbonDraw);
