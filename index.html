@@ -219,11 +219,8 @@
 
   /* Coffee theme across all sections */
   [data-tone="dk"] { background: #8b7f6d !important; color: #fdfaf4; }
-  [data-tone="dk"]#benefits { background: #a2947f !important; }
-  [data-tone="dk"]#contact { background: #948675 !important; }
-  [data-tone="dk"]#therapy { background: #948675 !important; }
+  [data-tone="dk"]#therapy { background: #8b7f6d !important; }
   [data-tone="lt"] { background: #f1ece2 !important; }
-  [data-tone="lt"]#course { background: #f5f1e9 !important; }
   [data-tone="dk"] h2, [data-tone="dk"] p, [data-tone="dk"] li, [data-tone="dk"] summary, [data-tone="dk"] a:not(.btn), [data-tone="dk"] span:not(.n) { color: #fdfaf4 !important; }
   [data-tone="dk"] .w-num li::before, [data-tone="dk"] .w-dots li::before { color: #e5ddd1 !important; background-color: transparent; }
   [data-tone="dk"] .w-dots li::before { background: #e5ddd1 !important; }
@@ -238,6 +235,16 @@
   [data-tone="dk"] .b-tab[aria-selected="true"] { background: #fdfaf4 !important; color: #8b7f6d !important; }
   [data-tone="dk"] .sprig { opacity: .45; }
   [data-tone="lt"] .pr-list, [data-tone="lt"] .pr-row { border-color: #e7e1d7 !important; }
+  [data-tone="lt"] .b-tabs { background: #e9e3d6 !important; border: 1px solid var(--line); }
+  [data-tone="lt"] .b-tab { color: #979083 !important; }
+  [data-tone="lt"] .b-tab[aria-selected="true"] { background: var(--taupe-dark) !important; color: #ffffff !important; }
+  [data-tone="lt"] .b-card { background: #ffffff; border: 1px solid var(--line); }
+  [data-tone="lt"] .b-card-t { color: #6e6353; text-shadow: none; }
+  [data-tone="lt"] .b-card-p { color: #6b6455 !important; }
+  [data-tone="lt"] .b-eyebrow { color: #948675 !important; }
+  [data-tone="dk"] .pr-name, [data-tone="dk"] .pr-dur { color: #efe7d6 !important; }
+  [data-tone="dk"] .pr-sum { color: #fbe7b2 !important; }
+  [data-tone="dk"] .pr-list, [data-tone="dk"] .pr-row { border-color: rgba(253,250,244,.25) !important; }
   footer { background: #7e7467 !important; color: #fdfaf4 !important; border-top: 0 !important; }
 
   /* More decoration */
@@ -441,9 +448,9 @@
   </div>
 </div>
 
-<section data-tone="dk" id="benefits" class="what">
-  <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s4"/></svg>
-  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#cbc7ba;opacity:.9"><use href="sprigs.svg#s5"/></svg>
+<section data-tone="lt" class="alt what" id="benefits">
+  <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#c5bda9;opacity:.9"><use href="sprigs.svg#s4"/></svg>
+  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#b3ab97;opacity:.9"><use href="sprigs.svg#s5"/></svg>
   <div class="wrap w-wrap">
     <div class="w-head">
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Что дает ребалансинг?</h2>
@@ -456,9 +463,9 @@
   </div>
 </section>
 
-<section data-tone="lt" class="alt what" id="course">
-  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#dedacd"><use href="sprigs.svg#s6"/></svg>
-  <svg class="sprig sp-r sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#cbc7ba;opacity:.9"><use href="sprigs.svg#s7"/></svg>
+<section data-tone="dk" id="course" class="what">
+  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s6"/></svg>
+  <svg class="sprig sp-r sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#d8d3c5;opacity:.9"><use href="sprigs.svg#s7"/></svg>
   <div class="wrap">
     <div class="c-head">
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Курс из 10 сессий</h2>
@@ -482,9 +489,9 @@
   </div>
 </div>
 
-<section data-tone="dk" id="howto" class="what">
-  <svg class="sprig sp-l" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s8"/></svg>
-  <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#d8d3c5;opacity:.9"><use href="sprigs.svg#s9"/></svg>
+<section data-tone="lt" class="alt what" id="howto">
+  <svg class="sprig sp-l" viewBox="0 0 320 420" aria-hidden="true" style="color:#c5bda9"><use href="sprigs.svg#s8"/></svg>
+  <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#b3ab97;opacity:.9"><use href="sprigs.svg#s9"/></svg>
   <div class="wrap">
     <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Важно знать</h2>
     <div class="w-acc hw-acc">
@@ -530,8 +537,8 @@
 </section>
 
 
-<section data-tone="lt" class="alt what" id="prices">
-  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#dedacd"><use href="sprigs.svg#s10"/></svg>
+<section data-tone="dk" id="prices" class="what">
+  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s10"/></svg>
   <svg class="sprig sp-r sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#d8d3c5;opacity:.9"><use href="sprigs.svg#s11"/></svg>
   <div class="wrap">
     <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Цены</h2>
@@ -543,9 +550,9 @@
   </div>
 </section>
 
-<section data-tone="dk" class="contact" id="contact">
-  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s12"/></svg>
-  <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#d8d3c5;opacity:.9"><use href="sprigs.svg#s13"/></svg>
+<section data-tone="lt" class="contact" id="contact">
+  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#c5bda9"><use href="sprigs.svg#s12"/></svg>
+  <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#b3ab97;opacity:.9"><use href="sprigs.svg#s13"/></svg>
   <div class="wrap split">
     <img src="photo.svg" alt="Марина Денискина" loading="lazy">
     <div>
