@@ -173,17 +173,19 @@
   .pr-dur { grid-area: d; font: 400 18px/1.5 var(--sans); color: #534d43; }
   .pr-sum { grid-area: s; font: 500 20px/1 var(--sans); color: #534d43; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pr-btn { margin-top: 28px; }
+  .metro { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; color: #fdfaf4 !important; white-space: nowrap; }
+  .metro svg { width: 19px; height: 19px; flex: none; }
 
   /* Contacts — readable type, layout unchanged */
   .contact .caps { font: 500 15px/1.5 var(--sans); letter-spacing: .04em; text-transform: none; color: var(--taupe-dark); }
   .contact p.muted { font: 400 18px/1.7 var(--sans); color: #534d43; }
   .contact .phone { font: 500 24px/1.3 var(--sans) !important; color: #534d43; }
-  #contact .pill { display: inline-block; background: rgba(253,250,244,.92); color: #534d43 !important; font-weight: 500; font-size: .94em; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+  #contact .metro { color: #fdfaf4 !important; }
   footer { color: #534d43 !important; font-size: 15px !important; }
 
   /* Decorative sprigs (no waves) */
-  #method, #about, #howto, #prices, #contact, #benefits, #course { position: relative; overflow: hidden; }
-  #method > .wrap, #about > .wrap, #howto > .wrap, #prices > .wrap, #contact > .wrap, #benefits > .wrap, #course > .wrap { position: relative; z-index: 1; }
+  #method, #about, #howto, #prices, #contact, #benefits, #course, #therapy { position: relative; overflow: hidden; }
+  #method > .wrap, #about > .wrap, #howto > .wrap, #prices > .wrap, #contact > .wrap, #benefits > .wrap, #course > .wrap, #therapy > .wrap { position: relative; z-index: 1; }
   .sprig { position: absolute; bottom: -12px; width: 200px; pointer-events: none; z-index: 0; opacity: .85; }
   .sp-r { right: -20px; }
   .sp-l { left: -30px; transform: scaleX(-1); }
@@ -201,6 +203,7 @@
   [data-tone="dk"] { background: #8b7f6d !important; color: #fdfaf4; }
   [data-tone="dk"]#benefits { background: #948675 !important; }
   [data-tone="dk"]#contact { background: #948675 !important; }
+  [data-tone="dk"]#therapy { background: #948675 !important; }
   [data-tone="lt"] { background: #f1ece2 !important; }
   [data-tone="lt"]#course { background: #f5f1e9 !important; }
   [data-tone="dk"] h2, [data-tone="dk"] p, [data-tone="dk"] li, [data-tone="dk"] summary, [data-tone="dk"] a:not(.btn), [data-tone="dk"] span:not(.n) { color: #fdfaf4 !important; }
@@ -446,9 +449,9 @@
   </div>
 </section>
 
-<section data-tone="lt" class="alt what" id="therapy">
-  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#dedacd"><use href="sprigs.svg#s2"/></svg>
-  <svg class="sprig sp-r sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#cbc7ba;opacity:.9"><use href="sprigs.svg#s3"/></svg>
+<section data-tone="dk" class="what" id="therapy">
+  <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s2"/></svg>
+  <svg class="sprig sp-r sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#e8e4d6;opacity:.9"><use href="sprigs.svg#s3"/></svg>
   <div class="wrap">
     <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Телесная терапия</h2>
     <div class="w-wrap">
@@ -546,7 +549,6 @@
       <div class="pr-row"><span class="pr-name">Ребалансинг</span><span class="pr-dur">100 мин</span><span class="pr-sum">10 000 ₽</span></div>
       <div class="pr-row"><span class="pr-name">Сессия телесной терапии (очно, онлайн)</span><span class="pr-dur">60 мин</span><span class="pr-sum">6 000 ₽</span></div>
     </div>
-    <a class="btn pr-btn" style="display:flex; width:fit-content; margin: 28px auto 0" href="#contact">Записаться на сессию <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
 </section>
 
@@ -558,7 +560,7 @@
     <div>
       <p class="caps">Контакты · Москва</p>
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2 style="margin-top:18px">Записаться на сессию</h2>
-      <p class="muted" style="margin-top:18px">Напишите мне — подберём удобное время. Кабинет арендую индивидуально под каждую запись.<br>Территориально кабинет находится рядом с <span class="pill">м. Новослободская</span> и <span class="pill">м. Достоевская</span> (Москва).</p>
+      <p class="muted" style="margin-top:18px">Напишите мне — подберём удобное время. Кабинет арендую индивидуально под каждую запись.<br>Территориально кабинет находится рядом с <span class="metro"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e32219"/><path d="M5.4 14.6V5.4h1.8l3 5.6 3-5.6h1.8v9.2h-1.9V8.8L10.2 14h-1l-2.9-5.2v5.8z" fill="#ffffff"/></svg>м. Новослободская</span> и <span class="metro"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e32219"/><path d="M5.4 14.6V5.4h1.8l3 5.6 3-5.6h1.8v9.2h-1.9V8.8L10.2 14h-1l-2.9-5.2v5.8z" fill="#ffffff"/></svg>м. Достоевская</span> (Москва).</p>
       <a class="phone" href="tel:+79858885357">+7 985 888-53-57</a>
       <div class="btns"><a class="btn" href="https://wa.me/79858885357" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line" href="https://t.me/+79858885357" target="_blank" rel="noopener">Telegram</a></div>
     </div>
