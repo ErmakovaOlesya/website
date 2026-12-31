@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-U+LzpzDa4e3SXONjtCUFvyV/gu6+KjrvIi+dL9cTd3Q='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-8+KPrOYy3d8oFqxsd/YHh4ptOdlsRnOZV2uUVdjKshU='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Марина Денискина, сертифицированный ребалансер OSHO и телесный терапевт. Как проходят сессии, курс из 10 встреч, цены и запись в Москве.">
@@ -428,19 +428,28 @@
 }
 </style>
 <style>
-.mobile-story {display:none}
+@keyframes story-rise {from {transform:translateY(100%)}}
 @media (max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse) {
   #about {padding-block:44px}
-  #about .sprig, #about:has(.mobile-story) #story-open,
-  #about:has(.mobile-story) .a2-text > p:nth-of-type(3) {display:none}
+  #about .sprig, #about .a2-text > p:nth-of-type(3), #story-open svg,
+  #story .story-reading p:nth-child(-n+2) {display:none}
   #about .a2-text p {font:400 16px/1.58 var(--sans);margin:16px 0 0}
   #about .a2-text .a2-strong {font:400 17px/1.55 var(--sans);margin-top:20px}
-  .mobile-story {display:block;margin-top:24px}
-  .mobile-story[open] {margin-top:0}
-  .mobile-story[open] > summary {display:none}
-  .mobile-story summary {list-style:none;cursor:pointer}
-  .mobile-story summary::-webkit-details-marker {display:none}
-  .mobile-story button {border:0;cursor:pointer;margin-top:24px}
+  #story-open {margin-top:24px}
+  #story {padding:0;align-items:end;overflow:hidden;overscroll-behavior:none}
+  #story .md {max-width:none;height:90vh;height:90dvh;border-radius:26px 26px 0 0 !important;
+    padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  #story-t {position:relative;padding-top:14px;min-height:78px;touch-action:none;user-select:none;
+    border-bottom:1px solid #e6dfd3}
+  #story-t::before {content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:40px;height:4px;border-radius:4px;background:#cfc4b5}
+  #story-close {top:24px;right:calc(14px + env(safe-area-inset-right))}
+  #story .story-reading {padding-block:20px calc(32px + env(safe-area-inset-bottom));flex:1}
+  #story .story-reading p {font:400 16px/1.6 var(--sans)}
+  #story .story-reading p:nth-child(3) {margin-top:0}
+  @media (prefers-reduced-motion:no-preference) {
+    #story .md {animation:story-rise .3s cubic-bezier(.2,.7,.25,1)}
+  }
 }
 </style>
 </head>
@@ -670,29 +679,45 @@
   (function () {
     var ov = document.getElementById('story'), op = document.getElementById('story-open'), cl = document.getElementById('story-close');
     if (ov && op && cl) {
-      var details = document.createElement('details');
-      details.className = 'mobile-story';
-      details.innerHTML = '<summary class="btn">Читать историю</summary>';
-      var summary = details.firstElementChild;
-      ov.querySelectorAll('.story-reading p').forEach(function (para, i) {
-        if (i >= 2) details.appendChild(para.cloneNode(true));
+      var panel = ov.querySelector('.md'), reading = ov.querySelector('.story-reading');
+      var mobile = matchMedia('(max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse)');
+      var startY = null, drag = 0;
+      function resetDrag() {
+        startY = null;
+        drag = 0;
+        panel.style.transform = '';
+      }
+      function shut() {
+        resetDrag();
+        ov.hidden = true;
+        document.body.classList.remove('lock');
+        op.focus({preventScroll:true});
+      }
+      op.addEventListener('click', function () {
+        ov.hidden = false;
+        reading.scrollTop = 0;
+        document.body.classList.add('lock');
+        cl.focus({preventScroll:true});
       });
-      var fold = document.createElement('button');
-      fold.type = 'button';
-      fold.className = 'btn';
-      fold.textContent = 'Свернуть историю';
-      fold.addEventListener('click', function () {
-        details.open = false;
-        summary.focus({preventScroll:true});
-        document.getElementById('about').scrollIntoView({block:'start'});
+      panel.addEventListener('touchstart', function (e) {
+        resetDrag();
+        if (!mobile.matches || e.touches.length !== 1 || cl.contains(e.target)) return;
+        if (!reading.contains(e.target) || reading.scrollTop <= 0) startY = e.touches[0].clientY;
+      }, {passive:true});
+      panel.addEventListener('touchmove', function (e) {
+        if (startY === null) return;
+        var dy = e.touches[0].clientY - startY;
+        if (dy < 0 || e.touches.length !== 1) return resetDrag();
+        if (dy < 5 && !drag) return;
+        if (e.cancelable) e.preventDefault();
+        drag = dy;
+        panel.style.transform = 'translateY(' + drag + 'px)';
+      }, {passive:false});
+      panel.addEventListener('touchend', function () {
+        if (drag > Math.min(85, panel.clientHeight * .2)) shut();
+        else resetDrag();
       });
-      details.addEventListener('toggle', function () {
-        summary.textContent = details.open ? 'Свернуть историю' : 'Читать историю';
-      });
-      details.appendChild(fold);
-      op.before(details);
-      function shut() { ov.hidden = true; document.body.classList.remove('lock'); op.focus(); }
-      op.addEventListener('click', function () { ov.hidden = false; ov.querySelector('.story-reading').scrollTop = 0; document.body.classList.add('lock'); cl.focus(); });
+      panel.addEventListener('touchcancel', resetDrag);
       cl.addEventListener('click', shut);
       ov.addEventListener('click', function (e) { if (e.target === ov) shut(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) shut(); });
