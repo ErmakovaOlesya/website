@@ -428,7 +428,11 @@
 }
 </style>
 <style>
-@keyframes story-rise {from {transform:translateY(100%)}}
+@keyframes story-dim {from {opacity:0} to {opacity:1}}
+@keyframes story-rise {
+  from {transform:translate3d(0,100%,0)}
+  to {transform:translate3d(0,0,0)}
+}
 @media (max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse) {
   #about {padding-block:44px}
   #about .sprig, #about .a2-text > p:nth-of-type(3), #story-open svg,
@@ -447,8 +451,11 @@
   #story .story-reading {padding-block:20px calc(32px + env(safe-area-inset-bottom));flex:1}
   #story .story-reading p {font:400 16px/1.6 var(--sans)}
   #story .story-reading p:nth-child(3) {margin-top:0}
-  @media (prefers-reduced-motion:no-preference) {
-    #story .md {animation:story-rise .3s cubic-bezier(.2,.7,.25,1)}
+  #story {animation:story-dim .44s ease-in-out both}
+  #story .md {animation:story-rise .68s cubic-bezier(.36,.02,.22,1) backwards}
+  @media (prefers-reduced-motion:reduce) {
+    #story {animation-duration:.2s}
+    #story .md {animation:none}
   }
 }
 </style>
