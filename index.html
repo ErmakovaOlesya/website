@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-8+KPrOYy3d8oFqxsd/YHh4ptOdlsRnOZV2uUVdjKshU='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-RI7efCO4NvOtlxhytP2gHcXuuS2UighvcSY5G7IdShE='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Марина Денискина, сертифицированный ребалансер OSHO и телесный терапевт. Как проходят сессии, курс из 10 встреч, цены и запись в Москве.">
@@ -428,11 +428,6 @@
 }
 </style>
 <style>
-@keyframes story-dim {from {opacity:0} to {opacity:1}}
-@keyframes story-rise {
-  from {transform:translate3d(0,100%,0)}
-  to {transform:translate3d(0,0,0)}
-}
 @media (max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse) {
   #about {padding-block:44px}
   #about .sprig, #about .a2-text > p:nth-of-type(3), #story-open svg,
@@ -451,11 +446,26 @@
   #story .story-reading {padding-block:20px calc(32px + env(safe-area-inset-bottom));flex:1}
   #story .story-reading p {font:400 16px/1.6 var(--sans)}
   #story .story-reading p:nth-child(3) {margin-top:0}
-  #story {animation:story-dim .44s ease-in-out both}
-  #story .md {animation:story-rise .68s cubic-bezier(.36,.02,.22,1) backwards}
+  #story-open, #story-close {
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none;
+  }
+  #story-open:active {background:#817463}
+  #story-close:active {background:#e2d8ca}
+  #story-open:focus:not(:focus-visible), #story-close:focus:not(:focus-visible) {outline:none}
+  #story-open:focus-visible, #story-close:focus-visible {outline:2px solid #756654}
+  #story {
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:rgba(83,77,67,0);transition:background-color .48s ease;
+  }
+  #story.is-open {background:rgba(83,77,67,.55)}
+  #story .md {
+    transform:translate3d(0,101%,0);opacity:0;
+    transition:transform .72s cubic-bezier(.36,.02,.22,1),opacity .35s ease;
+  }
+  #story.is-open .md {transform:translate3d(0,0,0);opacity:1}
   @media (prefers-reduced-motion:reduce) {
-    #story {animation-duration:.2s}
-    #story .md {animation:none}
+    #story .md {transform:none;transition:opacity .35s ease}
   }
 }
 </style>
@@ -692,9 +702,13 @@
       function resetDrag() {
         startY = null;
         drag = 0;
+        panel.style.transition = '';
         panel.style.transform = '';
       }
+      var frame;
       function shut() {
+        cancelAnimationFrame(frame);
+        ov.classList.remove('is-open');
         resetDrag();
         ov.hidden = true;
         document.body.classList.remove('lock');
@@ -705,6 +719,11 @@
         reading.scrollTop = 0;
         document.body.classList.add('lock');
         cl.focus({preventScroll:true});
+        if (mobile.matches) {
+          frame = requestAnimationFrame(function () {
+            frame = requestAnimationFrame(function () { ov.classList.add('is-open'); });
+          });
+        } else ov.classList.add('is-open');
       });
       panel.addEventListener('touchstart', function (e) {
         resetDrag();
@@ -717,6 +736,7 @@
         if (dy < 0 || e.touches.length !== 1) return resetDrag();
         if (dy < 5 && !drag) return;
         if (e.cancelable) e.preventDefault();
+        panel.style.transition = 'none';
         drag = dy;
         panel.style.transform = 'translateY(' + drag + 'px)';
       }, {passive:false});
