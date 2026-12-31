@@ -375,12 +375,22 @@
 </style>
 
 <style>@media(min-width:960px) and (max-width:1240px){.top .nav{position:static;transform:none;gap:12px;padding:10px 14px;font-size:13px}}@media(max-width:420px){.pgsplit{gap:10px;flex-wrap:wrap}.pgsplit a{font-size:clamp(14px,4.3vw,18px)}.b-tab{padding-inline:12px}.pr-name{font-size:18px}.pr-row{column-gap:10px}.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c-card{overflow-wrap:anywhere}.contact .btns .btn{padding-inline:18px}.contact .phone{font-size:clamp(21px,6vw,26px)}}@media(max-width:359px){.c-grid{grid-template-columns:1fr}}</style>
+<style>
+@media (max-width: 959px) {
+  #booking { scroll-margin-top: -48px; }
+  #contact { padding-bottom: 36px; }
+}
+@media (max-height: 650px) and (max-width: 959px) {
+  #booking .metro-list { gap: 4px; }
+  #booking .btns, #booking .phone { margin-top: 14px; }
+}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#hero">Марина Денискина</a>
-    <nav class="nav" aria-label="Разделы"><a href="#therapy">О методе</a><a href="#prices">Стоимость</a><a href="#contact">Контакты</a></nav>
+    <nav class="nav" aria-label="Разделы"><a href="#therapy">О методе</a><a href="#prices">Стоимость</a><a href="#booking">Контакты</a></nav>
   </div>
 </header>
 
@@ -391,7 +401,7 @@
   <div class="wrap tx">
     <p class="label">Телесная терапия · сессии очно и онлайн</p>
     <h1>Прожить через тело</h1>
-    <a class="btn btn-cream" href="#contact">Записаться на сессию <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn btn-cream" href="#booking">Записаться на сессию <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
   </section>
 
@@ -456,7 +466,7 @@
   <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#d8d3c5;opacity:.9"><use href="sprigs.svg#s13"/></svg>
   <div class="wrap split">
     <img src="portrait.jpg" decoding="async" alt="Марина Денискина" loading="lazy">
-    <div>
+    <div id="booking">
       <p class="caps">Контакты · Москва</p>
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2 style="margin-top:18px">Записаться на сессию</h2>
       <p class="muted" style="margin-top:18px">Напишите мне — подберём удобное время.</p>
