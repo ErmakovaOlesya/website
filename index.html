@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-JxL+dAKK2iDNElbVVggK+9XIw13I3E4RYKQoBno95lU='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-qI4H0gAgUkWVD7sQixIdoBKoAC70jKOjr80heldPdGE='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Марина Денискина, сертифицированный ребалансер OSHO и телесный терапевт. Как проходят сессии, курс из 10 встреч, цены и запись в Москве.">
@@ -391,26 +391,32 @@
 }
 </style>
 <style>
-.session-reading { display: contents; }
+.session-reading, .story-reading { display: contents; }
+.story-sprig { display: none; }
 .session-counter { display: none; }
 @media (max-width: 639px), (max-height: 500px) and (max-width: 959px) and (pointer: coarse) {
-  #sess {
+  #sess, #story {
     padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
     grid-template: minmax(0,1fr) / minmax(0,1fr);
   }
-  #sess .md {
+  #sess .md, #story .md {
     --gutter: clamp(18px,5.4vw,26px);
     width: 100%; max-width: 550px; max-height: 100%;
     display: flex; flex-direction: column; min-height: 0;
     background: #faf6ee; color: #534d43; padding: 0; overflow: hidden;
     border-radius: 22px !important;
   }
-  #sess-close { top: 7px; right: 9px; width: 44px; height: 44px; background: #eee7dc; color: #594e40; z-index: 2; }
+  #sess-close, #story-close { top: 7px; right: 9px; width: 44px; height: 44px; background: #eee7dc; color: #594e40; z-index: 2; }
   #sess-n { flex: none; margin: 0; padding: 0 var(--gutter); min-height: 58px;
     display: flex; align-items: center; color: #756654 !important; font-size: 0 !important; letter-spacing: 0; }
   .session-counter { display: block; font: 500 12px/1.4 var(--sans); letter-spacing: .13em; font-variant-numeric: tabular-nums; }
-  #sess .session-reading { display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  #sess .session-reading, #story .story-reading { display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     padding: 12px var(--gutter) 22px; scrollbar-width: thin; scrollbar-color: #c7bba9 transparent; }
+  #story-t { display:flex; align-items:center; gap:14px; padding:0 60px 0 var(--gutter); min-height:60px; margin:0; flex:none; font-size:31px; color:#534d43; }
+  #story .story-sprig { display:block; width:42px; height:26px; color:#948675; }
+  #story .story-reading { padding-bottom:28px; }
+  #story .story-reading p { font-size:17px; line-height:1.55; margin:0; }
+  #story .story-reading p+p { margin-top:16px; }
   #sess-t { font-size: clamp(28px,8.3vw,36px); line-height: 1.09; margin: 0 0 10px; text-wrap: balance; }
   #sess .session-reading p { line-height: 1.55; font-size: 17px; }
   #sess #sess-z { font-weight: 500; line-height: 1.4; margin: 0 0 17px; }
@@ -448,7 +454,7 @@
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Обо мне</h2>
       <p class="a2-strong">Меня зовут Марина Денискина, я сертифицированный ребалансер OSHO и телесный терапевт.</p>
       <p>Большую часть своего пути я посвятила работе с телом: как спортсменка, тренер, массажист и кинезиолог.</p>
-      <p>К ребалансингу меня привела собственная травма тела — поражение полового нерва. Меня ждали годы реабилитации, и завершение спортивной карьеры — так начался мой глубокий поиск исцеления, а впоследствии и терапевтический путь.</p>
+      <p>К ребалансингу меня привела собственная травма тела. Меня ждали годы реабилитации, и завершение спортивной карьеры — так начался мой глубокий поиск исцеления, а впоследствии и терапевтический путь.</p>
       <button class="btn a2-btn" type="button" id="story-open">Читать историю <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
     </div>
   </div>
@@ -502,10 +508,11 @@
 <div class="ov" id="story" hidden role="dialog" aria-modal="true" aria-labelledby="story-t">
   <div class="md">
     <button class="md-x" type="button" id="story-close" aria-label="Закрыть"><svg viewBox="0 0 12 12" width="12" height="12" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
-    <h3 id="story-t">Обо мне</h3>
+    <h3 id="story-t">Обо мне<svg class="story-sprig" viewBox="0 0 48 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M2 24Q20 21 38 8M14 21Q6 14 10 7Q16 11 14 21M23 17Q18 9 23 3Q27 10 23 17M30 13Q36 2 45 4Q41 11 30 13M21 18Q32 15 37 21Q28 25 21 18"/></svg></h3>
+    <div class="story-reading">
     <p class="a2-strong">Меня зовут Марина Денискина, я сертифицированный ребалансер OSHO и телесный терапевт.</p>
     <p>Большую часть своего пути я посвятила работе с телом: как спортсменка, тренер, массажист и кинезиолог.</p>
-    <p>К ребалансингу меня привела собственная травма тела — поражение полового нерва. Меня ждали годы реабилитации, и завершение спортивной карьеры — так начался мой глубокий поиск исцеления, а впоследствии и терапевтический путь.</p>
+    <p>К ребалансингу меня привела собственная травма тела. Меня ждали годы реабилитации, и завершение спортивной карьеры — так начался мой глубокий поиск исцеления, а впоследствии и терапевтический путь.</p>
     <p>Я училась слышать себя, исследовать боль не как врага, а как подсказку. И, постепенно открылось удивительное: наше тело — это не просто физическая оболочка. Оно живет, дышит, говорит с нами на своем тихом, но очень честном языке. В этом хранилище опыта, мудрости и памяти живут ответы на все наши вопросы.</p>
     <p>Я верю, что мир начинается не снаружи, а глубоко внутри. Наши мысли, чувства и ощущения рождают реальность каждого из нас. А тело — та самая дверь, через которую можно войти и познакомиться с собой настоящим.</p>
     <p>Ребалансинг для меня — это ключ. В безопасном пространстве доверия и принятия, даже лёгкое прикосновение с любовью трогает самые глубокие слои нашего существа.</p>
@@ -513,6 +520,7 @@
     <p>Я убедилась на своем опыте: ребалансинг мягко возвращает телу свободу, а жизни — вкус и тихое право быть собой.</p>
     <p>Я приглашаю вас в это бережное путешествие — к себе через тело.</p>
     <p>Буду рада сопровождать вас на этом пути.</p>
+    </div>
   </div>
 </div>
 
@@ -647,7 +655,7 @@
     var ov = document.getElementById('story'), op = document.getElementById('story-open'), cl = document.getElementById('story-close');
     if (ov && op && cl) {
       function shut() { ov.hidden = true; document.body.classList.remove('lock'); op.focus(); }
-      op.addEventListener('click', function () { ov.hidden = false; document.body.classList.add('lock'); cl.focus(); });
+      op.addEventListener('click', function () { ov.hidden = false; ov.querySelector('.story-reading').scrollTop = 0; document.body.classList.add('lock'); cl.focus(); });
       cl.addEventListener('click', shut);
       ov.addEventListener('click', function (e) { if (e.target === ov) shut(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) shut(); });
