@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-qI4H0gAgUkWVD7sQixIdoBKoAC70jKOjr80heldPdGE='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-sJCG/jMTLYZKi0heipWil2jXilnRIA9Gq6YOzXXlSDc='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Марина Денискина, сертифицированный ребалансер OSHO и телесный терапевт. Как проходят сессии, курс из 10 встреч, цены и запись в Москве.">
@@ -427,6 +427,22 @@
   #sess .sess-nav button:active:not(:disabled) { color: #372b1f; }
 }
 </style>
+<style>
+.mobile-story {display:none}
+@media (max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse) {
+  #about {padding-block:44px}
+  #about .sprig, #about:has(.mobile-story) #story-open,
+  #about:has(.mobile-story) .a2-text > p:nth-of-type(3) {display:none}
+  #about .a2-text p {font:400 16px/1.58 var(--sans);margin:16px 0 0}
+  #about .a2-text .a2-strong {font:500 clamp(22px,6vw,26px)/1.24 var(--serif);margin-top:18px;text-wrap:pretty}
+  .mobile-story {display:block;margin-top:18px;border-top:1px solid #d8d3c5}
+  .mobile-story summary, .mobile-story button {display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;font:500 16px var(--sans);color:inherit}
+  .mobile-story summary::-webkit-details-marker {display:none}
+  .mobile-story summary::after {content:"+";font:300 24px var(--sans)}
+  .mobile-story[open] summary::after {content:"−"}
+  .mobile-story button {background:none;border:0;border-bottom:1px solid currentColor;padding:0;margin-top:12px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -654,6 +670,26 @@
   (function () {
     var ov = document.getElementById('story'), op = document.getElementById('story-open'), cl = document.getElementById('story-close');
     if (ov && op && cl) {
+      var details = document.createElement('details');
+      details.className = 'mobile-story';
+      details.innerHTML = '<summary>Читать историю</summary>';
+      var summary = details.firstElementChild;
+      ov.querySelectorAll('.story-reading p').forEach(function (para, i) {
+        if (i >= 2) details.appendChild(para.cloneNode(true));
+      });
+      var fold = document.createElement('button');
+      fold.type = 'button';
+      fold.textContent = 'Свернуть историю ↑';
+      fold.addEventListener('click', function () {
+        details.open = false;
+        summary.focus({preventScroll:true});
+        document.getElementById('about').scrollIntoView({block:'start'});
+      });
+      details.addEventListener('toggle', function () {
+        summary.textContent = details.open ? 'Свернуть историю' : 'Читать историю';
+      });
+      details.appendChild(fold);
+      op.before(details);
       function shut() { ov.hidden = true; document.body.classList.remove('lock'); op.focus(); }
       op.addEventListener('click', function () { ov.hidden = false; ov.querySelector('.story-reading').scrollTop = 0; document.body.classList.add('lock'); cl.focus(); });
       cl.addEventListener('click', shut);
