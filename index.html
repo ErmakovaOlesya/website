@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-RI7efCO4NvOtlxhytP2gHcXuuS2UighvcSY5G7IdShE='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-NpGhnKu5G4oTetrgEmGcEMQJxkO951OVjXJ/lV8E50w='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Марина Денискина, сертифицированный ребалансер OSHO и телесный терапевт. Как проходят сессии, курс из 10 встреч, цены и запись в Москве.">
@@ -469,6 +469,30 @@
   }
 }
 </style>
+<style>
+@media (max-width:639px) {
+  html.method-resizing {overflow-anchor:none;scroll-behavior:auto}
+  #method {padding-block:32px 36px}
+  #method .w-wrap {gap:20px}
+  #method .pgsplit {margin:0}
+  #method .orn {margin-bottom:4px}
+  #method .w-lead {margin-top:12px;line-height:1.3!important}
+  #method .w-body {padding-bottom:16px}
+  #method .w-item summary {padding:12px 0;min-height:52px;gap:10px;-webkit-tap-highlight-color:transparent}
+  #method .w-item i {
+    width:24px;height:24px;border:0;background:transparent!important;
+    display:grid;place-items:center;filter:drop-shadow(0 0 2px #8b7f6d);transition:transform .22s ease;
+  }
+  #method .w-item i::after {display:none}
+  #method .w-item i::before {
+    position:static;width:10px;height:10px;background:transparent!important;
+    border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  #method .w-item[open] i {transform:rotate(180deg)}
+  @media(prefers-reduced-motion:reduce){#method .w-item i {transition:none}}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -693,6 +717,35 @@
 <footer><div class="wrap"><span>© 2026 Марина Денискина</span><span>Ребалансинг OSHO · Москва</span></div></footer>
 
 <script>
+  (function () {
+    var small = window.matchMedia('(max-width:639px)');
+    var root = document.documentElement;
+    var frame;
+    document.querySelectorAll('#method .w-item').forEach(function (item) {
+      if (small.matches) item.open = false;
+      var heading = item.querySelector('summary');
+      heading.addEventListener('click', function (event) {
+        if (!small.matches) return;
+        event.preventDefault();
+        var top = heading.getBoundingClientRect().top;
+        // Keep the tapped row fixed while the document changes height.
+        root.classList.add('method-resizing');
+        item.open = !item.open;
+        function keepPosition() {
+          var delta = heading.getBoundingClientRect().top - top;
+          if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+        }
+        keepPosition();
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(function () {
+          keepPosition();
+          frame = requestAnimationFrame(function () {
+            root.classList.remove('method-resizing');
+          });
+        });
+      });
+    });
+  })();
   (function () {
     var ov = document.getElementById('story'), op = document.getElementById('story-open'), cl = document.getElementById('story-close');
     if (ov && op && cl) {
