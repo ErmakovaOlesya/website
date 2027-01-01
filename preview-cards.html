@@ -503,8 +503,8 @@
   #benefits .b-tab {appearance:none;-webkit-appearance:none}
   #benefits .b-tab:focus:not(:focus-visible) {outline:none}
   #benefits .b-tab:focus-visible {outline:2px solid var(--taupe-dark);outline-offset:-2px}
-  #benefits .b-tabs {width:100%;box-sizing:border-box}
-  #benefits .b-tab {flex:1 1 0;min-width:0;padding-inline:0}
+  #benefits .b-tabs {width:90%;max-width:350px;margin-inline:auto;padding:3px;gap:2px;box-sizing:border-box}
+  #benefits .b-tab {flex:1 1 0;min-width:0;padding:10px 0;font-size:15px;min-height:36px}
   #benefits .b-panel {gap:9px;margin-top:14px}
   #benefits .b-card {padding:12px 15px}
   #benefits .b-card summary {gap:10px;min-height:30px}
@@ -513,7 +513,7 @@
   .orn svg {flex:none}
   .orn svg path:nth-child(-n+2) {display:none}
   .orn::before,.orn::after {
-    content:"";position:absolute;top:11.5px;width:calc(50vw - 20px);
+    content:"";position:absolute;top:11.5px;width:clamp(66px,22vw,100px);
     height:1px;background:currentColor;pointer-events:none;
   }
   .orn::before {right:calc(50% + 20px)}
