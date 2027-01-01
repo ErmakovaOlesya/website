@@ -429,7 +429,7 @@
 </style>
 <style>
 @media (max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse) {
-  #about {padding-block:44px}
+  #about {padding-block:22px 44px}
   #about .sprig, #about .a2-text > p:nth-of-type(3), #story-open svg,
   #story .story-reading p:nth-child(-n+2) {display:none}
   #about .a2-text p {font:400 16px/1.58 var(--sans);margin:16px 0 0}
@@ -474,10 +474,10 @@
   html.method-resizing {overflow-anchor:none;scroll-behavior:auto}
   #method {padding-block:32px 36px}
   #method .w-wrap {gap:20px}
-  #method .pgsplit {margin:0}
+  #method .pgsplit {margin:0 0 -8px}
   #method .orn {margin-bottom:4px}
   #method .w-lead {margin-top:12px;line-height:1.3!important}
-  #howto {padding-block:32px 36px}
+  #howto {padding-block:20px 36px}
   #howto .hw-acc {margin-top:18px}
   #howto .w-item i {color:var(--taupe-dark)}
   #method .w-item i {filter:drop-shadow(0 0 2px #8b7f6d)}
@@ -511,7 +511,7 @@
     -webkit-user-select:none;user-select:none}
   #booking .btn:focus:not(:focus-visible) {outline:none}
   #booking .btn:focus-visible {outline:2px solid var(--taupe-dark);outline-offset:3px}
-  #prices {padding-block:32px 36px}
+  #prices {padding-block:20px 36px}
   #prices .sprig {opacity:.22!important}
   #prices .pr-list {margin-top:16px}
   #prices .pr-row {padding:13px 0;column-gap:10px}
@@ -520,7 +520,9 @@
   #prices .pr-sum {font-size:18px}
   #prices .pr-name .pr-format {display:none}
   #prices .pr-dur .pr-format {display:inline}
-  #course {padding-block:30px 36px}
+  #course {padding-block:20px 36px}
+  #course .c-head {gap:0}
+  #course .c-head h2 {margin-bottom:14px}
   #course .c-grid {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;gap:9px 10px}
   #course .c-card {
     min-height:48px!important;padding:10px 6px;border-radius:24px;
@@ -530,7 +532,7 @@
   #course .c-card:active {background:#eee7dc}
   #course .c-card:focus-visible {outline-color:#fdfaf4}
   #course .sprig {opacity:.2!important}
-  #benefits {padding-block:32px}
+  #benefits {padding-block:20px 32px}
   #benefits .b-tab, #benefits summary {
     -webkit-tap-highlight-color:transparent;touch-action:manipulation;
     -webkit-user-select:none;user-select:none;
@@ -545,6 +547,7 @@
   #benefits .b-card summary {gap:10px;min-height:30px}
   #benefits .b-card-t {font-size:clamp(21px,5.65vw,23px);line-height:1.2;letter-spacing:.005em}
   .orn {position:relative;display:flex;justify-content:center}
+  section[id] .orn {margin-bottom:4px}
   .orn svg {flex:none}
   .orn svg path:nth-child(-n+2) {display:none}
   .orn::before,.orn::after {
