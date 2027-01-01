@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-mJ6uNcWLz9j8hoaPRy1MzcASYFV0kyIbfBgnqZfEpWI='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-b5nZ/okP35ze22TVr3fDyju7lwmWGwSu9zt0zsKxx54='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Индивидуальные сессии телесной терапии с Мариной Денискиной очно в Москве и онлайн. О методе, продолжительности встреч, стоимости и записи.">
@@ -385,7 +385,71 @@
   #booking .btns, #booking .phone { margin-top: 14px; }
 }
 </style>
-</head>
+<style>
+#prices .pr-dur .pr-format {display:none}
+@media (max-width:639px) {
+  #contact {padding-block:22px 24px}
+  #contact .sprig {opacity:.23!important}
+  #booking .caps {font-size:14px}
+  #booking h2 {margin-top:0!important;font-size:clamp(29px,8vw,34px)}
+  #booking .metro-list {flex-flow:row wrap;gap:5px 14px;margin-top:10px;font-size:14px;line-height:1.5}
+  #booking .metro {gap:5px;vertical-align:middle}
+  #booking .metro svg {width:16px;height:16px}
+  #booking .phone {font-size:22px!important}
+  footer {padding-block:14px;font-size:13px!important;line-height:1.45}
+  footer .wrap {gap:3px 12px}
+  .pgsplit a, #booking .phone {-webkit-tap-highlight-color:transparent}
+  #contact .split {gap:14px}
+  #contact .split img {width:min(80%,300px);height:auto;aspect-ratio:auto;object-fit:contain;justify-self:center}
+  #booking .phone, #booking .btns {margin-top:12px}
+  #booking .muted {margin-top:6px!important;font-size:16px;line-height:1.45;text-wrap:pretty}
+  #booking .btns {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #booking .btn {min-height:44px;font-size:15px;justify-content:center;padding-inline:6px;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none}
+  #booking .btn:focus:not(:focus-visible) {outline:none}
+  #booking .btn:focus-visible {outline:2px solid #fdfaf4;outline-offset:3px}
+  #prices {padding-block:20px 36px}
+  #prices .sprig {opacity:.22!important}
+  #prices .pr-list {margin-top:16px}
+  #prices .pr-row {padding:13px 0;column-gap:10px}
+  #prices .pr-name {font-size:17px}
+  #prices .pr-dur {font-size:15px;margin-top:3px}
+  #prices .pr-sum {font-size:18px}
+  #prices .pr-name .pr-format {display:none}
+  #prices .pr-dur .pr-format {display:inline}
+  .orn {position:relative;display:flex;justify-content:center}
+  section[id] .orn {margin-bottom:4px}
+  .orn svg {flex:none}
+  .orn svg path:nth-child(-n+2) {display:none}
+  .orn::before,.orn::after {
+    content:"";position:absolute;top:11.5px;width:clamp(66px,22vw,100px);
+    height:1px;background:currentColor;pointer-events:none;
+  }
+  .orn::before {right:calc(50% + 20px)}
+  .orn::after {left:calc(50% + 20px)}
+}
+@media(max-width:639px){
+  #therapy {padding-block:28px}
+  #therapy .pgsplit {margin:0 0 12px}
+  #therapy .w-wrap {gap:18px}
+  #therapy .w-head p + p {margin-top:12px!important}
+  #therapy .w-body {padding-bottom:16px}
+  #therapy .w-item summary {padding:12px 0;min-height:52px;gap:10px;-webkit-tap-highlight-color:transparent}
+  #therapy .w-item i {
+    width:24px;height:24px;border:0;background:transparent!important;
+    display:grid;place-items:center;transition:transform .22s ease;
+  }
+  #therapy .w-item i::after {display:none}
+  #therapy .w-item i::before {
+    position:static;width:10px;height:10px;background:transparent!important;
+    border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  #therapy .w-item[open] i {transform:rotate(180deg)}
+  @media(prefers-reduced-motion:reduce){#therapy .w-item i {transition:none}}
+}
+</style></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -419,7 +483,7 @@
   <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s2"/></svg>
   <svg class="sprig sp-r sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#e8e4d6;opacity:.9"><use href="sprigs.svg#s3"/></svg>
   <div class="wrap">
-    <nav class="pgsplit dk" aria-label="Направления"><a href="index.html">Ребалансинг</a><span class="pgsep" aria-hidden="true"></span><a class="on" href="therapy.html">Телесная терапия</a></nav>
+    <nav class="pgsplit dk" aria-label="Направления"><a href="index.html#method">Ребалансинг</a><span class="pgsep" aria-hidden="true"></span><a class="on" href="therapy.html#therapy">Телесная терапия</a></nav>
     
     <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Телесная терапия</h2>
     <div class="w-wrap">
@@ -455,8 +519,8 @@
   <div class="wrap">
     <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Цены</h2>
     <div class="pr-list">
-      <div class="pr-row"><span class="pr-name">Ознакомительная сессия (очно, онлайн)</span><span class="pr-dur">55 мин</span><span class="pr-sum">5 000 ₽</span></div>
-      <div class="pr-row"><span class="pr-name">Сессия телесной терапии (очно, онлайн)</span><span class="pr-dur">60 мин</span><span class="pr-sum">6 000 ₽</span></div>
+      <div class="pr-row"><span class="pr-name">Ознакомительная сессия<span class="pr-format"> (очно, онлайн)</span></span><span class="pr-dur">55 мин<span class="pr-format"> (очно, онлайн)</span></span><span class="pr-sum">5 000 ₽</span></div>
+      <div class="pr-row"><span class="pr-name">Сессия телесной терапии<span class="pr-format"> (очно, онлайн)</span></span><span class="pr-dur">60 мин<span class="pr-format"> (очно, онлайн)</span></span><span class="pr-sum">6 000 ₽</span></div>
     </div>
   </div>
 </section>
@@ -485,6 +549,9 @@
 
 <script>
   (function () {
+    if (window.matchMedia('(max-width:639px)').matches) {
+      document.querySelectorAll('#therapy details[open]').forEach(function (item) { item.open = false; });
+    }
     var hw = Array.prototype.slice.call(document.querySelectorAll('.hw-acc .w-item'));
     hw.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) hw.forEach(function (o) { if (o !== d) o.open = false; }); }); });
     var bt = Array.prototype.slice.call(document.querySelectorAll('.b-tab'));

@@ -429,7 +429,7 @@
 </style>
 <style>
 @media (max-width:639px), (max-height:500px) and (max-width:959px) and (pointer:coarse) {
-  #about {padding-block:44px}
+  #about {padding-block:22px 44px}
   #about .sprig, #about .a2-text > p:nth-of-type(3), #story-open svg,
   #story .story-reading p:nth-child(-n+2) {display:none}
   #about .a2-text p {font:400 16px/1.58 var(--sans);margin:16px 0 0}
@@ -474,10 +474,10 @@
   html.method-resizing {overflow-anchor:none;scroll-behavior:auto}
   #method {padding-block:32px 36px}
   #method .w-wrap {gap:20px}
-  #method .pgsplit {margin:0}
+  #method .pgsplit {margin:0 0 -8px}
   #method .orn {margin-bottom:4px}
   #method .w-lead {margin-top:12px;line-height:1.3!important}
-  #howto {padding-block:32px 36px}
+  #howto {padding-block:20px 36px}
   #howto .hw-acc {margin-top:18px}
   #howto .w-item i {color:var(--taupe-dark)}
   #method .w-item i {filter:drop-shadow(0 0 2px #8b7f6d)}
@@ -500,7 +500,28 @@
 <style>
 #prices .pr-dur .pr-format {display:none}
 @media (max-width:639px) {
-  #prices {padding-block:32px 36px}
+  #contact {padding-block:22px 24px}
+  #contact .sprig {opacity:.23!important}
+  #booking .caps {font-size:14px}
+  #booking h2 {margin-top:0!important;font-size:clamp(29px,8vw,34px)}
+  #booking .metro-list {flex-flow:row wrap;gap:5px 14px;margin-top:10px;font-size:14px;line-height:1.5}
+  #booking .metro {gap:5px;vertical-align:middle}
+  #booking .metro svg {width:16px;height:16px}
+  #booking .phone {font-size:22px!important}
+  footer {padding-block:14px;font-size:13px!important;line-height:1.45}
+  footer .wrap {gap:3px 12px}
+  .pgsplit a, #booking .phone {-webkit-tap-highlight-color:transparent}
+  #contact .split {gap:14px}
+  #contact .split img {width:min(80%,300px);height:auto;aspect-ratio:auto;object-fit:contain;justify-self:center}
+  #booking .phone, #booking .btns {margin-top:12px}
+  #booking .muted {margin-top:6px!important;font-size:16px;line-height:1.45;text-wrap:pretty}
+  #booking .btns {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #booking .btn {min-height:44px;font-size:15px;justify-content:center;padding-inline:6px;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none}
+  #booking .btn:focus:not(:focus-visible) {outline:none}
+  #booking .btn:focus-visible {outline:2px solid var(--taupe-dark);outline-offset:3px}
+  #prices {padding-block:20px 36px}
   #prices .sprig {opacity:.22!important}
   #prices .pr-list {margin-top:16px}
   #prices .pr-row {padding:13px 0;column-gap:10px}
@@ -509,7 +530,9 @@
   #prices .pr-sum {font-size:18px}
   #prices .pr-name .pr-format {display:none}
   #prices .pr-dur .pr-format {display:inline}
-  #course {padding-block:30px 36px}
+  #course {padding-block:20px 36px}
+  #course .c-head {gap:0}
+  #course .c-head h2 {margin-bottom:14px}
   #course .c-grid {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;gap:9px 10px}
   #course .c-card {
     min-height:48px!important;padding:10px 6px;border-radius:24px;
@@ -519,7 +542,7 @@
   #course .c-card:active {background:#eee7dc}
   #course .c-card:focus-visible {outline-color:#fdfaf4}
   #course .sprig {opacity:.2!important}
-  #benefits {padding-top:32px}
+  #benefits {padding-block:20px 32px}
   #benefits .b-tab, #benefits summary {
     -webkit-tap-highlight-color:transparent;touch-action:manipulation;
     -webkit-user-select:none;user-select:none;
@@ -534,6 +557,7 @@
   #benefits .b-card summary {gap:10px;min-height:30px}
   #benefits .b-card-t {font-size:clamp(21px,5.65vw,23px);line-height:1.2;letter-spacing:.005em}
   .orn {position:relative;display:flex;justify-content:center}
+  section[id] .orn {margin-bottom:4px}
   .orn svg {flex:none}
   .orn svg path:nth-child(-n+2) {display:none}
   .orn::before,.orn::after {
@@ -581,7 +605,7 @@
   <svg class="sprig sp-l sp-sm" viewBox="0 0 320 420" aria-hidden="true" style="color:#f6f3ea"><use href="sprigs.svg#s1"/></svg>
   <svg class="sprig sp-r" viewBox="0 0 320 420" aria-hidden="true" style="color:#d8d3c5;opacity:.9"><use href="sprigs.svg#s2"/></svg>
   <div class="wrap w-wrap">
-    <nav class="pgsplit dk" aria-label="Направления" style="grid-column:1/-1"><a class="on" href="index.html">Ребалансинг</a><span class="pgsep" aria-hidden="true"></span><a href="therapy.html">Телесная терапия</a></nav>
+    <nav class="pgsplit dk" aria-label="Направления" style="grid-column:1/-1"><a class="on" href="index.html#method">Ребалансинг</a><span class="pgsep" aria-hidden="true"></span><a href="therapy.html#therapy">Телесная терапия</a></nav>
     
     <div class="w-head">
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 12h40"/><path d="M80 12h40"/><path d="M44 12c6-1 10-4 16-4s10 3 16 4"/><path d="M60 12c0-4 2-7 5-9M60 12c0-4-2-7-5-9"/><path d="M52 10c-2-3-1-6 2-7 1 3 0 6-2 7z" fill="currentColor"/><path d="M68 10c2-3 1-6-2-7-1 3 0 6 2 7z" fill="currentColor"/><circle cx="60" cy="14" r="1.6" fill="currentColor"/></svg></span><h2>Что такое ребалансинг?</h2>
