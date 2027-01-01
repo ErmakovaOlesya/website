@@ -506,7 +506,11 @@
   #booking .phone, #booking .btns {margin-top:16px}
   #booking .muted {margin-top:10px!important}
   #booking .btns {display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #booking .btn {justify-content:center;padding-inline:6px}
+  #booking .btn {justify-content:center;padding-inline:6px;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none}
+  #booking .btn:focus:not(:focus-visible) {outline:none}
+  #booking .btn:focus-visible {outline:2px solid var(--taupe-dark);outline-offset:3px}
   #prices {padding-block:32px 36px}
   #prices .sprig {opacity:.22!important}
   #prices .pr-list {margin-top:16px}
