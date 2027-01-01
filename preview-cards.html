@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-NpGhnKu5G4oTetrgEmGcEMQJxkO951OVjXJ/lV8E50w='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-0qqEWwfPxj2sTx3d7zr95uReS9kLuIDmpMiKhlaUeuU='; style-src 'self' 'unsafe-inline'; img-src 'self' https://ermakovaolesya.github.io; font-src 'self'; upgrade-insecure-requests">
 <link rel="stylesheet" href="fonts.css">
 <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ребалансинг Марина Денискина</title>
 <meta name="description" content="Марина Денискина, сертифицированный ребалансер OSHO и телесный терапевт. Как проходят сессии, курс из 10 встреч, цены и запись в Москве.">
@@ -495,6 +495,14 @@
 </style>
 <style>
 @media (max-width:639px) {
+  #benefits {padding-top:32px}
+  #benefits .b-tab, #benefits summary {
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none;
+  }
+  #benefits .b-tab {appearance:none;-webkit-appearance:none}
+  #benefits .b-tab:focus:not(:focus-visible) {outline:none}
+  #benefits .b-tab:focus-visible {outline:2px solid var(--taupe-dark);outline-offset:-2px}
   #benefits .b-tabs {width:100%;box-sizing:border-box}
   #benefits .b-tab {flex:1 1 0;min-width:0;padding-inline:0}
   #benefits .b-card {padding:16px 20px}
@@ -728,7 +736,7 @@
     var small = window.matchMedia('(max-width:639px)');
     var root = document.documentElement;
     var frame;
-    document.querySelectorAll('#method .w-item').forEach(function (item) {
+    document.querySelectorAll('#method .w-item, #benefits .b-card').forEach(function (item) {
       if (small.matches) item.open = false;
       var heading = item.querySelector('summary');
       heading.addEventListener('click', function (event) {
@@ -737,6 +745,9 @@
         var top = heading.getBoundingClientRect().top;
         // Keep the tapped row fixed while the document changes height.
         root.classList.add('method-resizing');
+        if (!item.open && item.matches('.b-card')) {
+          item.parentElement.querySelectorAll('details[open]').forEach(function (other) { other.open = false; });
+        }
         item.open = !item.open;
         function keepPosition() {
           var delta = heading.getBoundingClientRect().top - top;
