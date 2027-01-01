@@ -505,7 +505,19 @@
   #benefits .b-tab:focus-visible {outline:2px solid var(--taupe-dark);outline-offset:-2px}
   #benefits .b-tabs {width:100%;box-sizing:border-box}
   #benefits .b-tab {flex:1 1 0;min-width:0;padding-inline:0}
-  #benefits .b-card {padding:16px 20px}
+  #benefits .b-panel {gap:9px;margin-top:14px}
+  #benefits .b-card {padding:12px 15px}
+  #benefits .b-card summary {gap:10px;min-height:30px}
+  #benefits .b-card-t {font-size:clamp(21px,5.65vw,23px);line-height:1.2;letter-spacing:.005em}
+  .orn {position:relative;display:flex;justify-content:center}
+  .orn svg {flex:none}
+  .orn svg path:nth-child(-n+2) {display:none}
+  .orn::before,.orn::after {
+    content:"";position:absolute;top:11.5px;width:calc(50vw - 20px);
+    height:1px;background:currentColor;pointer-events:none;
+  }
+  .orn::before {right:calc(50% + 20px)}
+  .orn::after {left:calc(50% + 20px)}
 }
 </style><meta name="robots" content="noindex,nofollow">
 </head>
